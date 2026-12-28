@@ -7,7 +7,7 @@
     "bytes": 5998,
     "local_path": "01_raw/partie1_macro/backfill_intl/wdi_ipc_ga.json",
     "statut": "OK",
-    "notes": "Inflation consumer prices annual %"
+    "notes": "Inflation consumer prices annual % (cache local existant)"
   },
   {
     "source_id": "WDI_PIB_NOMINAL",
@@ -17,7 +17,7 @@
     "bytes": 5382,
     "local_path": "01_raw/partie1_macro/backfill_intl/wdi_pib_nominal_mad.json",
     "statut": "OK",
-    "notes": "GDP current LCU (MAD)"
+    "notes": "GDP current LCU (MAD) (cache local existant)"
   },
   {
     "source_id": "WDI_PIB_REEL",
@@ -27,7 +27,7 @@
     "bytes": 5654,
     "local_path": "01_raw/partie1_macro/backfill_intl/wdi_pib_reel_croiss.json",
     "statut": "OK",
-    "notes": "GDP growth annual %"
+    "notes": "GDP growth annual % (cache local existant)"
   },
   {
     "source_id": "WDI_VA_AGRI",
@@ -37,7 +37,7 @@
     "bytes": 6803,
     "local_path": "01_raw/partie1_macro/backfill_intl/wdi_va_agri_croiss.json",
     "statut": "OK",
-    "notes": "Agriculture VA growth annual %"
+    "notes": "Agriculture VA growth annual % (cache local existant)"
   },
   {
     "source_id": "WDI_FBCF_PCT",
@@ -47,7 +47,7 @@
     "bytes": 6069,
     "local_path": "01_raw/partie1_macro/backfill_intl/wdi_fbcf_pct_pib.json",
     "statut": "OK",
-    "notes": "Gross fixed capital formation % GDP"
+    "notes": "Gross fixed capital formation % GDP (cache local existant)"
   },
   {
     "source_id": "WDI_EPARGNE_PCT",
@@ -57,7 +57,7 @@
     "bytes": 5655,
     "local_path": "01_raw/partie1_macro/backfill_intl/wdi_epargne_pct_pib.json",
     "statut": "OK",
-    "notes": "Gross savings % GDP"
+    "notes": "Gross savings % GDP (cache local existant)"
   },
   {
     "source_id": "IMF_IFS_CPI_M",
@@ -67,7 +67,7 @@
     "bytes": 263403,
     "local_path": "01_raw/partie1_macro/backfill_intl/imf_ifs_cpi_monthly.json",
     "statut": "OK",
-    "notes": "IMF IFS monthly CPI index MAR"
+    "notes": "IMF IFS monthly CPI index MAR (cache local existant)"
   },
   {
     "source_id": "IMF_WEO_DEBT",
@@ -77,7 +77,7 @@
     "bytes": 9293,
     "local_path": "01_raw/partie1_macro/backfill_intl/imf_weo_debt_pct_gdp.json",
     "statut": "OK",
-    "notes": "IMF WEO GG gross debt % GDP"
+    "notes": "IMF WEO GG gross debt % GDP (cache local existant)"
   },
   {
     "source_id": "IMF_WEO_BAL",
@@ -87,7 +87,7 @@
     "bytes": 9299,
     "local_path": "01_raw/partie1_macro/backfill_intl/imf_weo_fiscal_bal_pct_gdp.json",
     "statut": "OK",
-    "notes": "IMF WEO GG net lending/borrowing % GDP"
+    "notes": "IMF WEO GG net lending/borrowing % GDP (cache local existant)"
   },
   {
     "source_id": "BIS_CBPOL_D",
@@ -97,7 +97,7 @@
     "bytes": 316122,
     "local_path": "01_raw/partie1_macro/backfill_intl/bis_cbpol_daily.json",
     "statut": "OK",
-    "notes": "BIS Central Bank Policy Rate daily MAR"
+    "notes": "BIS Central Bank Policy Rate daily MAR (cache local existant)"
   },
   {
     "source_id": "BIS_CBPOL_M",
@@ -107,7 +107,7 @@
     "bytes": 50183,
     "local_path": "01_raw/partie1_macro/backfill_intl/bis_cbpol_monthly.json",
     "statut": "OK",
-    "notes": "BIS Central Bank Policy Rate monthly MAR"
+    "notes": "BIS Central Bank Policy Rate monthly MAR (cache local existant)"
   },
   {
     "source_id": "BAM_RA_2000",
@@ -117,7 +117,7 @@
     "bytes": 641365,
     "local_path": "01_raw/partie1_macro/bam/bam_ra_2000.pdf",
     "statut": "OK",
-    "notes": "Taux directeur 2000"
+    "notes": "Taux directeur 2000 (cache local existant)"
   },
   {
     "source_id": "BAM_RA_2008",
@@ -127,7 +127,7 @@
     "bytes": 3789523,
     "local_path": "01_raw/partie1_macro/bam/bam_ra_2008.pdf",
     "statut": "OK",
-    "notes": "FALB 2007-2008"
+    "notes": "FALB 2007-2008 (cache local existant)"
   },
   {
     "source_id": "BAM_RA_2010",
@@ -137,7 +137,7 @@
     "bytes": 5126509,
     "local_path": "01_raw/partie1_macro/bam/bam_ra_2010.pdf",
     "statut": "OK",
-    "notes": "FALB 2009-2010"
+    "notes": "FALB 2009-2010 (cache local existant)"
   },
   {
     "source_id": "BAM_RA_2012",
@@ -147,7 +147,7 @@
     "bytes": 7981361,
     "local_path": "01_raw/partie1_macro/bam/bam_ra_2012.pdf",
     "statut": "OK",
-    "notes": "FALB 2011-2012"
+    "notes": "FALB 2011-2012 (cache local existant)"
   },
   {
     "source_id": "BAM_RA_2014",
@@ -157,7 +157,7 @@
     "bytes": 5676426,
     "local_path": "01_raw/partie1_macro/bam/bam_ra_2014.pdf",
     "statut": "OK",
-    "notes": "FALB 2013-2014"
+    "notes": "FALB 2013-2014 (cache local existant)"
   },
   {
     "source_id": "BAM_RA_2015",
@@ -167,7 +167,7 @@
     "bytes": 8271466,
     "local_path": "01_raw/partie1_macro/bam/bam_ra_2015.pdf",
     "statut": "OK",
-    "notes": "FALB 2014-2015"
+    "notes": "FALB 2014-2015 (cache local existant)"
   },
   {
     "source_id": "BAM_RA_2016",
@@ -177,7 +177,7 @@
     "bytes": 6620780,
     "local_path": "01_raw/partie1_macro/bam/bam_ra_2016.pdf",
     "statut": "OK",
-    "notes": "FALB 2015-2016"
+    "notes": "FALB 2015-2016 (cache local existant)"
   },
   {
     "source_id": "BAM_RA_2017",
@@ -187,7 +187,7 @@
     "bytes": 8916745,
     "local_path": "01_raw/partie1_macro/bam/bam_ra_2017.pdf",
     "statut": "OK",
-    "notes": "FALB 2016-2017"
+    "notes": "FALB 2016-2017 (cache local existant)"
   },
   {
     "source_id": "BAM_RA_2018",
@@ -197,7 +197,7 @@
     "bytes": 10614105,
     "local_path": "01_raw/partie1_macro/bam/bam_ra_2018.pdf",
     "statut": "OK",
-    "notes": "FALB 2017-2018"
+    "notes": "FALB 2017-2018 (cache local existant)"
   },
   {
     "source_id": "BAM_RA_2019",
@@ -207,7 +207,7 @@
     "bytes": 3586040,
     "local_path": "01_raw/partie1_macro/bam/bam_ra_2019.pdf",
     "statut": "OK",
-    "notes": "FALB 2018-2019"
+    "notes": "FALB 2018-2019 (cache local existant)"
   },
   {
     "source_id": "BAM_RA_2020",
@@ -217,7 +217,7 @@
     "bytes": 11551191,
     "local_path": "01_raw/partie1_macro/bam/bam_ra_2020.pdf",
     "statut": "OK",
-    "notes": "FALB 2019-2020"
+    "notes": "FALB 2019-2020 (cache local existant)"
   },
   {
     "source_id": "BAM_RA_2021",
@@ -227,7 +227,7 @@
     "bytes": 14831368,
     "local_path": "01_raw/partie1_macro/bam/bam_ra_2021.pdf",
     "statut": "OK",
-    "notes": "FALB 2020-2021"
+    "notes": "FALB 2020-2021 (cache local existant)"
   },
   {
     "source_id": "BAM_RA_2022",
@@ -237,7 +237,7 @@
     "bytes": 9174919,
     "local_path": "01_raw/partie1_macro/bam/bam_ra_2022.pdf",
     "statut": "OK",
-    "notes": "FALB 2021-2022"
+    "notes": "FALB 2021-2022 (cache local existant)"
   },
   {
     "source_id": "BAM_RA_2023",
@@ -247,7 +247,7 @@
     "bytes": 18275532,
     "local_path": "01_raw/partie1_macro/bam/bam_ra_2023.pdf",
     "statut": "OK",
-    "notes": "FALB 2022-2023"
+    "notes": "FALB 2022-2023 (cache local existant)"
   },
   {
     "source_id": "BAM_RA_2024",
@@ -257,7 +257,7 @@
     "bytes": 10007595,
     "local_path": "01_raw/partie1_macro/bam/bam_ra_2024.pdf",
     "statut": "OK",
-    "notes": "FALB 2023-2024"
+    "notes": "FALB 2023-2024 (cache local existant)"
   },
   {
     "source_id": "BAM_RA_2025",
@@ -267,6 +267,46 @@
     "bytes": 9026188,
     "local_path": "01_raw/partie1_macro/bam/bam_ra_2025.pdf",
     "statut": "OK",
-    "notes": "FALB 2024-2025"
+    "notes": "FALB 2024-2025 (cache local existant)"
+  },
+  {
+    "source_id": "BAM_RA_2007",
+    "url": "https://www.bkam.ma/content/download/17899/145922/rp2007.pdf",
+    "date_acces": "2026-12-28",
+    "status_code": 200,
+    "bytes": 2702931,
+    "local_path": "01_raw/partie1_macro/backfill_intl/bam_ra_2007.pdf",
+    "statut": "OK",
+    "notes": "FALB 2007 (vérification annexe)"
+  },
+  {
+    "source_id": "BAM_RA_2009",
+    "url": "https://www.bkam.ma/content/download/17897/145916/rp2009.pdf",
+    "date_acces": "2026-12-28",
+    "status_code": 200,
+    "bytes": 5080905,
+    "local_path": "01_raw/partie1_macro/backfill_intl/bam_ra_2009.pdf",
+    "statut": "OK",
+    "notes": "FALB 2009"
+  },
+  {
+    "source_id": "BAM_RA_2011",
+    "url": "https://www.bkam.ma/content/download/17894/145908/rp2011.pdf",
+    "date_acces": "2026-12-28",
+    "status_code": 200,
+    "bytes": 7765513,
+    "local_path": "01_raw/partie1_macro/backfill_intl/bam_ra_2011.pdf",
+    "statut": "OK",
+    "notes": "FALB 2011"
+  },
+  {
+    "source_id": "BAM_RA_2013",
+    "url": "https://www.bkam.ma/content/download/14716/123206/DERI-RAPPORT+ANNUEL+40131aot_EXE.pdf",
+    "date_acces": "2026-12-28",
+    "status_code": 200,
+    "bytes": 9364507,
+    "local_path": "01_raw/partie1_macro/backfill_intl/bam_ra_2013.pdf",
+    "statut": "OK",
+    "notes": "FALB 2013"
   }
 ]

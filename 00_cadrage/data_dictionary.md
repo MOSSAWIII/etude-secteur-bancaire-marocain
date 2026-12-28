@@ -29,6 +29,12 @@
 
 ## 3. Partie 1 — Macroéconomie, Politique Monétaire et Cycles de Crédit
 
+### Règles d'usage & garde-fous pour les Sprints 1B / 1C
+
+- **PIB long (`2000–2025`)** : `pib_nominal_wdi_mdh` et `pib_reel_croiss_wdi_pct` (rétropolés Base 2014 par la Banque Mondiale avec `0,000 %` / `0,000 pt` d'écart sur `2014–2025`) servent de série longue ; en revanche **`va_agricole_croiss_wdi_pct`** (inclut la pêche) est marquée **`PERIMETRE_DIFFERENT_NE_PAS_CHAINER`** vis-à-vis de la VA agricole HCP (`va_agricole_croiss_b2014_pct`).
+- **Dette publique vs. Dette du Trésor** : **`dette_publique_pct_pib_imf`** (*General Government*, FMI WEO) est marquée **`CONTEXTE_2000_2006_UNIQUEMENT`** ; à partir de `2007`, la série de référence est `dette_tresor_*` (DTFE / BAM).
+- **Colonnes archivées hors modèles** : marquer explicitement **`ARCHIVE_EXCLUE_MODELES`** les 3 colonnes `interventions_reprises_7j_moy_mdh`, `interventions_facilites_depots_24h_moy_mdh` (constantes à `0` dans le flux brut BAM `blockcsv/14410`) et `bdt_30a_pct` (20 observations ponctuelles).
+
 | variable | libelle | fichier_clean | unite | frequence | perimetre | source_id | formule_retraitement | notes_na |
 |---|---|---|---|---|---|---|---|---|
 | `pib_nominal_b2014_mdh` | PIB aux prix courants (Base 2014) | `macro_annuel.csv` | MDH | annuelle | `macro` | `HCP_I_I4272` | Valeur brute HCP Base 2014 | Voir `05_logs/audit_sprint1a.md` |
@@ -61,10 +67,10 @@
 | `ipc_ga_wdi_pct` | Inflation IPC moyenne annuelle (Banque Mondiale WDI) | `macro_annuel.csv` | % | annuelle | `macro` | `WDI_IPC_GA` | Série dédiée 2000-2025 (FP.CPI.TOTL.ZG) | Voir `05_logs/audit_sprint1a.md` |
 | `pib_nominal_wdi_mdh` | PIB nominal en dirhams (Banque Mondiale WDI) | `macro_annuel.csv` | MDH | annuelle | `macro` | `WDI_PIB_NOMINAL` | NY.GDP.MKTP.CN / 1e6 (2000-2025) | Voir `05_logs/audit_sprint1a.md` |
 | `pib_reel_croiss_wdi_pct` | Croissance du PIB réel (Banque Mondiale WDI) | `macro_annuel.csv` | % | annuelle | `macro` | `WDI_PIB_REEL` | NY.GDP.MKTP.KD.ZG (2000-2025) | Voir `05_logs/audit_sprint1a.md` |
-| `va_agricole_croiss_wdi_pct` | Croissance VA agricole (Banque Mondiale WDI) | `macro_annuel.csv` | % | annuelle | `macro` | `WDI_VA_AGRI` | NV.AGR.TOTL.KD.ZG (2000-2025) | Voir `05_logs/audit_sprint1a.md` |
+| `va_agricole_croiss_wdi_pct` | Croissance VA agricole (Banque Mondiale WDI) | `macro_annuel.csv` | % | annuelle | `macro` | `WDI_VA_AGRI` | NV.AGR.TOTL.KD.ZG (2000-2025) | `PERIMETRE_DIFFERENT_NE_PAS_CHAINER` (inclut la pêche ; ne pas chaîner avec `va_agricole_croiss_b2014_pct`) |
 | `fbcf_pct_pib_wdi` | FBCF en % du PIB (Banque Mondiale WDI) | `macro_annuel.csv` | % PIB | annuelle | `macro` | `WDI_FBCF_PCT` | NE.GDI.FTOT.ZS (2000-2025) | Voir `05_logs/audit_sprint1a.md` |
 | `epargne_pct_pib_wdi` | Épargne nationale brute en % du PIB (WDI) | `macro_annuel.csv` | % PIB | annuelle | `macro` | `WDI_EPARGNE_PCT` | NY.GNS.ICTR.ZS (2000-2025) | Voir `05_logs/audit_sprint1a.md` |
-| `dette_publique_pct_pib_imf` | Dette brute administrations publiques % PIB (FMI WEO) | `macro_annuel.csv` | % PIB | annuelle | `macro` | `IMF_WEO_DEBT` | GGXWDG_NGDP (2000-2025 hors projections, périmètre GG) | Voir `05_logs/audit_sprint1a.md` |
+| `dette_publique_pct_pib_imf` | Dette brute administrations publiques % PIB (FMI WEO) | `macro_annuel.csv` | % PIB | annuelle | `macro` | `IMF_WEO_DEBT` | GGXWDG_NGDP (2000-2025 hors projections, périmètre GG) | `CONTEXTE_2000_2006_UNIQUEMENT` (GG FMI ; dès 2007 utiliser `dette_tresor_*` DTFE/BAM) |
 | `solde_budgetaire_pct_pib_imf` | Solde budgétaire net administrations publiques % PIB (FMI WEO) | `macro_annuel.csv` | % PIB | annuelle | `macro` | `IMF_WEO_BAL` | GGXCNL_NGDP (2000-2025 hors projections, périmètre GG) | Voir `05_logs/audit_sprint1a.md` |
 | `bdt_adj_propose_annuel_mdh` | Volume annuel soumissionné adjudications BDT | `macro_annuel.csv` | MDH | annuelle | `macro` | `BAM_BDT_ADJUDICATIONS` | Somme lundis 2024-2026 | Voir `05_logs/audit_sprint1a.md` |
 | `bdt_adj_levees_brutes_annuel_mdh` | Volume annuel adjugé brut BDT | `macro_annuel.csv` | MDH | annuelle | `macro` | `BAM_BDT_ADJUDICATIONS` | Somme lundis 2024-2026 | Voir `05_logs/audit_sprint1a.md` |
@@ -142,9 +148,9 @@
 | `monia_moy_pct` | Indice MONIA (moyenne mensuelle) | `taux_marches.csv` | % | mensuelle | `macro` | `BAM_MONIA` | Créé en janv. 2020 | Voir `05_logs/audit_sprint1a.md` |
 | `monia_eom_pct` | Indice MONIA (fin de mois) | `taux_marches.csv` | % | mensuelle | `macro` | `BAM_MONIA` | Dernier jour ouvré publié | Voir `05_logs/audit_sprint1a.md` |
 | `interventions_avances_7j_moy_mdh` | Encours interventions BAM : avances_7j | `taux_marches.csv` | MDH | mensuelle | `secteur` | `BAM_ENCOURS_INTERV` | Moyenne mensuelle encours quotidiens | Voir `05_logs/audit_sprint1a.md` |
-| `interventions_reprises_7j_moy_mdh` | Encours interventions BAM : reprises_7j | `taux_marches.csv` | MDH | mensuelle | `secteur` | `BAM_ENCOURS_INTERV` | Moyenne mensuelle encours quotidiens | Voir `05_logs/audit_sprint1a.md` |
+| `interventions_reprises_7j_moy_mdh` | Encours interventions BAM : reprises_7j | `taux_marches.csv` | MDH | mensuelle | `secteur` | `BAM_ENCOURS_INTERV` | Moyenne mensuelle encours quotidiens | `ARCHIVE_EXCLUE_MODELES` (constante à 0 dans `blockcsv/14410`) |
 | `interventions_avances_24h_moy_mdh` | Encours interventions BAM : avances_24h | `taux_marches.csv` | MDH | mensuelle | `secteur` | `BAM_ENCOURS_INTERV` | Moyenne mensuelle encours quotidiens | Voir `05_logs/audit_sprint1a.md` |
-| `interventions_facilites_depots_24h_moy_mdh` | Encours interventions BAM : facilites_depots_24h | `taux_marches.csv` | MDH | mensuelle | `secteur` | `BAM_ENCOURS_INTERV` | Moyenne mensuelle encours quotidiens | Voir `05_logs/audit_sprint1a.md` |
+| `interventions_facilites_depots_24h_moy_mdh` | Encours interventions BAM : facilites_depots_24h | `taux_marches.csv` | MDH | mensuelle | `secteur` | `BAM_ENCOURS_INTERV` | Moyenne mensuelle encours quotidiens | `ARCHIVE_EXCLUE_MODELES` (constante à 0 dans `blockcsv/14410`) |
 | `interventions_pensions_lt_moy_mdh` | Encours interventions BAM : pensions_lt | `taux_marches.csv` | MDH | mensuelle | `secteur` | `BAM_ENCOURS_INTERV` | Moyenne mensuelle encours quotidiens | Voir `05_logs/audit_sprint1a.md` |
 | `interventions_prets_garantis_lt_moy_mdh` | Encours interventions BAM : prets_garantis_lt | `taux_marches.csv` | MDH | mensuelle | `secteur` | `BAM_ENCOURS_INTERV` | Moyenne mensuelle encours quotidiens | Voir `05_logs/audit_sprint1a.md` |
 | `interventions_swap_change_moy_mdh` | Encours interventions BAM : swap_change | `taux_marches.csv` | MDH | mensuelle | `secteur` | `BAM_ENCOURS_INTERV` | Moyenne mensuelle encours quotidiens | Voir `05_logs/audit_sprint1a.md` |
@@ -161,7 +167,7 @@
 | `bdt_5a_pct` | Taux secondaire BDT maturité 5A (fin de mois) | `taux_marches.csv` | % | mensuelle | `macro` | `BAM_BDT_SECONDAIRE` | Interpolation linéaire sans extrapolation | Voir `05_logs/audit_sprint1a.md` |
 | `bdt_10a_pct` | Taux secondaire BDT maturité 10A (fin de mois) | `taux_marches.csv` | % | mensuelle | `macro` | `BAM_BDT_SECONDAIRE` | Interpolation linéaire sans extrapolation | Voir `05_logs/audit_sprint1a.md` |
 | `bdt_15a_pct` | Taux secondaire BDT maturité 15A (fin de mois) | `taux_marches.csv` | % | mensuelle | `macro` | `BAM_BDT_SECONDAIRE` | Interpolation linéaire sans extrapolation | Voir `05_logs/audit_sprint1a.md` |
-| `bdt_30a_pct` | Taux secondaire BDT maturité 30A (fin de mois) | `taux_marches.csv` | % | mensuelle | `macro` | `BAM_BDT_SECONDAIRE` | Interpolation linéaire sans extrapolation | Voir `05_logs/audit_sprint1a.md` |
+| `bdt_30a_pct` | Taux secondaire BDT maturité 30A (fin de mois) | `taux_marches.csv` | % | mensuelle | `macro` | `BAM_BDT_SECONDAIRE` | Interpolation linéaire sans extrapolation | `ARCHIVE_EXCLUE_MODELES` (20 observations ponctuelles uniquement) |
 | `bdt_adj_propose_mdh` | bdt_adj_propose_mdh | `taux_marches.csv` | voir table | mensuelle | `macro` | `Sources Partie 1` | Valeur officielle brute ou agrégée | Voir `05_logs/audit_sprint1a.md` |
 | `bdt_adj_adjuge_mdh` | bdt_adj_adjuge_mdh | `taux_marches.csv` | voir table | mensuelle | `macro` | `Sources Partie 1` | Valeur officielle brute ou agrégée | Voir `05_logs/audit_sprint1a.md` |
 | `bdt_adj_taux_couverture_x` | bdt_adj_taux_couverture_x | `taux_marches.csv` | voir table | mensuelle | `macro` | `Sources Partie 1` | Valeur officielle brute ou agrégée | Voir `05_logs/audit_sprint1a.md` |

@@ -173,13 +173,8 @@
 - **WARN (NA internes > 5%)** — `taux_marches.interventions_bam_total_moy_mdh` : 31/263 (11.8%) entre `2005-02-28` et `2026-12-31` (surliquidité 2005–2007 ou émissions BDT 30A ponctuelles).
 - **WARN (NA internes > 5%)** — `taux_marches.bdt_30a_pct` : 201/221 (91.0%) entre `2006-11-30` et `2025-03-31` (surliquidité 2005–2007 ou émissions BDT 30A ponctuelles).
 - **WARN (NA internes > 5%)** — `falb_annuel.pslb_moy_mdh` : 2/19 (10.5%) entre `2007` et `2025` (surliquidité 2005–2007 ou émissions BDT 30A ponctuelles).
-- **WARN (NA internes > 5%)** — `falb_annuel.reserves_obligatoires_moy_mdh` : 5/18 (27.8%) entre `2008` et `2025` (surliquidité 2005–2007 ou émissions BDT 30A ponctuelles).
-- **WARN (NA internes > 5%)** — `falb_annuel.effet_circulation_fiduciaire_mdh` : 4/18 (22.2%) entre `2008` et `2025` (surliquidité 2005–2007 ou émissions BDT 30A ponctuelles).
-- **WARN (NA internes > 5%)** — `falb_annuel.effet_aor_mdh` : 3/18 (16.7%) entre `2008` et `2025` (surliquidité 2005–2007 ou émissions BDT 30A ponctuelles).
-- **WARN (NA internes > 5%)** — `falb_annuel.effet_tresor_mdh` : 3/18 (16.7%) entre `2008` et `2025` (surliquidité 2005–2007 ou émissions BDT 30A ponctuelles).
-- **WARN (NA internes > 5%)** — `falb_annuel.effet_autres_facteurs_mdh` : 3/18 (16.7%) entre `2008` et `2025` (surliquidité 2005–2007 ou émissions BDT 30A ponctuelles).
-- **WARN (NA internes > 5%)** — `falb_annuel.delta_pslb_dec_dec_mdh` : 3/18 (16.7%) entre `2008` et `2025` (surliquidité 2005–2007 ou émissions BDT 30A ponctuelles).
-- **WARN (NA internes > 5%)** — `falb_annuel.interventions_bam_moy_mdh` : 1/18 (5.6%) entre `2008` et `2025` (surliquidité 2005–2007 ou émissions BDT 30A ponctuelles).
+- **WARN (NA internes > 5%)** — `falb_annuel.reserves_obligatoires_moy_mdh` : 3/19 (15.8%) entre `2007` et `2025` (surliquidité 2005–2007 ou émissions BDT 30A ponctuelles).
+- **WARN (NA internes > 5%)** — `falb_annuel.effet_circulation_fiduciaire_mdh` : 1/19 (5.3%) entre `2007` et `2025` (surliquidité 2005–2007 ou émissions BDT 30A ponctuelles).
 - **WARN (inversion DAT 12M < 6M)** — 7 mois (réalités de collecte mensuelle vérifiées bruts BAM) : 2023-09-30 (2.52% vs 2.49%), 2024-08-31 (2.73% vs 2.53%), 2024-09-30 (2.92% vs 2.52%), 2025-09-30 (2.57% vs 2.48%), 2025-10-31 (2.78% vs 2.71%), 2026-04-30 (2.81% vs 2.78%), 2026-10-31 (2.74% vs 2.62%).
 - **PASS** — `taux_deb_conso_m2018_pct > taux_deb_immobilier_m2018_pct` : violations = 0.
 - **PASS** — Courbe secondaire BDT : inversions `10A < 13s` = 0, `10A < 2A` = 0.
@@ -240,8 +235,8 @@
 | `taux_directeur_long_pct` | `taux_directeur_pct` | 2006-12..2026-12 | 241 | 0.000000 pt | 0.000000 pt | **PASS** | Raccord exact BIS/RA2000 -> BAM |
 
 - **PASS** — Solde budgétaire 2025 (`-60,501 MDH` / `1,720,201 MDH`) = **-3.517%** vs officiel **-3.5%** (écart = 0.017 pt).
-- **PASS** — Identité annuelle FALB (`Σ effets == ΔPSLB Déc-Déc`) sur 13 années propres (hors 2012/2016 coquilles PDF BAM) : écart max = **3.0 MDH** (arrondi cumulé 12 mois en 2015, soit 0,012%) ; écart documenté 2012 = 44.0 MDH.
-- **PASS** — FALB `interventions_bam_moy_mdh` (moy. fins de semaines) vs moy. annuelle `taux_marches.interventions_bam_total_moy_mdh` (quotidien) sur 17 années (`2008–2025`) : écart rel. médian = **0.28%**, max = **6.19%** (2008).
+- **PASS** — Identité annuelle FALB (`Σ effets == ΔPSLB Déc-Déc`) sur 17 années propres (hors 2012/2016 coquilles PDF BAM) : écart max = **3.0 MDH** (arrondi cumulé 12 mois en 2015, soit 0,012%) ; écart documenté 2012 = 44.0 MDH.
+- **PASS** — FALB `interventions_bam_moy_mdh` (moy. fins de semaines) vs moy. annuelle `taux_marches.interventions_bam_total_moy_mdh` (quotidien) sur 18 années (`2008–2025`) : écart rel. médian = **0.28%**, max = **6.19%** (2008).
 - **PASS** — Couverture pré-période ajoutée : `taux_directeur_long_pct` (`2000-01..2006-11`) = **83/83 mois** ; `ipc_ga_hist_mensuel_pct` (`2000-01..2017-12`) = **216/216 mois**.
 
 ## Verdict global : VALIDE (0 FAIL, prêt pour Sprint 1B)

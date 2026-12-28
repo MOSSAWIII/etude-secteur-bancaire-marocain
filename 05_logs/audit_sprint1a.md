@@ -161,13 +161,13 @@
 | `taux_marches.csv` | `bdt_adj_taux_couverture_x` | 2024-01-31 | 2026-12-31 | 36 | 288 | BAM (Adjudications BDT hebdo, lundis 2024-2026) |
 | `falb_annuel.csv` | `besoin_liquidite_moy_mdh` | 2007 | 2025 | 19 | 0 | BAM Rapports annuels 2008-2025 (Tab A7.3 / XI-1 / A8.3 & prose Ch. 2.2/1.9) |
 | `falb_annuel.csv` | `pslb_moy_mdh` | 2007 | 2025 | 17 | 2 | BAM Rapports annuels 2008-2025 (Tab A7.3 / XI-1 / A8.3 & prose Ch. 2.2/1.9) |
-| `falb_annuel.csv` | `reserves_obligatoires_moy_mdh` | 2008 | 2025 | 13 | 6 | BAM Rapports annuels 2008-2025 (Tab A7.3 / XI-1 / A8.3 & prose Ch. 2.2/1.9) |
-| `falb_annuel.csv` | `effet_circulation_fiduciaire_mdh` | 2008 | 2025 | 14 | 5 | BAM Rapports annuels 2008-2025 (Tab A7.3 / XI-1 / A8.3 & prose Ch. 2.2/1.9) |
-| `falb_annuel.csv` | `effet_aor_mdh` | 2008 | 2025 | 15 | 4 | BAM Rapports annuels 2008-2025 (Tab A7.3 / XI-1 / A8.3 & prose Ch. 2.2/1.9) |
-| `falb_annuel.csv` | `effet_tresor_mdh` | 2008 | 2025 | 15 | 4 | BAM Rapports annuels 2008-2025 (Tab A7.3 / XI-1 / A8.3 & prose Ch. 2.2/1.9) |
-| `falb_annuel.csv` | `effet_autres_facteurs_mdh` | 2008 | 2025 | 15 | 4 | BAM Rapports annuels 2008-2025 (Tab A7.3 / XI-1 / A8.3 & prose Ch. 2.2/1.9) |
-| `falb_annuel.csv` | `delta_pslb_dec_dec_mdh` | 2008 | 2025 | 15 | 4 | BAM Rapports annuels 2008-2025 (Tab A7.3 / XI-1 / A8.3 & prose Ch. 2.2/1.9) |
-| `falb_annuel.csv` | `interventions_bam_moy_mdh` | 2008 | 2025 | 17 | 2 | BAM Rapports annuels 2008-2025 (Tab A7.3 / XI-1 / A8.3 & prose Ch. 2.2/1.9) |
+| `falb_annuel.csv` | `reserves_obligatoires_moy_mdh` | 2007 | 2025 | 16 | 3 | BAM Rapports annuels 2008-2025 (Tab A7.3 / XI-1 / A8.3 & prose Ch. 2.2/1.9) |
+| `falb_annuel.csv` | `effet_circulation_fiduciaire_mdh` | 2007 | 2025 | 18 | 1 | BAM Rapports annuels 2008-2025 (Tab A7.3 / XI-1 / A8.3 & prose Ch. 2.2/1.9) |
+| `falb_annuel.csv` | `effet_aor_mdh` | 2007 | 2025 | 19 | 0 | BAM Rapports annuels 2008-2025 (Tab A7.3 / XI-1 / A8.3 & prose Ch. 2.2/1.9) |
+| `falb_annuel.csv` | `effet_tresor_mdh` | 2007 | 2025 | 19 | 0 | BAM Rapports annuels 2008-2025 (Tab A7.3 / XI-1 / A8.3 & prose Ch. 2.2/1.9) |
+| `falb_annuel.csv` | `effet_autres_facteurs_mdh` | 2007 | 2025 | 19 | 0 | BAM Rapports annuels 2008-2025 (Tab A7.3 / XI-1 / A8.3 & prose Ch. 2.2/1.9) |
+| `falb_annuel.csv` | `delta_pslb_dec_dec_mdh` | 2007 | 2025 | 19 | 0 | BAM Rapports annuels 2008-2025 (Tab A7.3 / XI-1 / A8.3 & prose Ch. 2.2/1.9) |
+| `falb_annuel.csv` | `interventions_bam_moy_mdh` | 2007 | 2025 | 19 | 0 | BAM Rapports annuels 2008-2025 (Tab A7.3 / XI-1 / A8.3 & prose Ch. 2.2/1.9) |
 | `falb_annuel.csv` | `source_doc` | 2007 | 2025 | 19 | 0 | BAM Rapports annuels 2008-2025 (Tab A7.3 / XI-1 / A8.3 & prose Ch. 2.2/1.9) |
 | `falb_annuel.csv` | `page_source` | 2007 | 2025 | 19 | 0 | BAM Rapports annuels 2008-2025 (Tab A7.3 / XI-1 / A8.3 & prose Ch. 2.2/1.9) |
 | `falb_annuel.csv` | `notes` | 2007 | 2025 | 19 | 0 | BAM Rapports annuels 2008-2025 (Tab A7.3 / XI-1 / A8.3 & prose Ch. 2.2/1.9) |
@@ -188,13 +188,13 @@
 11. **Projections d'inflation non comparables entre institutions** — BAM publie l'IPC et l'inflation sous-jacente ; HCP (BEE 2027) publie l'indice implicite du PIB (déflateur) ; MEF (REBCMT) publie le prix de consommation des ménages en comptabilité nationale. Chaque indicateur est libellé distinctement dans `projections_officielles.csv`.
 12. **Interventions BAM & reprises de liquidité (`blockcsv/14410`)** — Vérification brute sur 7 881 jours (2005–2026) : les colonnes `Reprises de Liquidité à 7 jours` et `Facilités de dépôts à 24h` ne contiennent aucune valeur numérique non-`-` (`0.000` sur les mois actifs, `NA` sur les 31 mois de surliquidité 2005–2007 entièrement `-`).
 13. **Compléments historiques internationaux Sprint 1A-bis (`*_wdi`, `*_imf`, `ipc_ga_hist_mensuel_pct`, `taux_directeur_long_pct`)** — Aucune colonne primaire BAM ou HCP Base 2014 n'est modifiée ou écrasée. Les séries WDI (`2000–2025`, `NY.GDP.MKTP.CN` converti en MDH) et FMI WEO (`2000–2025`, hors projections `2026–2030`, périmètre *General Government* vs Administration Centrale DTFE/MEF) sont stockées dans des colonnes dédiées. L'IPC mensuel FMI IFS (`M.MA.PCPI_IX`) couvre `2000-01` à `2025-06`. Le taux directeur long `taux_directeur_long_pct` raccorde `2000` (5,00%, RA 2000 p.79/173), `2001-01..2006-11` (BIS `WS_CBPOL D.MA`) et `2006-12..2026-12` (copie exacte BAM).
-14. **Convention unifiée & normalisation `PNT` dans `falb_annuel.csv` (`2007–2025`)** — Tous les effets annuels sont en impact sur la liquidité bancaire (`> 0` expansif, `< 0` restrictif), soit `effet_cf = -(CF_dec_N - CF_dec_N-1)` et `effet_cf + effet_aor + effet_tresor + effet_autres == delta_pslb_dec_dec_mdh`. **Anomalies sources BAM PDF identifiées et documentées** : (a) dans les `RA 2024` et `RA 2025` (Tab. A7.3), `PNT` est affiché avec le signe opposé à `2008–2023` (normalisé par `-PNT` pour vérifier l'identité à ≤ 1 MDH sur chaque mois) ; (b) dans `RA 2016 p.272`, `Déc-15 (-66)` est dupliqué en `Janv-16`, décalant `Billets et Monnaies` d'une colonne et tronquant `Déc-16` (`effet_circulation_fiduciaire_mdh` laissé `NA` pour 2016, sans imputation) ; (c) dans `RA 2018 p.263`, `Juil-18` imprime `-64 484` au lieu de `-63 784` (`PSLB - RO`) ; (d) dans `RA 2012 p.276`, écarts source de `+83 MDH` (Mai-12) et `-39 MDH` (Juin-12).
+14. **Convention unifiée & normalisation dans `falb_annuel.csv` (`2007–2025`, 19 années complètes)** — Tous les effets annuels sont exprimés en impact sur la liquidité bancaire (`> 0` expansif, `< 0` restrictif), soit `effet_cf + effet_aor + effet_tresor + effet_autres == delta_pslb_dec_dec_mdh`. Couverture : **13 années en encours mensuels** (`2007–2010`, `2017–2025`) et **6 années en variations mensuelles** (`2011–2016`). **Conventions et anomalies sources BAM PDF identifiées et vérifiées** : (a) dans les `RA 2024` et `RA 2025` (Tab. A7.3), `PNT` est affiché avec le signe opposé à `2007–2023` (normalisé par `-PNT`, identité exacte à ≤ 1 MDH sur chaque mois) ; (b) dans les `RA 2011` (Tab. A8.3) et `RA 2013` (Tab. A7.3), `Billets et monnaies` est déjà affiché en signe d'impact liquidité (`+` expansif, `-` restrictif), contrairement à `2012/2014/2015/2016` ; (c) dans `RA 2016 p.272`, `Déc-15 (-66)` est dupliqué en `Janv-16`, décalant `Billets et Monnaies` d'une colonne et tronquant `Déc-16` (aucun effet annuel FALB CF cité en prose dans `RA 2016` ni `RA 2017` → laissé `NA`, sans imputation) ; (d) dans `RA 2018 p.263`, `Juil-18` imprime `-64 484` au lieu de `-63 784` (`PSLB - RO`) ; (e) dans `RA 2012 p.276`, écarts source de `+83 MDH` (Mai-12) et `-39 MDH` (Juin-12).
 
 ## 4. Séries manquantes, partielles ou bloquées (et pistes de complétion)
 
 | Série / Source | Statut | Cause exacte | Piste de complétion |
 |---|---|---|---|
-| **Facteurs Autonomes de Liquidité Bancaire (FALB) mensuels** (`bkam.ma`) | `PARTIEL_RESOLU` | Pas de CSV mensuel sur `bkam.ma`, mais **série annuelle 2007–2025** extraite proprement dans `falb_annuel.csv` (11 années en niveaux complets, 4 années en variations Tab A7.3, 4 années en moyennes prose ; `effet_cf` `NA` en 2016 pour coquille PDF BAM). | Couverture annuelle suffisante pour l'analyse structurelle Sprint 1B. |
+| **Facteurs Autonomes de Liquidité Bancaire (FALB)** (`bkam.ma`) | `RESOLU_ANNUEL` | Pas de CSV mensuel sur `bkam.ma`, mais **série annuelle continue 2007–2025** extraite dans `falb_annuel.csv` (13 ans en niveaux + 6 ans en variations Tab A7.3/A8.3/XI-1/A9.3 ; `effet_cf` `NA` en 2016 uniquement pour coquille PDF BAM). | Série prête pour l'analyse structurelle Sprint 1B. |
 | **Prévision chiffrée du besoin de liquidité 2026–2028** (BAM) | `NA` | Non publiée dans le texte/tableaux du RPM T4 2026 (seul le réalisé oct.–nov. 2026 de 136,2 MMDH figure p. 31). | À suivre dans les prochaines éditions du RPM / conférence de presse BAM. |
 | **AMMC OPCVM hebdomadaire & indicateurs mensuels** (`ammc.ma`) | `BLOQUE_TEMP` | Timeout TCP récurrent (`ConnectTimeoutError` sur port 443) lors des 2 tentatives de téléchargement. | Non bloquant : les séries mensuelles officielles OPCVM monétaires (T05) et obligations (T26) sont complètes via BAM. |
 | **Dette du Trésor trimestrielle DTFE post-2022T4** | `PARTIEL` | `dette-tresor-trimestriel.xls` arrête l'encours à `2022T4`. | Annuels 2023–2025 complétés (BAM RPM T4 2026 Tab. 4.4) + série longue FMI WEO `2000–2025` (`dette_publique_pct_pib_imf`). |
@@ -206,6 +206,12 @@
 | **Courbe secondaire BDT 2000–2002** | `NA` | Aucune publication retournée avant 2003 sur l'endpoint `blockcsv/2340` de BAM. | `NA` conservé conformément aux règles strictes. |
 | **Comptes nationaux annuels 2000–2006** | `RESOLU_WDI` | Les fichiers HCP Base 2007 (`data.gov.ma`) débutent en 2007. | Complétés `2000–2025` en colonnes dédiées `*_wdi` (Banque Mondiale WDI, sans mélange avec HCP Base 2014). |
 
-## 5. Verdict Sprint 1A / 1A-FIX / 1A-bis
+## 5. Règles d'usage & garde-fous pour les Sprints 1B / 1C
 
-La base de données propre de la Partie 1 (6 tables CSV, couverture `2000–2026` enrichie et recoupée) est constituée, traçable, auditée et prête pour le lancement du **Sprint 1B**.
+- **PIB long (`2000–2025`)** : `pib_nominal_wdi_mdh` et `pib_reel_croiss_wdi_pct` (rétropolés Base 2014 par la Banque Mondiale avec `0,000 %` / `0,000 pt` d'écart sur `2014–2025`) servent de série longue ; en revanche **`va_agricole_croiss_wdi_pct`** (inclut la pêche) est marquée **`PERIMETRE_DIFFERENT_NE_PAS_CHAINER`** vis-à-vis de la VA agricole HCP (`va_agricole_croiss_b2014_pct`).
+- **Dette publique vs. Dette du Trésor** : **`dette_publique_pct_pib_imf`** (*General Government*, FMI WEO) est marquée **`CONTEXTE_2000_2006_UNIQUEMENT`** ; à partir de `2007`, la série de référence est `dette_tresor_*` (DTFE / BAM).
+- **Colonnes archivées hors modèles** : marquer explicitement **`ARCHIVE_EXCLUE_MODELES`** les 3 colonnes `interventions_reprises_7j_moy_mdh`, `interventions_facilites_depots_24h_moy_mdh` (constantes à `0` dans le flux brut BAM `blockcsv/14410`) et `bdt_30a_pct` (20 observations ponctuelles).
+
+## 6. Verdict Sprint 1A (clôturé — 1A / 1A-FIX / 1A-bis / 1A-FINAL)
+
+La base de données propre de la Partie 1 (6 tables CSV, couverture `2000–2026` enrichie, FALB `2007–2025` complet, règles d'usage verrouillées) est constituée, traçable, auditée et prête pour le lancement du **Sprint 1B**.

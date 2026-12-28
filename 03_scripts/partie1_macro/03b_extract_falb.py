@@ -32,8 +32,16 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[2]
 RAW_BAM = ROOT / "01_raw" / "partie1_macro" / "bam"
+RAW_BF = ROOT / "01_raw" / "partie1_macro" / "backfill_intl"
 CLEAN_DIR = ROOT / "02_clean" / "partie1_macro"
 CLEAN_DIR.mkdir(parents=True, exist_ok=True)
+
+
+def resolve_ra_path(yr: int) -> Path:
+    p_bf = RAW_BF / f"bam_ra_{yr}.pdf"
+    if p_bf.exists():
+        return p_bf
+    return RAW_BAM / f"bam_ra_{yr}.pdf"
 
 
 def parse_fr_int(tok: str) -> float:
@@ -127,7 +135,7 @@ def extract_a73_table(yr: int, pidx: int, pnt_sign_flip: bool = False) -> pd.Dat
     Extract rotated Tableau A7.3 / XI-1 / A8.3 from a BAM Annual Report PDF.
     Returns DataFrame indexed by month label [0..12] (0=Dec N-1, 1=Jan N, ..., 12=Dec N).
     """
-    doc = fitz.open(RAW_BAM / f"bam_ra_{yr}.pdf")
+    doc = fitz.open(resolve_ra_path(yr))
     page = doc[pidx]
     d = page.get_text("dict")
     rot = []
@@ -261,7 +269,9 @@ def extract_a73_table(yr: int, pidx: int, pnt_sign_flip: bool = False) -> pd.Dat
 def verify_and_build() -> pd.DataFrame:
     # Levels PDFs: (year, 0-based page idx, pnt_sign_flip, source_doc, page_label)
     level_specs = [
+        (2007, 220, False, "BAM RA 2007", "p.221 Tab XI-1"),
         (2008, 255, False, "BAM RA 2008", "p.256 Tab XI-1"),
+        (2009, 263, False, "BAM RA 2009", "p.264 Tab A9.3"),
         (2010, 254, False, "BAM RA 2010", "p.255 Tab A8.3"),
         (2017, 252, False, "BAM RA 2017", "p.253 Tab A7.3"),
         (2018, 262, False, "BAM RA 2018", "p.263 Tab A7.3"),
@@ -273,13 +283,15 @@ def verify_and_build() -> pd.DataFrame:
         (2024, 316, True,  "BAM RA 2024", "p.317 Tab A7.3"),
         (2025, 318, True,  "BAM RA 2025", "p.319 Tab A7.3"),
     ]
-    # Monthly variations PDFs: (year, 0-based page idx, prose_besoin_mmdh, prose_pslb_mmdh, prose_ro_mmdh, prose_interv_mmdh, source_doc, page_label)
-    # Note: sign in prose: negative = deficit / need
+    # Monthly variations PDFs: (year, 0-based page idx, prose_besoin_mmdh, prose_pslb_mmdh, prose_ro_mmdh, prose_interv_mmdh, cf_already_liq_sign, source_doc, page_label)
+    # Note: in RA 2011 & RA 2013, 'Billets et Monnaies' is already printed with its liquidity-impact sign (+ = expansive).
     var_specs = [
-        (2012, 275, -61800.0, -41300.0, 20500.0, 62000.0, "BAM RA 2012", "p.114 prose + p.276 Tab A7.3"),
-        (2014, 257, -52800.0, -42600.0, np.nan,  54700.0, "BAM RA 2014", "p.154 prose + p.258 Tab A7.3"),
-        (2015, 263, -32700.0, np.nan,   np.nan,  34600.0, "BAM RA 2015", "p.160 prose + p.264 Tab A7.3"),
-        (2016, 271, -14400.0, np.nan,   np.nan,  15500.0, "BAM RA 2016", "p.167 prose + p.272 Tab A7.3 ; interv. RA 2017 p.157"),
+        (2011, 281, -23700.0, -1100.0,  22600.0, 23600.0, True,  "BAM RA 2011", "p.118-120 prose + p.282 Tab A8.3"),
+        (2012, 275, -61800.0, -41300.0, 20500.0, 62000.0, False, "BAM RA 2012", "p.114 prose + p.276 Tab A7.3"),
+        (2013, 257, -69200.0, -53300.0, 16000.0, 69600.0, True,  "BAM RA 2013", "p.160 prose + p.258 Tab A7.3 ; interv. RA 2014 p.154"),
+        (2014, 257, -52800.0, -42600.0, np.nan,  54700.0, False, "BAM RA 2014", "p.154 prose + p.258 Tab A7.3"),
+        (2015, 263, -32700.0, np.nan,   np.nan,  34600.0, False, "BAM RA 2015", "p.160 prose + p.264 Tab A7.3"),
+        (2016, 271, -14400.0, np.nan,   np.nan,  15500.0, False, "BAM RA 2016", "p.167 prose + p.272 Tab A7.3 ; interv. RA 2017 p.157"),
     ]
 
     records: dict[int, dict] = {}
@@ -331,15 +343,16 @@ def verify_and_build() -> pd.DataFrame:
             "notes": " ; ".join(note_parts),
         }
 
-    # 2. Monthly variations PDFs (2012, 2014, 2015, 2016)
-    print("\n=== Checking VARIATIONS A7.3 tables ===")
-    for yr, pidx, bes_m, pslb_m, ro_m, int_m, sdoc, plbl in var_specs:
+    # 2. Monthly variations PDFs (2011-2016)
+    print("\n=== Checking VARIATIONS A7.3 / A8.3 tables ===")
+    for yr, pidx, bes_m, pslb_m, ro_m, int_m, cf_liq_sign, sdoc, plbl in var_specs:
         df = extract_a73_table(yr, pidx, pnt_sign_flip=False)
         sub = df.iloc[1:13]
-        # Identity on monthly variations: delta_PSLB = delta_AOR + delta_PNT + delta_Autres - delta_CF
-        calc_dp = sub["aor"] + sub["pnt"] + sub["autres"] - sub["cf"]
+        # Identity on monthly variations: delta_PSLB = delta_AOR + delta_PNT + delta_Autres + cf_liq
+        cf_liq_s = sub["cf"] if cf_liq_sign else -sub["cf"]
+        calc_dp = sub["aor"] + sub["pnt"] + sub["autres"] + cf_liq_s
         err_dp = (calc_dp - sub["pslb"]).abs()
-        print(f"  RA {yr} (vars): max|dPSLB_err|={err_dp.max():.1f} MDH")
+        print(f"  RA {yr} (vars, cf_liq_sign={cf_liq_sign}): max|dPSLB_err|={err_dp.max():.1f} MDH")
         if yr == 2016:
             # Verify BAM typesetter 1-column right-shift on CF (Dec-15 '-66' duplicated in Jan-16, Dec-16 truncated)
             cf_shifted_11 = df["cf"].iloc[2:13].reset_index(drop=True)
@@ -357,15 +370,18 @@ def verify_and_build() -> pd.DataFrame:
                 "Moy. besoin issue de RA 2016 p.167 (-14 400 MDH) et interv. moy. issue de RA 2017 p.157 (15 500 MDH) ; "
                 "effets AOR/Trésor/Autres/ΔPSLB = somme 12 var. mensuelles Tab A7.3 ; "
                 f"CF annuel laissé NA (coquille PDF BAM p.272 : Déc-15 '-66' dupliqué en Janv-16 décalant Billets et Monnaies d'1 col. et tronquant Déc-16 ; "
+                f"aucun effet annuel FALB CF cité en prose dans RA 2016 p.167/181/202/224 ni RA 2017 p.162/172 ; "
                 f"vérif. 11 mois Janv-Nov décalée exacte à {err_11.max():.1f} MDH ; CF Déc-16 implicite = {implied_dec16_cf:+.0f} MDH, effet annuel implicite = {implied_ann_cf_eff:+.0f} MDH)"
             )
         else:
-            d_cf = -float(sub["cf"].sum())
+            d_cf = float(cf_liq_s.sum())
             d_aor = float(sub["aor"].sum())
             d_pnt = float(sub["pnt"].sum())
             d_aut = float(sub["autres"].sum())
             d_pslb = float(sub["pslb"].sum())
-            note = "Moy. annuelles issues de la prose officielle (MMDH->MDH) ; effets annuels = somme des 12 variations mensuelles Tab A7.3"
+            note = "Moy. annuelles issues de la prose officielle (MMDH->MDH) ; effets annuels = somme des 12 variations mensuelles Tab A7.3/A8.3"
+            if cf_liq_sign:
+                note += " (Billets et monnaies déjà affichés en signe d'impact liquidité dans ce rapport)"
             if yr == 2012:
                 note += " ; écarts source PDF BAM p.276 sur Mai-12 (+83 MDH) et Juin-12 (-39 MDH)"
         records[yr] = {
@@ -385,31 +401,9 @@ def verify_and_build() -> pd.DataFrame:
             "notes": note,
         }
 
-    # 3. Prose-only reference years (2007, 2009, 2011, 2013) quoted verbatim inside RA 2008, 2010, 2012, 2014, 2015
-    prose_only = [
-        (2007, -4500.0, 44800.0, np.nan, np.nan, "BAM RA 2008", "p.108 prose", "Moy. annuelle citée en comparaison de 2008 ; détail FALB non publié dans les PDF téléchargés"),
-        (2009, -17700.0, 22000.0, np.nan, np.nan, "BAM RA 2010", "p.110-111 prose", "Moy. annuelle citée en comparaison de 2010 ; détail FALB annuel NA"),
-        (2011, -23700.0, -1100.0, 22600.0, 24000.0, "BAM RA 2012", "p.114 prose", "Moy. annuelle citée en comparaison de 2012 ; détail FALB annuel NA"),
-        (2013, -69200.0, -53200.0, np.nan, 69600.0, "BAM RA 2014 & RA 2015", "RA14 p.154 / RA15 p.160", "PSLB 2013 = -42,6 - 10,6 = -53,2 MMDH ; besoin = -52,8 - 16,4 = -69,2 MMDH (RA15 p.160)"),
-    ]
-    for yr, bes_m, pslb_m, ro_m, int_m, sdoc, plbl, note in prose_only:
-        records[yr] = {
-            "annee": yr,
-            "date": f"{yr}-12-31",
-            "besoin_liquidite_moy_mdh": bes_m,
-            "pslb_moy_mdh": pslb_m,
-            "reserves_obligatoires_moy_mdh": ro_m,
-            "effet_circulation_fiduciaire_mdh": np.nan,
-            "effet_aor_mdh": np.nan,
-            "effet_tresor_mdh": np.nan,
-            "effet_autres_facteurs_mdh": np.nan,
-            "delta_pslb_dec_dec_mdh": np.nan,
-            "interventions_bam_moy_mdh": int_m,
-            "source_doc": sdoc,
-            "page_source": plbl,
-            "notes": note,
-        }
-
+    # Note vérifiée : RA 2011 (23,6 MMDH p.120 vs 24 MMDH cité dans RA 2012 p.114)
+    records[2011]["notes"] += " ; interv. moy. 23 600 MDH (RA 2011 p.120, vs 24 000 arrondi dans RA 2012 p.114)"
+    records[2013]["notes"] += " ; PSLB 2013 = -53 300 MDH (RA 2013 p.160)"
     # Check 2014-2015 prose cross-check consistency note (RA 2016 p.167 cites 2014=52.8, 2015=33.2 vs RA 2015 p.160 cites 2014=52.3, 2015=32.7)
     records[2014]["notes"] += " ; révisé ultérieurement à -52 800 MDH dans RA 2016 p.167 (vs -52 300 MDH dans RA 2015 p.160)"
     records[2015]["notes"] += " ; révisé ultérieurement à -33 200 MDH dans RA 2016 p.167 (ici valeur RA 2015 p.160)"

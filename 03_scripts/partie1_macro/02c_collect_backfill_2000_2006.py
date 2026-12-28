@@ -50,6 +50,22 @@ def fetch(url: str, timeout: int = 35, retries: int = 3, verify: bool = True) ->
 
 def save(log: list[dict], source_id: str, url: str, dest: Path, verify: bool = True, notes: str = "") -> None:
     rel = dest.relative_to(ROOT).as_posix()
+    if dest.exists() and dest.stat().st_size > 1000:
+        sz = dest.stat().st_size
+        log.append(
+            {
+                "source_id": source_id,
+                "url": url,
+                "date_acces": TODAY,
+                "status_code": 200,
+                "bytes": sz,
+                "local_path": rel,
+                "statut": "OK",
+                "notes": f"{notes} (cache local existant)".strip(),
+            }
+        )
+        print(f"[SKIP] {source_id}: {dest.name} ({sz:,} B)", flush=True)
+        return
     try:
         r = fetch(url, verify=verify)
         dest.write_bytes(r.content)
@@ -130,6 +146,16 @@ def main() -> None:
     ]
     for sid, u, fn, note in bam_ras:
         save(log, sid, u, RAW_BAM / fn, verify=False, notes=note)
+
+    print("\n=== [4/4] Sprint 1A-FINAL : BAM Annual Reports 2007, 2009, 2011, 2013 ===", flush=True)
+    bam_final_ras = [
+        ("BAM_RA_2007", "https://www.bkam.ma/content/download/17899/145922/rp2007.pdf", "bam_ra_2007.pdf", "FALB 2007 (vérification annexe)"),
+        ("BAM_RA_2009", "https://www.bkam.ma/content/download/17897/145916/rp2009.pdf", "bam_ra_2009.pdf", "FALB 2009"),
+        ("BAM_RA_2011", "https://www.bkam.ma/content/download/17894/145908/rp2011.pdf", "bam_ra_2011.pdf", "FALB 2011"),
+        ("BAM_RA_2013", "https://www.bkam.ma/content/download/14716/123206/DERI-RAPPORT+ANNUEL+40131aot_EXE.pdf", "bam_ra_2013.pdf", "FALB 2013"),
+    ]
+    for sid, u, fn, note in bam_final_ras:
+        save(log, sid, u, RAW_INTL / fn, verify=False, notes=note)
 
     LOG_FILE.write_text(json.dumps(log, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"\nDone. Log -> {LOG_FILE} ({len(log)} entries)", flush=True)

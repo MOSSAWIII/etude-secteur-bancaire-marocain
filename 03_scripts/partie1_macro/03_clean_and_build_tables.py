@@ -133,12 +133,25 @@ def read_bam_wide_excel(path: Path, sheet=0) -> pd.DataFrame:
 
     dates = []
     valid_cols = []
+    prev_ym: tuple[int, int] | None = None
+    max_allowed_year = dt.date.today().year
     for ci in range(1, df.shape[1]):
         v = df.iloc[date_row, ci]
         if pd.isna(v):
             continue
         try:
-            d_str = to_eom(pd.to_datetime(v))
+            ts = pd.to_datetime(v)
+            if ts.year > max_allowed_year and prev_ym is not None:
+                py, pm = prev_ym
+                exp_y, exp_m = (py + 1, 1) if pm == 12 else (py, pm + 1)
+                if ts.month == exp_m and exp_y <= max_allowed_year:
+                    print(
+                        f"  [FIX HEADER TYPO] {path.name} col={ci}: "
+                        f"{ts.date()} -> {exp_y:04d}-{exp_m:02d} (sequential header)"
+                    )
+                    ts = pd.Timestamp(exp_y, exp_m, 1)
+            prev_ym = (ts.year, ts.month)
+            d_str = to_eom(ts)
             dates.append(d_str)
             valid_cols.append(ci)
         except Exception:
@@ -822,25 +835,50 @@ def build_macro_annuel(mon_df: pd.DataFrame, q_df: pd.DataFrame, tm_df: pd.DataF
     base["demande_interieure_croiss_b2014_pct"] = di_vol_ann.pct_change(fill_method=None) * 100.0
 
     # HCP Base 2007 annuel (strictement séparé, colonnes _b2007)
+    # Note critique prouvée dans les bruts HCP Base 2007 :
+    #   - 2007-2013 : encours aux prix constants de 2007 -> croissance = (V_t / V_{t-1} - 1) * 100
+    #   - 2014-2020 : encours aux prix de l'année précédente (non chaînés) -> croissance = (V_t / N_{t-1} - 1) * 100
     pib_nom_07 = read_hcp_wide_xlsx(RAW_HCP / "hcp_i_i3211_data.xlsx", is_quarterly=False)
     pib_vol_07 = read_hcp_single_row_b2007(RAW_HCP / "hcp_i_i3161_data.xlsx")
     va_vol_07 = read_hcp_wide_xlsx(RAW_HCP / "hcp_i_i3162_data.xlsx", is_quarterly=False)
+    va_nom_07 = read_hcp_wide_xlsx(RAW_HCP / "hcp_i_i3142_data.xlsx", is_quarterly=False)
     fbcf_nom_07 = read_hcp_wide_xlsx(RAW_HCP / "hcp_i_i1448_data.xlsx", is_quarterly=False)
 
-    base["pib_nominal_b2007_mdh"] = pick_col(pib_nom_07, "total", "r02|")
-    base["pib_reel_croiss_b2007_pct"] = pib_vol_07.pct_change(fill_method=None) * 100.0
-    # Drop 2014 YoY jump if HCP spliced internally inside Base 2007 (flag checked in audit)
-    va_agri_07 = pick_col(va_vol_07, "agriculture", "r03|")
-    va_tot_07 = pick_col(va_vol_07, "total", "r02|")
-    base["va_agricole_croiss_b2007_pct"] = va_agri_07.pct_change(fill_method=None) * 100.0
-    base["va_non_agricole_croiss_b2007_pct"] = (va_tot_07 - va_agri_07).pct_change(fill_method=None) * 100.0
+    pib_nom_07_s = pick_col(pib_nom_07, "total", "r02|")
+    base["pib_nominal_b2007_mdh"] = pib_nom_07_s
+
+    def calc_b2007_growth(vol_s: pd.Series, nom_s: pd.Series) -> pd.Series:
+        out_g = {}
+        for yr in sorted(vol_s.index):
+            if (yr - 1) not in vol_s.index or pd.isna(vol_s.get(yr)):
+                continue
+            if yr <= 2013:
+                denom = vol_s.get(yr - 1)
+            else:
+                denom = nom_s.get(yr - 1)
+            if pd.notna(denom) and denom > 0:
+                out_g[yr] = (vol_s.loc[yr] / denom - 1.0) * 100.0
+        return pd.Series(out_g)
+
+    va_agri_v07 = pick_col(va_vol_07, "agriculture", "r03|")
+    va_tot_v07 = pick_col(va_vol_07, "total", "r02|")
+    va_agri_n07 = pick_col(va_nom_07, "agriculture", "r03|")
+    va_tot_n07 = pick_col(va_nom_07, "total", "r02|")
+
+    base["pib_reel_croiss_b2007_pct"] = calc_b2007_growth(pib_vol_07, pib_nom_07_s)
+    base["va_agricole_croiss_b2007_pct"] = calc_b2007_growth(va_agri_v07, va_agri_n07)
+    base["va_non_agricole_croiss_b2007_pct"] = calc_b2007_growth(va_tot_v07 - va_agri_v07, va_tot_n07 - va_agri_n07)
     base["fbcf_nominal_b2007_mdh"] = pick_col(fbcf_nom_07, "total", "r02|")
     base["taux_investissement_b2007_pct"] = (base["fbcf_nominal_b2007_mdh"] / base["pib_nominal_b2007_mdh"]) * 100.0
 
     # Inflation moyenne annuelle (uniquement années complètes de 12 mois)
     mon_y = mon_df.copy()
     mon_y["yr"] = mon_y.index.str[:4].astype(int)
-    for src_col, dst_col in [("ipc_ga_pct", "ipc_ga_moy_annuelle_pct"), ("inflation_sous_jacente_ga_pct", "inflation_sous_jacente_moy_annuelle_pct")]:
+    for src_col, dst_col in [
+        ("ipc_ga_pct", "ipc_ga_moy_annuelle_pct"),
+        ("ipc_ga_hcp_calc_pct", "ipc_ga_hcp_moy_annuelle_pct"),
+        ("inflation_sous_jacente_ga_pct", "inflation_sous_jacente_moy_annuelle_pct"),
+    ]:
         agg = mon_y.groupby("yr")[src_col].agg(["mean", "count"])
         base[dst_col] = agg.loc[agg["count"] == 12, "mean"]
 

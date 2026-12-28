@@ -49,7 +49,8 @@
 | `va_non_agricole_croiss_b2007_pct` | Croissance VA non agricole (Base 2007) | `macro_annuel.csv` | % | annuelle | `macro` | `HCP_I_I3162` | (VA tot - VA agri) YoY % | Voir `05_logs/audit_sprint1a.md` |
 | `fbcf_nominal_b2007_mdh` | FBCF courante (Base 2007) | `macro_annuel.csv` | MDH | annuelle | `macro` | `HCP_I_I1448` | Série séparée Base 2007 | Voir `05_logs/audit_sprint1a.md` |
 | `taux_investissement_b2007_pct` | Taux d'investissement FBCF (Base 2007) | `macro_annuel.csv` | % PIB | annuelle | `macro` | `HCP_I_I1448` | FBCF / PIB B2007 * 100 | Voir `05_logs/audit_sprint1a.md` |
-| `ipc_ga_moy_annuelle_pct` | Inflation IPC moyenne annuelle (12 mois complets) | `macro_annuel.csv` | % | annuelle | `macro` | `BAM_INFLATION` | Moyenne simple des 12 mois | Voir `05_logs/audit_sprint1a.md` |
+| `ipc_ga_moy_annuelle_pct` | Inflation IPC moyenne annuelle BAM (12 mois complets) | `macro_annuel.csv` | % | annuelle | `macro` | `BAM_INFLATION` | Moyenne simple des 12 mois BAM (NA en 2025) | Voir `05_logs/audit_sprint1a.md` |
+| `ipc_ga_hcp_moy_annuelle_pct` | Inflation IPC moyenne annuelle HCP Base 2017 (12 mois complets) | `macro_annuel.csv` | % | annuelle | `macro` | `HCP_I_I4166` | Moyenne simple 12 mois HCP (2018–2025 complet) | Voir `05_logs/audit_sprint1a.md` |
 | `inflation_sous_jacente_moy_annuelle_pct` | Inflation sous-jacente moyenne annuelle (12 mois complets) | `macro_annuel.csv` | % | annuelle | `macro` | `BAM_INFLATION` | Moyenne simple des 12 mois | Voir `05_logs/audit_sprint1a.md` |
 | `dette_tresor_totale_mdh` | Encours dette directe du Trésor (fin de période) | `macro_annuel.csv` | MDH | annuelle | `macro` | `MEF_DETTE / BAM_RPM_T4` | 2007-2022 xls DTFE ; 2023-2025 RPM Tab 4.4 | Voir `05_logs/audit_sprint1a.md` |
 | `dette_tresor_interieure_mdh` | Encours dette intérieure du Trésor | `macro_annuel.csv` | MDH | annuelle | `macro` | `MEF_DETTE / BAM_RPM_T4` | CT + MLT intérieur | Voir `05_logs/audit_sprint1a.md` |

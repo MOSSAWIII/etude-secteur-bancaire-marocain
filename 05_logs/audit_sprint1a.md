@@ -6,7 +6,7 @@
 
 ## 1. Contrôles de cohérence et d'intégrité
 
-- `macro_annuel.csv` : 27 lignes, 31 colonnes, doublons sur `annee` = **0**
+- `macro_annuel.csv` : 27 lignes, 32 colonnes, doublons sur `annee` = **0**
 - `macro_trimestriel.csv` : 79 lignes, 35 colonnes, doublons sur `trimestre` = **0**
 - `monetaire_mensuel.csv` : 324 lignes, 32 colonnes, doublons sur `date` = **0**
 - `taux_marches.csv` : 324 lignes, 31 colonnes, doublons sur `date` = **0**
@@ -42,8 +42,9 @@
 | `macro_annuel.csv` | `va_non_agricole_croiss_b2007_pct` | 2008 | 2020 | 13 | 14 | HCP Base 2007 (data.gov.ma i_i1448/3161/3162/3211) |
 | `macro_annuel.csv` | `fbcf_nominal_b2007_mdh` | 2007 | 2020 | 14 | 13 | HCP Base 2007 (data.gov.ma i_i1448/3161/3162/3211) |
 | `macro_annuel.csv` | `taux_investissement_b2007_pct` | 2007 | 2019 | 13 | 14 | HCP Base 2007 (data.gov.ma i_i1448/3161/3162/3211) |
-| `macro_annuel.csv` | `ipc_ga_moy_annuelle_pct` | 2018 | 2024 | 7 | 20 | BAM (inflation et inflation sous-jacente, moy. 12 mois) |
-| `macro_annuel.csv` | `inflation_sous_jacente_moy_annuelle_pct` | 2018 | 2025 | 8 | 19 | BAM (inflation et inflation sous-jacente, moy. 12 mois) |
+| `macro_annuel.csv` | `ipc_ga_moy_annuelle_pct` | 2018 | 2024 | 7 | 20 | BAM / HCP (moy. annuelle sur 12 mois complets) |
+| `macro_annuel.csv` | `ipc_ga_hcp_moy_annuelle_pct` | 2018 | 2025 | 8 | 19 | BAM / HCP (moy. annuelle sur 12 mois complets) |
+| `macro_annuel.csv` | `inflation_sous_jacente_moy_annuelle_pct` | 2018 | 2025 | 8 | 19 | BAM / HCP (moy. annuelle sur 12 mois complets) |
 | `macro_annuel.csv` | `dette_tresor_totale_mdh` | 2007 | 2025 | 19 | 8 | MEF/DTFE (2007-2022 xls) + BAM RPM T4 2026 Tab 4.4 (2023-2025) |
 | `macro_annuel.csv` | `dette_tresor_interieure_mdh` | 2007 | 2025 | 19 | 8 | MEF/DTFE (2007-2022 xls) + BAM RPM T4 2026 Tab 4.4 (2023-2025) |
 | `macro_annuel.csv` | `dette_tresor_exterieure_mdh` | 2007 | 2025 | 19 | 8 | MEF/DTFE (2007-2022 xls) + BAM RPM T4 2026 Tab 4.4 (2023-2025) |
@@ -112,7 +113,7 @@
 | `monetaire_mensuel.csv` | `depots_dat_mdh` | 2001-12-31 | 2026-10-31 | 299 | 25 | BAM T06 (Agrégats de monnaie) |
 | `monetaire_mensuel.csv` | `depots_bancaires_total_mdh` | 2001-12-31 | 2026-10-31 | 299 | 25 | BAM T06 (Agrégats de monnaie) |
 | `monetaire_mensuel.csv` | `opcvm_monetaires_encours_mdh` | 2005-01-31 | 2026-10-31 | 262 | 62 | BAM T05 (OPCVM monétaires — actif total) |
-| `monetaire_mensuel.csv` | `opcvm_obligations_encours_mdh` | 2011-12-31 | 2026-10-31 | 177 | 147 | BAM T26 (OPCVM obligations — actif total) |
+| `monetaire_mensuel.csv` | `opcvm_obligations_encours_mdh` | 2011-12-31 | 2026-10-31 | 179 | 145 | BAM T26 (OPCVM obligations — actif total) |
 | `monetaire_mensuel.csv` | `ipc_indice_b2017` | 2017-01-31 | 2026-08-31 | 116 | 208 | HCP IPC Base 100 2017 (data.gov.ma i_i4166) |
 | `monetaire_mensuel.csv` | `ipc_ga_hcp_calc_pct` | 2018-01-31 | 2026-08-31 | 104 | 220 | HCP IPC Base 100 2017 (glissement annuel calculé depuis i_i4166) |
 | `monetaire_mensuel.csv` | `ipc_ga_pct` | 2018-01-31 | 2026-11-30 | 105 | 219 | BAM (inflation et inflation sous-jacente) |
@@ -151,17 +152,18 @@
 
 ## 3. Ruptures méthodologiques et changements de base documentés
 
-1. **Comptes nationaux HCP : Base 2007 vs Base 2014** — Aucune concaténation entre bases. Les séries Base 2014 (`_b2014`, 2014–2025 annuel / T1-2014–T2-2026 trimestriel) et Base 2007 (`_b2007`, 2007–2020 annuel) sont conservées dans des colonnes strictement séparées. Note : dans le fichier brut HCP `i_i3161` (Base 2007 volume), la valeur 2014 marque un ressaut par rapport à 2013 ; vérifier avant tout calcul de croissance sur l'année 2014 en Base 2007.
+1. **Comptes nationaux HCP : Base 2007 vs Base 2014** — Aucune concaténation entre bases. Les séries Base 2014 (`_b2014`, 2014–2025 annuel / T1-2014–T2-2026 trimestriel) et Base 2007 (`_b2007`, 2007–2020 annuel) sont conservées dans des colonnes strictement séparées. **Correction Sprint 1A-FIX** : dans `i_i3161` et `i_i3162` (Base 2007), les niveaux basculent des prix constants 2007 (2007–2013) aux prix de l'année précédente non chaînés (2014–2020) ; la croissance 2014–2020 est donc calculée par `V_t / N_{t-1} - 1` (à partir de `i_i3211` et `i_i3142`), corrigeant les artefacts initiaux (`2014 : +2,67%` au lieu de `+9,59%`, `2016 : +1,06%` au lieu de `+3,21%`).
 2. **Statistiques monétaires BAM harmonisées (décembre 2001)** — Toutes les séries BAM (Tableaux 1 à 26) démarrent en décembre 2001 (`NA` avant). L'archive `1985–nov. 2001` (`AgregatsDeMonnaie.xls`) est conservée en brut uniquement et non collée à la base actuelle.
 3. **Dates de référence mensuelles BAM** — Les fichiers Excel BAM utilisent parfois des jours hétérogènes dans le même mois (`YYYY-MM-01`, `YYYY-MM-22`, `YYYY-MM-23`, `YYYY-MM-25`). Toutes les clés mensuelles sont normalisées en **fin de mois** (`YYYY-MM-DD`).
 4. **Avoirs officiels de réserve (AOR) — réforme du 30 novembre 2015** — Note de bas de page officielle BAM T09 signalant une modification méthodologique du calcul des avoirs extérieurs à compter du 30 novembre 2015.
-5. **OPCVM monétaires & obligations (BAM Tableaux 5 et 26)** — Séries disponibles respectivement depuis **janvier 2005** (T05) et **décembre 2011** (T26) ; `NA` avant.
+5. **OPCVM monétaires & obligations (BAM Tableaux 5 et 26)** — Séries disponibles respectivement depuis **janvier 2005** (T05) et **décembre 2011** (T26) ; `NA` avant. **Correction Sprint 1A-FIX** : les fautes de frappe d'en-tête Excel de BAM dans `T26` (et `T25`), à savoir `2027-07-31` et `2028-08-28` entre `2026-06` et `2026-09`, sont corrigées séquentiellement en `2026-07-31` et `2026-08-31` lors du parsing (sans modifier `01_raw/`), donnant 179/179 mois continus.
 6. **Enquête trimestrielle sur les taux débiteurs BAM (réforme 2018)** — Rupture méthodologique majeure documentée dans `bam_methodologie_taux_debiteurs_2018.pdf`. Les deux séries sont strictement séparées : `_pre2018` (`2010-Q1` à `2017-Q4`, fichier Excel historique) et `_m2018` (`2018-Q2` à `2026-Q3`, 34 trimestres consécutifs extraits des 9 PDF officiels annuels).
 7. **Indice MONIA** — Créé officiellement en **janvier 2020** (`NA` avant).
-8. **IPC Base 2017 & inflation BAM** — Série mensuelle HCP `i_i4166` (base 100 = 2017) couvrant **janvier 2017 à août 2026** (avec glissement annuel complet calculé dans `ipc_ga_hcp_calc_pct` de janv. 2018 à août 2026). L'inflation et l'inflation sous-jacente mensuelles BAM (`bam_inflation_sous_jacente.xlsx`) démarrent en **janvier 2018** (`NA` avant) ; noter que **2 cellules** (`2025-05` et `2025-06`) sont vides dans le fichier Excel brut `ipc_ga_pct` de BAM (laissées en `NA` sans imputation ; `ipc_ga_moy_annuelle_pct` affiche donc `NA` pour 2025 faute de 12 mois complets).
+8. **IPC Base 2017 & inflation BAM** — Série mensuelle HCP `i_i4166` (base 100 = 2017) couvrant **janvier 2017 à août 2026** (glissement annuel complet `ipc_ga_hcp_calc_pct` de janv. 2018 à août 2026, et moyenne annuelle complète `ipc_ga_hcp_moy_annuelle_pct` de **2018 à 2025**). L'inflation BAM (`bam_inflation_sous_jacente.xlsx`) démarre en **janvier 2018** ; les **2 cellules** `2025-05` et `2025-06` étant vides dans le brut BAM, `ipc_ga_moy_annuelle_pct` (BAM) reste `NA` en 2025 sans imputation.
 9. **Courbe secondaire des BDT (BAM)** — Convention retenue : **fin de mois** (dernier jour ouvré publié du mois, avec repli maximal de 4 jours ouvrés en cas de jour férié). Les maturités constantes (`13s`, `26s`, `52s`, `2A`, `5A`, `10A`, `15A`, `30A`) sont obtenues par **interpolation linéaire** entre maturités résiduelles encadrantes `(date_echeance - date_valeur).days`, **sans aucune extrapolation hors bornes** (`NA` lorsque la maturité dépasse le bon le plus long ou précède le bon le plus court coté ce jour-là).
 10. **Définition du taux d'investissement Base 2014** — Deux colonnes distinctes sont fournies dans `macro_annuel.csv` : `taux_investissement_fbcf_b2014_pct` (`FBCF / PIB`, strictement hors stocks) et `taux_investissement_fbc_b2014_pct` (`(FBCF + variation de stocks + objets de valeur) / PIB`, convention HCP BEE 2027).
 11. **Projections d'inflation non comparables entre institutions** — BAM publie l'IPC et l'inflation sous-jacente ; HCP (BEE 2027) publie l'indice implicite du PIB (déflateur) ; MEF (REBCMT) publie le prix de consommation des ménages en comptabilité nationale. Chaque indicateur est libellé distinctement dans `projections_officielles.csv`.
+12. **Interventions BAM & reprises de liquidité (`blockcsv/14410`)** — Vérification brute sur 7 881 jours (2005–2026) : les colonnes `Reprises de Liquidité à 7 jours` et `Facilités de dépôts à 24h` ne contiennent aucune valeur numérique non-`-` (`0.000` sur les mois actifs, `NA` sur les 31 mois de surliquidité 2005–2007 entièrement `-`).
 
 ## 4. Séries manquantes, partielles ou bloquées (et pistes de complétion)
 

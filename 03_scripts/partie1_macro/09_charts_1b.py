@@ -364,7 +364,7 @@ def chart_g9(t13: pd.DataFrame) -> None:
         ("inflation_ipc_pct", "Inflation IPC moyenne (%)"),
         ("taux_directeur_eop_pct", "Taux directeur fin de période (%)"),
         ("besoin_liquidite_moy_bam_mmdh", "Besoin moyen liquidité BAM (MMDH)"),
-        ("credit_bancaire_croiss_pct", "Croissance crédit bancaire (%)"),
+        ("credit_snf_croiss_pct", "Croissance crédit SNF hors ASF (%)"),
         ("taux_ces_pct", "Taux de CES (%)"),
     ]
     colors = {"Central": NAVY, "Haussier": EMERALD, "Baissier": CRIMSON}

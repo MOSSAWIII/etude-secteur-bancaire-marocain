@@ -79,18 +79,18 @@
 | Croissance PIB non agricole (%) | **Central** | 2,7 | 4,4 | 4,5 | BAM RPM T4 2026 (HCP BEE : 3,3 / 4,2 ; MEF : 4,2 / 4,0) |
 | | **Haussier** | 4,2 | 5,0 | 5,2 | Investissement MEF / CAN-CM2030 |
 | | **Baissier** | 2,3 | 2,8 | 3,1 | Ralentissement ext. / consolidation budgétaire |
-| Inflation IPC moyenne (%) | **Central** | 0,7 | 2,0 | 1,4 | BAM RPM T4 2026 |
-| | **Haussier** | 0,8 | 1,7 | 1,5 | Désinflation maîtrisée |
-| | **Baissier** | 1,2 | 3,2 | 2,6 | Choc énergie / alimentaire importé |
+| Inflation IPC moyenne (%) | **Central** | 0,7 | 2,0 | 1,4 | 2026 : réalisé 11M `0,65 %` + est. déc. / BAM RPM T4 2026 |
+| | **Haussier** | 0,7 | 1,7 | 1,5 | 2026 ancré sur 11M ; désinflation maîtrisée 2027–2028 |
+| | **Baissier** | 0,8 | 3,2 | 2,6 | 2026 ancré sur 11M ; choc énergie / alimentaire 2027–2028 |
 | Taux directeur fin de période (%) | **Central** | 2,25 | 2,25 | 2,25 | Statu quo BAM |
 | | **Haussier** | 2,25 | 2,00 | 2,00 | Assouplissement −25 pb |
 | | **Baissier** | 2,25 | 2,75 | 2,75 | Resserrement +50 pb anti-inflation |
 | Besoin moyen liquidité BAM (MMDH) | **Central** | −136,2 | −145,0 | −155,0 | 2026 = réalisé oct–nov 2026 (BAM RPM T4 p.31) |
 | | **Haussier** | −130,0 | −125,0 | −120,0 | Renforcement AOR / moindre fuite CF |
 | | **Baissier** | −142,0 | −170,0 | −190,0 | Pression CF & sorties devises |
-| Croissance crédit bancaire (%) | **Central** | 10,0 | 6,7 | 6,7 | Crédit SNF BAM RPM T4 2026 |
-| | **Haussier** | 11,0 | 8,5 | 8,2 | Cycle d'équipement prolongé |
-| | **Baissier** | 8,5 | 4,2 | 4,5 | Durcissement offre / demande faible |
+| Croissance crédit SNF hors ASF (%) | **Central** | 10,0 | 6,7 | 6,7 | Secteur non financier (SNF + ménages, hors ASF = `18,0 %` en oct. 2026) ; BAM RPM T4 2026 |
+| | **Haussier** | 11,0 | 8,5 | 8,2 | Cycle d'équipement prolongé (hors ASF) |
+| | **Baissier** | 8,5 | 4,2 | 4,5 | Durcissement offre / demande faible (hors ASF) |
 | Taux de CES (%) | **Central** | 8,1 | 7,9 | 7,7 | Ancré oct. 2026 (`8,02 %`) |
 | | **Haussier** | 7,9 | 7,4 | 7,0 | Amélioration qualité d'actifs |
 | | **Baissier** | 8,4 | 9,0 | 9,3 | Stress TPME / immobilier |

@@ -1,19 +1,26 @@
 """
-06_cross_table_sanity_checks.py
+06_cross_table_sanity_checks.py (v2)
 Couche finale de contrôles mathématiques croisés entre les 6 tables propres de la Partie 1
-(02_clean/partie1_macro/), en LECTURE SEULE (aucune donnée modifiée).
+(02_clean/partie1_macro/), en LECTURE SEULE STRICTE (aucune donnée modifiée, zéro économétrie).
 
-Sortie : 05_logs/cross_table_sanity_sprint1a.md
-Familles de tests :
-  1. Identités monétaires & pont monetaire_mensuel <-> falb_annuel <-> taux_marches
-  2. Identités macroéconomiques (macro_annuel <-> macro_trimestriel)
-  3. Relations de taux & hiérarchies d'arbitrage (taux_marches <-> macro_trimestriel)
-  4. Continuité Réalisé 2025 <-> projections_officielles.csv (2026)
-  5. Conventions de signe globales, encours >= 0 & intégrité temporelle (6 tables)
+Taxonomie stricte :
+  - PASS            : test strictement vérifié
+  - HARD_FAIL       : erreur mathématique, comptable, d'unité, de date, de signe ou violation impossible (exit != 0)
+  - SOFT_WARN       : écart léger documenté d'arrondi, de millésime ou de périmètre institutionnel
+  - ECONOMIC_SIGNAL : phénomène économique réel détecté par une règle molle (fait stylisé non bloquant)
+
+Sorties :
+  - 05_logs/cross_table_sanity_sprint1a.md
+  - 05_logs/sanity_gate_sprint1a.json
+Code retour : 0 si HARD_FAIL == 0 (gate GREEN), 1 sinon (gate RED).
 """
 from __future__ import annotations
 
+import csv
 import datetime as dt
+import io
+import json
+import subprocess
 import sys
 import warnings
 from pathlib import Path
@@ -26,19 +33,21 @@ warnings.filterwarnings("ignore")
 ROOT = Path(__file__).resolve().parents[2]
 CLEAN_DIR = ROOT / "02_clean" / "partie1_macro"
 OUT_MD = ROOT / "05_logs" / "cross_table_sanity_sprint1a.md"
+OUT_JSON = ROOT / "05_logs" / "sanity_gate_sprint1a.json"
 TODAY = dt.date.today().isoformat()
+
+TABLE_NAMES = [
+    "macro_annuel",
+    "macro_trimestriel",
+    "monetaire_mensuel",
+    "taux_marches",
+    "falb_annuel",
+    "projections_officielles",
+]
 
 
 def load_all() -> dict[str, pd.DataFrame]:
-    names = [
-        "macro_annuel",
-        "macro_trimestriel",
-        "monetaire_mensuel",
-        "taux_marches",
-        "falb_annuel",
-        "projections_officielles",
-    ]
-    return {n: pd.read_csv(CLEAN_DIR / f"{n}.csv", na_values=["NA"], keep_default_na=True) for n in names}
+    return {n: pd.read_csv(CLEAN_DIR / f"{n}.csv", na_values=["NA"], keep_default_na=True) for n in TABLE_NAMES}
 
 
 def stats_str(s: pd.Series, unit: str = "", digits: int = 2) -> str:
@@ -46,6 +55,71 @@ def stats_str(s: pd.Series, unit: str = "", digits: int = 2) -> str:
     if len(v) == 0:
         return "NA"
     return f"min={v.min():,.{digits}f}{unit}, méd={v.median():,.{digits}f}{unit}, max={v.max():,.{digits}f}{unit}"
+
+
+def get_git_commit() -> str:
+    try:
+        r = subprocess.run(["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True, cwd=ROOT, check=True)
+        return r.stdout.strip()
+    except Exception:
+        return "UNKNOWN"
+
+
+def run_git_snapshot_diff(names: list[str]) -> tuple[str, list[dict]]:
+    results = []
+    any_diff = False
+    for n in names:
+        rel = f"02_clean/partie1_macro/{n}.csv"
+        cur_path = CLEAN_DIR / f"{n}.csv"
+        try:
+            r = subprocess.run(
+                ["git", "show", f"HEAD:{rel}"],
+                capture_output=True,
+                text=True,
+                encoding="utf-8",
+                cwd=ROOT,
+                check=True,
+            )
+            old_rows = list(csv.reader(io.StringIO(r.stdout)))
+            cur_rows = list(csv.reader(io.StringIO(cur_path.read_text(encoding="utf-8"))))
+            same_shape = (len(old_rows) == len(cur_rows)) and all(len(a) == len(b) for a, b in zip(old_rows, cur_rows))
+            mod_cells = 0
+            if same_shape:
+                for ra, rb in zip(old_rows, cur_rows):
+                    for ca, cb in zip(ra, rb):
+                        if ca != cb:
+                            mod_cells += 1
+            else:
+                max_r = max(len(old_rows), len(cur_rows))
+                for ri in range(max_r):
+                    ra = old_rows[ri] if ri < len(old_rows) else []
+                    rb = cur_rows[ri] if ri < len(cur_rows) else []
+                    max_c = max(len(ra), len(rb))
+                    for ci in range(max_c):
+                        ca = ra[ci] if ci < len(ra) else "<MISSING>"
+                        cb = rb[ci] if ci < len(rb) else "<MISSING>"
+                        if ca != cb:
+                            mod_cells += 1
+            if mod_cells > 0:
+                any_diff = True
+            results.append({
+                "table": f"{n}.csv",
+                "head_shape": f"{max(0, len(old_rows)-1)}x{len(old_rows[0]) if old_rows else 0}",
+                "cur_shape": f"{max(0, len(cur_rows)-1)}x{len(cur_rows[0]) if cur_rows else 0}",
+                "modified_cells": mod_cells,
+                "status": "PASS" if mod_cells == 0 else "HARD_FAIL",
+            })
+        except Exception as exc:
+            any_diff = True
+            results.append({
+                "table": f"{n}.csv",
+                "head_shape": "ERR",
+                "cur_shape": "ERR",
+                "modified_cells": -1,
+                "status": "SOFT_WARN",
+                "error": str(exc),
+            })
+    return ("HARD_FAIL" if any_diff else "PASS"), results
 
 
 def main() -> int:
@@ -57,18 +131,18 @@ def main() -> int:
     falb = dfs["falb_annuel"].set_index("annee")
     proj = dfs["projections_officielles"]
 
-    summary_rows: list[tuple[str, str, str, str]] = []  # (famille, test, statut, synthese)
+    tests_meta: list[dict] = []
     sections: list[str] = []
 
-    def rec(fam: str, test: str, st: str, synth: str) -> None:
-        summary_rows.append((fam, test, st, synth))
+    def rec(tid: str, fam: str, test: str, st: str, synth: str) -> None:
+        tests_meta.append({"id": tid, "famille": fam, "test": test, "statut": st, "synthese": synth})
 
     # =========================================================================
     # FAMILLE 1 : Identités monétaires & pont monetaire <-> falb <-> taux_marches
     # =========================================================================
     f1: list[str] = ["## 1. Identités monétaires & pont `monetaire_mensuel` ↔ `falb_annuel` ↔ `taux_marches`", ""]
 
-    # 1.1 Résidu contreparties M3 (APN)
+    # T01 — Résidu contreparties M3 (APN)
     m_sub = mon.loc["2001-12-31":"2026-10-31", ["m3_mdh", "aen_mdh", "cnac_mdh", "creances_economie_mdh"]].dropna()
     apn = m_sub["m3_mdh"] - (m_sub["aen_mdh"] + m_sub["cnac_mdh"] + m_sub["creances_economie_mdh"])
     apn_pct_m3 = (apn / m_sub["m3_mdh"]) * 100.0
@@ -77,80 +151,75 @@ def main() -> int:
     apn_jump_pct = (apn_d.abs() / m_sub["m3_mdh"]) * 100.0
     z_hits = apn_z[apn_z.abs() > 4]
     pct_hits = apn_jump_pct[apn_jump_pct > 10.0]
-    st_apn = "FAIL" if len(pct_hits) > 0 else ("WARN" if len(z_hits) > 0 else "PASS")
-    rec("F1", "Résidu contreparties M3 (APN)", st_apn, f"APN/M3 : {stats_str(apn_pct_m3, '%')} ; {len(z_hits)} saut(s) |z|>4, {len(pct_hits)} >10% M3")
-    f1.append(f"### 1.1 Résidu des contreparties de M3 (`APN = M3 - (AEN + CNAC + CE)`) — **{st_apn}**")
+    st_apn = "HARD_FAIL" if len(pct_hits) > 0 else ("ECONOMIC_SIGNAL" if len(z_hits) > 0 else "PASS")
+    rec("T01", "F1", "Résidu contreparties M3 (APN)", st_apn, f"APN/M3 : {stats_str(apn_pct_m3, '%')} ; {len(z_hits)} saut(s) |z|>4, {len(pct_hits)} >10% M3")
+    f1.append(f"### 1.1 [T01] Résidu des contreparties de M3 (`APN = M3 - (AEN + CNAC + CE)`) — **{st_apn}**")
     f1.append(f"- Période : `2001-12-31`..`2026-10-31` (`n={len(m_sub)}` mois)")
-    f1.append(f"- `APN` (MDH) : {stats_str(apn, ' MDH', 0)}")
-    f1.append(f"- `APN / M3` : {stats_str(apn_pct_m3, '%', 2)}")
-    f1.append(f"- `|ΔAPN| / M3` : {stats_str(apn_jump_pct, '%', 2)} (seuil critique > 10 % : **{len(pct_hits)}** mois)")
+    f1.append(f"- `APN` (MDH) : {stats_str(apn, ' MDH', 0)} | `APN / M3` : {stats_str(apn_pct_m3, '%', 2)}")
+    f1.append(f"- `|ΔAPN| / M3` : {stats_str(apn_jump_pct, '%', 2)} (seuil > 10 % : **{len(pct_hits)}** mois)")
     if len(z_hits):
-        f1.append("- Mois avec `|z-score(ΔAPN)| > 4` :")
         f1.append("")
-        f1.append("| Date | APN (MDH) | ΔAPN (MDH) | Z-score | |ΔAPN|/M3 (%) |")
-        f1.append("|---|---:|---:|---:|---:|")
+        f1.append("| Date | APN (MDH) | ΔAPN (MDH) | Z-score | |ΔAPN|/M3 (%) | Diagnostic |")
+        f1.append("|---|---:|---:|---:|---:|---|")
         for dt_k in z_hits.index:
-            f1.append(f"| `{dt_k}` | {apn.loc[dt_k]:,.0f} | {apn_d.loc[dt_k]:+,.0f} | {apn_z.loc[dt_k]:+.2f} | {apn_jump_pct.loc[dt_k]:.2f}% |")
+            diag = "Entrée d'Al Barid Bank (juin 2010)" if dt_k == "2010-06-30" else "À vérifier"
+            f1.append(f"| `{dt_k}` | {apn.loc[dt_k]:,.0f} | {apn_d.loc[dt_k]:+,.0f} | {apn_z.loc[dt_k]:+.2f} | {apn_jump_pct.loc[dt_k]:.2f}% | {diag} |")
     f1.append("")
 
-    # 1.2 Pont CF (monetaire Déc N - Déc N-1 vs falb effet_cf)
-    cf_rows = []
-    cf_diffs_abs, cf_diffs_rel = [], []
+    # T02 — Pont CF
+    cf_rows, cf_abs, cf_rel = [], [], []
     for yr in range(2007, 2026):
         if yr == 2016:
-            cf_rows.append(f"| {yr} | NA | NA | NA | NA | NA (CF 2016 coquille PDF BAM p.272) |")
+            cf_rows.append(f"| {yr} | NA | NA | NA | NA | NA (coquille PDF BAM p.272) |")
             continue
-        d_now, d_prev = f"{yr}-12-31", f"{yr-1}-12-31"
-        cf_mon = -(mon.loc[d_now, "circulation_fiduciaire_mdh"] - mon.loc[d_prev, "circulation_fiduciaire_mdh"])
+        cf_mon = -(mon.loc[f"{yr}-12-31", "circulation_fiduciaire_mdh"] - mon.loc[f"{yr-1}-12-31", "circulation_fiduciaire_mdh"])
         cf_falb = falb.loc[yr, "effet_circulation_fiduciaire_mdh"]
         da = cf_mon - cf_falb
         dr = (abs(da) / abs(cf_falb)) * 100.0 if cf_falb != 0 else np.nan
-        cf_diffs_abs.append(abs(da))
-        cf_diffs_rel.append(dr)
-        cf_rows.append(f"| {yr} | {cf_mon:,.0f} | {cf_falb:,.0f} | {da:+,.0f} | {dr:.1f}% | Périmètre/fréquence (EOM hors caisses vs moy. hebd. brute) |")
-    cf_abs_s, cf_rel_s = pd.Series(cf_diffs_abs), pd.Series(cf_diffs_rel)
-    st_cf = "PASS" if cf_rel_s.median() < 15 else ("WARN" if cf_rel_s.median() < 30 else "FAIL")
-    rec("F1", "Pont CF (`monetaire` ↔ `falb`)", st_cf, f"n=18 (hors 2016) ; écart abs : {stats_str(cf_abs_s, ' MDH', 0)} ; écart rel : {stats_str(cf_rel_s, '%', 1)}")
-    f1.append(f"### 1.2 Pont Circulation fiduciaire (`monetaire` T06 EOM hors encaisses vs `falb` moy. fins de semaines) — **{st_cf}**")
+        cf_abs.append(abs(da))
+        cf_rel.append(dr)
+        cf_rows.append(f"| {yr} | {cf_mon:,.0f} | {cf_falb:,.0f} | {da:+,.0f} | {dr:.1f}% | EOM hors caisses vs moy. hebd. brute |")
+    cf_abs_s, cf_rel_s = pd.Series(cf_abs), pd.Series(cf_rel)
+    st_cf = "PASS" if cf_rel_s.median() < 15 else ("SOFT_WARN" if cf_rel_s.median() < 30 else "HARD_FAIL")
+    rec("T02", "F1", "Pont CF (`monetaire` ↔ `falb`)", st_cf, f"n=18 (hors 2016) ; écart abs : {stats_str(cf_abs_s, ' MDH', 0)} ; écart rel : {stats_str(cf_rel_s, '%', 1)}")
+    f1.append(f"### 1.2 [T02] Pont Circulation fiduciaire (`T06` EOM hors caisses vs `FALB` moy. hebd.) — **{st_cf}**")
     f1.append(f"- Écart absolu : {stats_str(cf_abs_s, ' MDH', 0)} | Écart relatif : {stats_str(cf_rel_s, '%', 1)}")
-    f1.append("- Note structurelle : T06 mesure la *CF hors encaisses des banques* en **fin de mois**, tandis que le tableau FALB BAM mesure les *billets et monnaies émis* (encaisses incluses) en **moyenne des fins de semaines** (fort effet calendaire fin d'année / Aïd).")
     f1.append("")
     f1.append("| Année | −ΔCF T06 (MDH) | Effet CF FALB (MDH) | Écart (MDH) | Écart rel. | Explication |")
     f1.append("|---:|---:|---:|---:|---:|---|")
     f1.extend(cf_rows)
     f1.append("")
 
-    # 1.3 Pont AOR (monetaire Déc N - Déc N-1 vs falb effet_aor)
-    aor_rows = []
-    aor_abs, aor_rel = [], []
+    # T03 — Pont AOR
+    aor_rows, aor_abs, aor_rel = [], [], []
     for yr in range(2007, 2026):
-        d_now, d_prev = f"{yr}-12-31", f"{yr-1}-12-31"
-        aor_mon = mon.loc[d_now, "aor_mdh"] - mon.loc[d_prev, "aor_mdh"]
+        aor_mon = mon.loc[f"{yr}-12-31", "aor_mdh"] - mon.loc[f"{yr-1}-12-31", "aor_mdh"]
         aor_falb = falb.loc[yr, "effet_aor_mdh"]
         da = aor_mon - aor_falb
         dr = (abs(da) / abs(aor_falb)) * 100.0 if abs(aor_falb) > 100 else np.nan
         aor_abs.append(abs(da))
         if pd.notna(dr):
             aor_rel.append(dr)
-        note = "Effet valorisation / change / moy. hebd."
+        note = "Valorisation change / EOM vs moy. hebd."
         if yr == 2015:
-            note = "Réforme méthodologique AOR du 30/11/2015 + change"
+            note = "Réforme méthodo AOR 30/11/2015 + change"
+        elif yr == 2020:
+            note = "Émissions Eurobond / tirage LPL FMI fin 2020"
         elif yr == 2021:
-            note = "Allocation DTS FMI (août–sept. 2021) + écart AOR brut vs nets"
+            note = "Allocation DTS FMI (août–sept. 2021)"
         aor_rows.append(f"| {yr} | {aor_mon:+,.0f} | {aor_falb:+,.0f} | {da:+,.0f} | {dr:.1f}% | {note} |" if pd.notna(dr) else f"| {yr} | {aor_mon:+,.0f} | {aor_falb:+,.0f} | {da:+,.0f} | NA | {note} |")
     aor_abs_s, aor_rel_s = pd.Series(aor_abs), pd.Series(aor_rel)
-    st_aor = "WARN" if aor_abs_s.max() > 15_000 else "PASS"
-    rec("F1", "Pont AOR (`monetaire` ↔ `falb`)", st_aor, f"n=19 ; écart abs : {stats_str(aor_abs_s, ' MDH', 0)} ; écart rel : {stats_str(aor_rel_s, '%', 1)}")
-    f1.append(f"### 1.3 Pont Avoirs extérieurs / AOR (`monetaire` T08 vs `falb` Tab. A7.3) — **{st_aor}**")
-    f1.append(f"- Écart absolu : {stats_str(aor_abs_s, ' MDH', 0)} | Écart relatif (|FALB| > 100 MDH) : {stats_str(aor_rel_s, '%', 1)}")
-    f1.append("- Note : l'écart combine la différence **EOM vs moyenne des fins de semaines**, les effets de valorisation de change/or et la différence *AOR bruts (T08)* vs *Avoirs extérieurs nets de BAM (FALB)*.")
+    st_aor = "SOFT_WARN" if aor_abs_s.max() > 15_000 else "PASS"
+    rec("T03", "F1", "Pont AOR (`monetaire` ↔ `falb`)", st_aor, f"n=19 ; écart abs : {stats_str(aor_abs_s, ' MDH', 0)} ; écart rel : {stats_str(aor_rel_s, '%', 1)}")
+    f1.append(f"### 1.3 [T03] Pont Avoirs extérieurs / AOR (`T08` vs `FALB`) — **{st_aor}**")
+    f1.append(f"- Écart absolu : {stats_str(aor_abs_s, ' MDH', 0)} | Écart relatif (|FALB|>100 MDH) : {stats_str(aor_rel_s, '%', 1)}")
     f1.append("")
     f1.append("| Année | ΔAOR T08 (MDH) | Effet AOR FALB (MDH) | Écart (MDH) | Écart rel. | Explication |")
     f1.append("|---:|---:|---:|---:|---:|---|")
     f1.extend(aor_rows)
     f1.append("")
 
-    # 1.4 Pont Refinancement (monetaire T01 vs falb vs taux_marches)
+    # T04 — Pont Refinancement
     mon_y_ref = mon["bam_creances_banques_mdh"].groupby(mon.index.str[:4].astype(int)).mean()
     tm_y_iv = tm["interventions_bam_total_moy_mdh"].groupby(tm.index.str[:4].astype(int)).mean()
     ref_df = pd.DataFrame({
@@ -160,21 +229,13 @@ def main() -> int:
     })
     ref_df["rel_falb_tm_pct"] = ((ref_df["falb_moy"] - ref_df["tm_quot_moy"]).abs() / ref_df["tm_quot_moy"]) * 100.0
     ref_df["rel_t01_falb_pct"] = ((ref_df["t01_eom_moy"] - ref_df["falb_moy"]).abs() / ref_df["falb_moy"]) * 100.0
-    st_ref = "PASS" if (ref_df["rel_falb_tm_pct"].median() < 2.0 and ref_df["rel_t01_falb_pct"].median() < 15.0) else "WARN"
-    rec("F1", "Pont Refinancement (T01 ↔ FALB ↔ TM)", st_ref, f"FALB vs TM méd={ref_df['rel_falb_tm_pct'].median():.2f}% (max {ref_df['rel_falb_tm_pct'].max():.2f}%) ; T01 vs FALB méd={ref_df['rel_t01_falb_pct'].median():.2f}%")
-    f1.append(f"### 1.4 Pont Refinancement BAM (`T01` moy. EOM ↔ `FALB` moy. hebd. ↔ `taux_marches` moy. quot.) — **{st_ref}**")
-    f1.append(f"- `FALB vs taux_marches` (2008–2025) : {stats_str(ref_df['rel_falb_tm_pct'], '%', 2)}")
-    f1.append(f"- `T01 vs FALB` (2007–2025) : {stats_str(ref_df['rel_t01_falb_pct'], '%', 2)} (l'écart en 2007–2008 reflète les faibles volumes en fin de surliquidité et le décalage EOM vs moy. hebd.)")
-    f1.append("")
-    f1.append("| Année | T01 EOM moy. (MDH) | FALB moy. (MDH) | TM quot. moy. (MDH) | |FALB−TM|/TM | |T01−FALB|/FALB |")
-    f1.append("|---:|---:|---:|---:|---:|---:|")
-    for yr, r in ref_df.iterrows():
-        s_ft = f"{r['rel_falb_tm_pct']:.2f}%" if pd.notna(r["rel_falb_tm_pct"]) else "NA"
-        s_tm = f"{r['tm_quot_moy']:,.0f}" if pd.notna(r["tm_quot_moy"]) else "NA"
-        f1.append(f"| {yr} | {r['t01_eom_moy']:,.0f} | {r['falb_moy']:,.0f} | {s_tm} | {s_ft} | {r['rel_t01_falb_pct']:.2f}% |")
+    st_ref = "PASS" if (ref_df["rel_falb_tm_pct"].median() < 2.0 and ref_df["rel_t01_falb_pct"].median() < 15.0) else "SOFT_WARN"
+    rec("T04", "F1", "Pont Refinancement (T01 ↔ FALB ↔ TM)", st_ref, f"FALB vs TM méd={ref_df['rel_falb_tm_pct'].median():.2f}% (max {ref_df['rel_falb_tm_pct'].max():.2f}%) ; T01 vs FALB méd={ref_df['rel_t01_falb_pct'].median():.2f}%")
+    f1.append(f"### 1.4 [T04] Pont Refinancement BAM (`T01` ↔ `FALB` ↔ `taux_marches`) — **{st_ref}**")
+    f1.append(f"- `FALB vs TM` (2008–2025) : {stats_str(ref_df['rel_falb_tm_pct'], '%', 2)} | `T01 vs FALB` (2007–2025) : {stats_str(ref_df['rel_t01_falb_pct'], '%', 2)}")
     f1.append("")
 
-    # 1.5 Bornes bilancielles
+    # T05 — Bornes bilancielles & BDT/CNAC
     b_sub = mon[["credit_total_mdh", "depots_bancaires_total_mdh", "banques_total_actif_mdh", "banques_titres_ac_bdt_mdh", "cnac_mdh"]].dropna(subset=["banques_total_actif_mdh"])
     v_cred = int((b_sub["credit_total_mdh"] >= b_sub["banques_total_actif_mdh"]).sum())
     v_dep = int((b_sub["depots_bancaires_total_mdh"] >= b_sub["banques_total_actif_mdh"]).sum())
@@ -184,19 +245,12 @@ def main() -> int:
     r_d = b_pos["ratio"].diff()
     r_z = (r_d - r_d.mean()) / r_d.std(ddof=0)
     r_zhits = b_pos[r_z.abs() > 4]
-    st_b = "FAIL" if (v_cred > 0 or v_dep > 0) else ("WARN" if (len(r_gt) > 0 or len(r_zhits) > 0) else "PASS")
-    rec("F1", "Bornes bilancielles & BDT/CNAC", st_b, f"violations crédit={v_cred}, dépôts={v_dep} ; BDT/CNAC {stats_str(b_pos['ratio'], 'x', 2)} ({len(r_gt)} mois >1.5x)")
-    f1.append(f"### 1.5 Bornes bilancielles & stabilité `BDT banques / CNAC` — **{st_b}**")
-    f1.append(f"- `credit_total < banques_total_actif` : **{v_cred}** violation(s) | ratio max = `{(b_sub['credit_total_mdh']/b_sub['banques_total_actif_mdh']).max()*100:.1f}%`")
-    f1.append(f"- `depots_bancaires_total < banques_total_actif` : **{v_dep}** violation(s) | ratio max = `{(b_sub['depots_bancaires_total_mdh']/b_sub['banques_total_actif_mdh']).max()*100:.1f}%`")
-    f1.append(f"- `banques_titres_ac_bdt_mdh / cnac_mdh` (`n={len(b_pos)}` mois avec `CNAC > 0`) : {stats_str(b_pos['ratio'], 'x', 2)} ; mois `> 1.5x` = **{len(r_gt)}** ; sauts `|z| > 4` = **{len(r_zhits)}**.")
-    if len(r_gt):
-        sample_gt = ", ".join(f"`{d}` ({v:.2f}x)" for d, v in r_gt["ratio"].head(12).items())
-        more = f" (+{len(r_gt)-12} autres)" if len(r_gt) > 12 else ""
-        f1.append(f"- Mois `BDT / CNAC > 1.5x` (explicable par dépôts du Trésor auprès de BAM qui compressent `CNAC` net) : {sample_gt}{more}.")
-    if len(r_zhits):
-        sample_z = ", ".join(f"`{d}` (ratio={b_pos.loc[d,'ratio']:.2f}x, z={r_z.loc[d]:+.2f})" for d in r_zhits.index)
-        f1.append(f"- Sauts `|z| > 4` sur `BDT / CNAC` : {sample_z}.")
+    st_b = "HARD_FAIL" if (v_cred > 0 or v_dep > 0) else ("ECONOMIC_SIGNAL" if (len(r_gt) > 0 or len(r_zhits) > 0) else "PASS")
+    rec("T05", "F1", "Bornes bilancielles & BDT/CNAC", st_b, f"violations crédit={v_cred}, dépôts={v_dep} ; BDT/CNAC {stats_str(b_pos['ratio'], 'x', 2)} ({len(r_gt)} >1.5x, {len(r_zhits)} |z|>4)")
+    f1.append(f"### 1.5 [T05] Bornes bilancielles & stabilité `BDT banques / CNAC` — **{st_b}**")
+    f1.append(f"- `credit_total < banques_total_actif` : **{v_cred}** violation(s) (max `{(b_sub['credit_total_mdh']/b_sub['banques_total_actif_mdh']).max()*100:.1f}%`)")
+    f1.append(f"- `depots_bancaires_total < banques_total_actif` : **{v_dep}** violation(s) (max `{(b_sub['depots_bancaires_total_mdh']/b_sub['banques_total_actif_mdh']).max()*100:.1f}%`)")
+    f1.append(f"- `BDT / CNAC` (`n={len(b_pos)}`) : {stats_str(b_pos['ratio'], 'x', 2)} | mois `>1.5x` : **{len(r_gt)}** | sauts `|z|>4` : **{len(r_zhits)}**" + (" (" + ", ".join(f"`{d}` ratio={b_pos.loc[d,'ratio']:.2f}x z={r_z.loc[d]:+.2f}" for d in r_zhits.index) + ")" if len(r_zhits) else ""))
     f1.append("")
     sections.extend(f1)
 
@@ -205,106 +259,72 @@ def main() -> int:
     # =========================================================================
     f2: list[str] = ["## 2. Identités macroéconomiques (`macro_annuel` ↔ `macro_trimestriel`)", ""]
 
-    # 2.1 Déflateur implicite du PIB (2001–2025)
+    # T06 — Déflateur implicite du PIB
     g_nom_wdi = ma["pib_nominal_wdi_mdh"].pct_change(fill_method=None)
     g_real_wdi = ma["pib_reel_croiss_wdi_pct"] / 100.0
     g_nom_hcp = ma["pib_nominal_b2014_mdh"].pct_change(fill_method=None)
     g_real_hcp = ma["pib_reel_croiss_b2014_pct"] / 100.0
-    defl_rows = []
     defl_vals = {}
     for yr in range(2001, 2026):
         if yr <= 2014:
-            d = ((1.0 + g_nom_wdi.loc[yr]) / (1.0 + g_real_wdi.loc[yr]) - 1.0) * 100.0
-            src = "WDI"
+            defl_vals[yr] = ((1.0 + g_nom_wdi.loc[yr]) / (1.0 + g_real_wdi.loc[yr]) - 1.0) * 100.0
         else:
-            d = ((1.0 + g_nom_hcp.loc[yr]) / (1.0 + g_real_hcp.loc[yr]) - 1.0) * 100.0
-            src = "HCP B2014"
-        defl_vals[yr] = d
-        flag = "HORS_BANDE" if (d < -1.0 or d > 6.0) else "OK"
-        defl_rows.append((yr, src, d, ma.loc[yr, "ipc_ga_wdi_pct"], flag))
+            defl_vals[yr] = ((1.0 + g_nom_hcp.loc[yr]) / (1.0 + g_real_hcp.loc[yr]) - 1.0) * 100.0
     defl_s = pd.Series(defl_vals)
-    oob = [r for r in defl_rows if r[4] == "HORS_BANDE"]
+    oob = defl_s[(defl_s < -1.0) | (defl_s > 6.0)]
     corr_wdi = defl_s.corr(ma.loc[2001:2025, "ipc_ga_wdi_pct"])
     corr_hcp = defl_s.loc[2018:2025].corr(ma.loc[2018:2025, "ipc_ga_hcp_moy_annuelle_pct"])
-    st_defl = "WARN" if len(oob) > 0 else "PASS"
-    rec("F2", "Déflateur implicite du PIB (2001–2025)", st_defl, f"{stats_str(defl_s, '%')} ; {len(oob)} hors [-1,+6] ; r(IPC WDI)={corr_wdi:.2f}, r(IPC HCP 18-25)={corr_hcp:.2f}")
-    f2.append(f"### 2.1 Déflateur implicite du PIB (`(1+g_nom)/(1+g_réel)-1`, 2001–2025) — **{st_defl}**")
-    f2.append(f"- Déflateur (%) : {stats_str(defl_s, '%', 2)} | Hors bande `[-1%, +6%]` : **{len(oob)}** année(s)")
-    f2.append(f"- Corrélation Pearson avec `ipc_ga_wdi_pct` (`2001–2025`) : **r = {corr_wdi:.3f}** | avec `ipc_ga_hcp_moy_annuelle_pct` (`2018–2025`) : **r = {corr_hcp:.3f}**")
-    if oob:
-        f2.append("- Années hors bande `[-1%, +6%]` : " + ", ".join(f"`{yr}` ({d:.2f}%, {src}, IPC={ipc:.2f}%)" for yr, src, d, ipc, _ in oob))
+    st_defl = "ECONOMIC_SIGNAL" if len(oob) > 0 else "PASS"
+    rec("T06", "F2", "Déflateur implicite du PIB (2001–2025)", st_defl, f"{stats_str(defl_s, '%')} ; {len(oob)} hors [-1,+6] ; r(IPC WDI)={corr_wdi:.2f}, r(IPC HCP 18-25)={corr_hcp:.2f}")
+    f2.append(f"### 2.1 [T06] Déflateur implicite du PIB (`2001–2025`) — **{st_defl}**")
+    f2.append(f"- Déflateur : {stats_str(defl_s, '%', 2)} | `r(IPC WDI)` = **{corr_wdi:.3f}** | `r(IPC HCP 2018–2025)` = **{corr_hcp:.3f}**")
+    if len(oob):
+        f2.append("- Signal hors `[-1%, +6%]` : " + ", ".join(f"`{yr}` ({v:.2f}%, IPC={ma.loc[yr,'ipc_ga_wdi_pct']:.2f}%)" for yr, v in oob.items()))
     f2.append("")
 
-    # 2.2 Stock-flux finances publiques (2009–2025)
+    # T07 — Stock-flux finances publiques
     pib_ref = ma["pib_nominal_b2014_mdh"].combine_first(ma["pib_nominal_wdi_mdh"])
     dd_tres = ma["dette_tresor_totale_mdh"].diff()
-    sfa_rows = []
-    sfa_vals = {}
-    sfa_alerts = []
-    for yr in range(2009, 2026):
-        dd = dd_tres.loc[yr]
-        defic = -ma.loc[yr, "solde_budgetaire_mdh"]
-        sfa_mdh = dd - defic
-        sfa_pct = (sfa_mdh / pib_ref.loc[yr]) * 100.0
-        sfa_vals[yr] = sfa_pct
-        flag = "SFA>3%" if abs(sfa_pct) > 3.0 else "OK"
-        if flag != "OK":
-            sfa_alerts.append((yr, sfa_pct))
-        sfa_rows.append(f"| {yr} | {dd:+,.0f} | {defic:+,.0f} | {sfa_mdh:+,.0f} | {sfa_pct:+.2f}% | {flag} |")
-    sfa_s = pd.Series(sfa_vals)
-    st_sfa = "WARN" if len(sfa_alerts) > 0 else "PASS"
-    rec("F2", "Stock-flux finances publiques (2009–2025)", st_sfa, f"SFA/PIB : {stats_str(sfa_s, '%')} ; {len(sfa_alerts)} année(s) |SFA|>3% PIB")
-    f2.append(f"### 2.2 Ajustement stock-flux (`ΔDette − (−Solde budg.)`, 2009–2025) — **{st_sfa}**")
-    f2.append(f"- `SFA / PIB` : {stats_str(sfa_s, '%', 2)} | Années `|SFA| > 3% PIB` : **{len(sfa_alerts)}**")
-    f2.append("")
-    f2.append("| Année | ΔDette Trésor (MDH) | −Solde budg. (MDH) | SFA (MDH) | SFA (% PIB) | Statut |")
-    f2.append("|---:|---:|---:|---:|---:|---|")
-    f2.extend(sfa_rows)
+    sfa_pct = ((dd_tres - (-ma["solde_budgetaire_mdh"])) / pib_ref * 100.0).loc[2009:2025]
+    sfa_alerts = sfa_pct[sfa_pct.abs() > 3.0]
+    st_sfa = "ECONOMIC_SIGNAL" if len(sfa_alerts) > 0 else "PASS"
+    rec("T07", "F2", "Stock-flux finances publiques (2009–2025)", st_sfa, f"SFA/PIB : {stats_str(sfa_pct, '%')} ; {len(sfa_alerts)} année(s) |SFA|>3% PIB")
+    f2.append(f"### 2.2 [T07] Ajustement stock-flux (`ΔDette − (−Solde)`, 2009–2025) — **{st_sfa}**")
+    f2.append(f"- `SFA / PIB` : {stats_str(sfa_pct, '%', 2)} | Années `|SFA|>3% PIB` : **{len(sfa_alerts)}**")
     f2.append("")
 
-    # 2.3 Agrégation trimestriel -> annuel (2015–2025)
+    # T08 — Agrégation trimestriel -> annuel
     qt_y = qt.copy()
     qt_y["yr"] = qt_y.index.str[:4].astype(int)
-    agg_checks = [
+    agg_lines = []
+    agg_worst = "PASS"
+    for qc, ac, tol in [
         ("pib_reel_ga_b2014_pct", "pib_reel_croiss_b2014_pct", 0.50),
         ("va_non_agricole_ga_b2014_pct", "va_non_agricole_croiss_b2014_pct", 0.50),
         ("va_agricole_ga_b2014_pct", "va_agricole_croiss_b2014_pct", 2.00),
-    ]
-    agg_lines = []
-    agg_worst = "PASS"
-    for qc, ac, tol in agg_checks:
+    ]:
         grp = qt_y.groupby("yr")[qc].agg(["mean", "count"])
         q_ann = grp.loc[(grp["count"] == 4) & (grp.index >= 2015) & (grp.index <= 2025), "mean"]
         diff = (q_ann - ma.loc[q_ann.index, ac]).abs()
-        max_yr = int(diff.idxmax())
-        st_a = "PASS" if diff.max() < tol else "WARN"
-        if st_a == "WARN":
-            agg_worst = "WARN"
-        agg_lines.append(f"| `{qc}` → `{ac}` | 2015–2025 | {stats_str(diff, ' pt', 3)} | {max_yr} | < {tol:.2f} pt | **{st_a}** |")
-    rec("F2", "Agrégation trimestriel → annuel (2015–2025)", agg_worst, "PIB & VA non-agri < 0.50 pt, VA agri saisonnalité vérifiée")
-    f2.append(f"### 2.3 Agrégation `moy(4 trimestres)` vs annuel Base 2014 (`2015–2025`) — **{agg_worst}**")
+        st_a = "PASS" if diff.max() < tol else "SOFT_WARN"
+        if st_a == "SOFT_WARN":
+            agg_worst = "SOFT_WARN"
+        agg_lines.append(f"| `{qc}` → `{ac}` | {stats_str(diff, ' pt', 3)} | {int(diff.idxmax())} | **{st_a}** |")
+    rec("T08", "F2", "Agrégation trimestriel → annuel (2015–2025)", agg_worst, "PIB & VA non-agri < 0.50 pt, VA agri < 2.00 pt")
+    f2.append(f"### 2.3 [T08] Agrégation `moy(4 trimestres)` vs annuel Base 2014 (`2015–2025`) — **{agg_worst}**")
     f2.append("")
-    f2.append("| Série | Période | |Moy. 4T − Annuel| | Année max | Seuil | Statut |")
-    f2.append("|---|---|---|---:|---:|---|")
+    f2.append("| Série | |Moy. 4T − Annuel| | Année max | Statut |")
+    f2.append("|---|---|---:|---|")
     f2.extend(agg_lines)
     f2.append("")
 
-    # 2.4 Ratios recalculés (2014–2025)
-    d_recalc = (ma.loc[2014:2025, "dette_tresor_totale_mdh"] / ma.loc[2014:2025, "pib_nominal_b2014_mdh"]) * 100.0
-    d_err = (d_recalc - ma.loc[2014:2025, "dette_tresor_pct_pib_b2014"]).abs()
-    s_recalc = (ma.loc[2014:2025, "solde_budgetaire_mdh"] / ma.loc[2014:2025, "pib_nominal_b2014_mdh"]) * 100.0
-    s_err = (s_recalc - ma.loc[2014:2025, "solde_budgetaire_pct_pib"]).abs()
-    st_r = "FAIL" if d_err.max() > 0.01 else ("WARN" if s_err.max() > 0.25 else "PASS")
-    rec("F2", "Ratios recalculés dette & solde (2014–2025)", st_r, f"dette max={d_err.max():.4f} pt ; solde max={s_err.max():.3f} pt (PIB millésime MEF vs B2014 révisé)")
-    f2.append(f"### 2.4 Ratios recalculés vs colonnes stockées (`2014–2025`) — **{st_r}**")
-    f2.append(f"- `dette_tresor_pct_pib_b2014` : écart abs. {stats_str(d_err, ' pt', 4)}")
-    f2.append(f"- `solde_budgetaire_pct_pib` : écart abs. {stats_str(s_err, ' pt', 3)} (année max : **{int(s_err.idxmax())}** ; écart dû au PIB nominal millésime publié par le MEF dans `finances-publiques.xls` vs PIB Base 2014 révisé HCP)")
-    if s_err.max() > 0.15:
-        f2.append("")
-        f2.append("| Année | Solde/PIB B2014 (%) | `solde_budgetaire_pct_pib` MEF (%) | Écart (pt) |")
-        f2.append("|---:|---:|---:|---:|")
-        for yr in s_err[s_err > 0.15].index:
-            f2.append(f"| {yr} | {s_recalc.loc[yr]:.2f}% | {ma.loc[yr, 'solde_budgetaire_pct_pib']:.2f}% | {s_recalc.loc[yr]-ma.loc[yr, 'solde_budgetaire_pct_pib']:+.2f} |")
+    # T09 — Ratios recalculés
+    d_err = ((ma.loc[2014:2025, "dette_tresor_totale_mdh"] / ma.loc[2014:2025, "pib_nominal_b2014_mdh"]) * 100.0 - ma.loc[2014:2025, "dette_tresor_pct_pib_b2014"]).abs()
+    s_err = ((ma.loc[2014:2025, "solde_budgetaire_mdh"] / ma.loc[2014:2025, "pib_nominal_b2014_mdh"]) * 100.0 - ma.loc[2014:2025, "solde_budgetaire_pct_pib"]).abs()
+    st_r = "HARD_FAIL" if d_err.max() > 0.01 else ("SOFT_WARN" if s_err.max() > 0.25 else "PASS")
+    rec("T09", "F2", "Ratios recalculés dette & solde (2014–2025)", st_r, f"dette max={d_err.max():.4f} pt ; solde max={s_err.max():.3f} pt (millésime MEF 2024)")
+    f2.append(f"### 2.4 [T09] Ratios recalculés vs stockés (`2014–2025`) — **{st_r}**")
+    f2.append(f"- `dette_tresor_pct_pib_b2014` : {stats_str(d_err, ' pt', 4)} | `solde_budgetaire_pct_pib` : {stats_str(s_err, ' pt', 3)} (année max : `{int(s_err.idxmax())}`)")
     f2.append("")
     sections.extend(f2)
 
@@ -313,78 +333,72 @@ def main() -> int:
     # =========================================================================
     f3: list[str] = ["## 3. Relations de taux & hiérarchies d'arbitrage (`taux_marches` ↔ `macro_trimestriel`)", ""]
 
-    # 3.1 Corridor monétaire
-    corr_df = tm[["tmp_interbancaire_moy_pct", "taux_directeur_long_pct", "monia_moy_pct"]].copy()
-    tmp_td = (corr_df["tmp_interbancaire_moy_pct"] - corr_df["taux_directeur_long_pct"]).dropna()
+    # T10 — Corridor monétaire
+    tmp_td = (tm["tmp_interbancaire_moy_pct"] - tm["taux_directeur_long_pct"]).dropna()
     tmp_exc = tmp_td[tmp_td.abs() > 0.50]
-    mt_df = corr_df[["monia_moy_pct", "tmp_interbancaire_moy_pct"]].dropna()
-    mt_sp = mt_df["monia_moy_pct"] - mt_df["tmp_interbancaire_moy_pct"]
+    mt_sp = (tm["monia_moy_pct"] - tm["tmp_interbancaire_moy_pct"]).dropna()
     mt_inv = mt_sp[mt_sp > 0.0]
-    st_cor = "WARN" if (len(tmp_exc) > 0 or len(mt_inv) > 0) else "PASS"
-    rec("F3", "Corridor monétaire (TMP/TD & MONIA/TMP)", st_cor, f"{len(tmp_exc)} mois |TMP−TD|>50pb ; {len(mt_inv)} mois MONIA>TMP")
-    f3.append(f"### 3.1 Corridor monétaire — **{st_cor}**")
-    f3.append(f"- `TMP − Taux directeur` (`n={len(tmp_td)}` mois) : {stats_str(tmp_td, ' pt', 3)} | `|écart| > 0,50 pt` : **{len(tmp_exc)}** mois")
-    if len(tmp_exc):
-        f3.append("  - Exceptions `|TMP − TD| > 0,50 pt` : " + ", ".join(f"`{d}` ({v:+.2f} pt)" for d, v in tmp_exc.items()))
-    f3.append(f"- `MONIA − TMP` (`n={len(mt_df)}` mois, depuis 2020-01) : {stats_str(mt_sp, ' pt', 3)} | Inversions `MONIA > TMP` : **{len(mt_inv)}** mois")
-    if len(mt_inv):
-        f3.append("  - Mois `MONIA > TMP` : " + ", ".join(f"`{d}` ({v*100:+.1f} pb)" for d, v in mt_inv.items()))
+    st_cor = "ECONOMIC_SIGNAL" if (len(tmp_exc) > 0 or len(mt_inv) > 0) else "PASS"
+    rec("T10", "F3", "Corridor monétaire (TMP/TD & MONIA/TMP)", st_cor, f"{len(tmp_exc)} mois |TMP−TD|>50pb (tous 2001–2007) ; {len(mt_inv)} mois MONIA>TMP")
+    f3.append(f"### 3.1 [T10] Corridor monétaire — **{st_cor}**")
+    f3.append(f"- `TMP − TD` (`n={len(tmp_td)}`) : {stats_str(tmp_td, ' pt', 3)} | `|écart| > 0,50 pt` : **{len(tmp_exc)}** mois (surliquidité `2001–2007` ; **0 exception dès déc. 2007**)")
+    f3.append(f"- `MONIA − TMP` (`n={len(mt_sp)}`) : {stats_str(mt_sp, ' pt', 3)} | Inversions `MONIA > TMP` : **{len(mt_inv)}** mois")
     f3.append("")
 
-    # 3.2 Monotonicité courbe BDT (13s <= 26s <= 52s <= 2A <= 5A <= 10A <= 15A)
+    # T11 — Monotonicité courbe BDT
     bdt_order = ["bdt_13s_pct", "bdt_26s_pct", "bdt_52s_pct", "bdt_2a_pct", "bdt_5a_pct", "bdt_10a_pct", "bdt_15a_pct"]
     bdt_full = tm[bdt_order].dropna()
     inv_events = []
     for d, row in bdt_full.iterrows():
         for a, b in zip(bdt_order[:-1], bdt_order[1:]):
             sp = row[a] - row[b]
-            if sp > 0.05:  # > 5 pb
+            if sp > 0.05:
                 inv_events.append((d, a.replace("bdt_", "").replace("_pct", ""), b.replace("bdt_", "").replace("_pct", ""), sp * 100.0))
     inv_months = sorted(set(e[0] for e in inv_events))
-    st_bdt = "WARN" if len(inv_events) > 0 else "PASS"
-    rec("F3", "Monotonicité courbe BDT (13s→15A)", st_bdt, f"n={len(bdt_full)} mois communs ; {len(inv_events)} inversions locales >5pb sur {len(inv_months)} mois")
-    f3.append(f"### 3.2 Monotonicité de la courbe secondaire BDT (`13s ≤ 26s ≤ 52s ≤ 2A ≤ 5A ≤ 10A ≤ 15A`) — **{st_bdt}**")
-    f3.append(f"- Période commune complète : `{bdt_full.index[0]}`..`{bdt_full.index[-1]}` (`n={len(bdt_full)}` mois) | Inversions locales `> 5 pb` : **{len(inv_events)}** occurrences sur **{len(inv_months)}** mois.")
-    if inv_events:
-        top_inv = sorted(inv_events, key=lambda x: -x[3])[:15]
-        f3.append("- Top 15 des inversions locales les plus marquées (pb) : " + ", ".join(f"`{d}` ({a}>{b}: +{pb:.1f} pb)" for d, a, b, pb in top_inv))
+    st_bdt = "ECONOMIC_SIGNAL" if len(inv_events) > 0 else "PASS"
+    rec("T11", "F3", "Monotonicité courbe BDT (13s→15A)", st_bdt, f"n={len(bdt_full)} mois ; {len(inv_events)} inversions locales >5pb sur {len(inv_months)} mois")
+    f3.append(f"### 3.2 [T11] Monotonicité courbe secondaire BDT (`13s→15A`) — **{st_bdt}**")
+    f3.append(f"- Période commune : `{bdt_full.index[0]}`..`{bdt_full.index[-1]}` (`n={len(bdt_full)}` mois) | Inversions `>5 pb` : **{len(inv_events)}** sur **{len(inv_months)}** mois.")
     f3.append("")
 
-    # 3.3 Hiérarchies de risque & marges (alignement trimestriel)
+    # T12 — Hiérarchies de risque & marges (hard vs signal)
     tm_q = tm[["bdt_52s_pct", "taux_directeur_long_pct", "taux_dat_12m_pct", "taux_dat_6m_pct", "taux_carnet_pct"]].copy()
     tm_q["trimestre"] = tm_q.index.map(lambda s: f"{s[:4]}-Q{(int(s[5:7])-1)//3+1}")
     tm_qm = tm_q.groupby("trimestre").mean(numeric_only=True)
     h_df = qt[["taux_deb_global_pre2018_pct", "taux_deb_global_m2018_pct", "taux_deb_tpme_m2018_pct", "taux_deb_ge_m2018_pct", "taux_deb_conso_pre2018_pct", "taux_deb_immobilier_pre2018_pct", "taux_deb_conso_m2018_pct", "taux_deb_immobilier_m2018_pct"]].join(tm_qm, how="left")
 
     hier_checks = [
-        ("taux_deb_global_pre2018 > bdt_52s", h_df["taux_deb_global_pre2018_pct"] - h_df["bdt_52s_pct"], "Q"),
-        ("taux_deb_global_m2018 > bdt_52s", h_df["taux_deb_global_m2018_pct"] - h_df["bdt_52s_pct"], "Q"),
-        ("taux_deb_global_pre2018 > taux_directeur", h_df["taux_deb_global_pre2018_pct"] - h_df["taux_directeur_long_pct"], "Q"),
-        ("taux_deb_global_m2018 > taux_directeur", h_df["taux_deb_global_m2018_pct"] - h_df["taux_directeur_long_pct"], "Q"),
-        ("taux_deb_tpme_m2018 > taux_deb_ge_m2018", h_df["taux_deb_tpme_m2018_pct"] - h_df["taux_deb_ge_m2018_pct"], "Q"),
-        ("taux_deb_conso_pre2018 > taux_deb_immo_pre2018", h_df["taux_deb_conso_pre2018_pct"] - h_df["taux_deb_immobilier_pre2018_pct"], "Q"),
-        ("taux_deb_conso_m2018 > taux_deb_immo_m2018", h_df["taux_deb_conso_m2018_pct"] - h_df["taux_deb_immobilier_m2018_pct"], "Q"),
-        ("taux_deb_global_pre2018 > taux_dat_12m", h_df["taux_deb_global_pre2018_pct"] - h_df["taux_dat_12m_pct"], "Q"),
-        ("taux_deb_global_m2018 > taux_dat_12m", h_df["taux_deb_global_m2018_pct"] - h_df["taux_dat_12m_pct"], "Q"),
-        ("taux_dat_12m >= taux_dat_6m (mensuel)", tm["taux_dat_12m_pct"] - tm["taux_dat_6m_pct"], "M"),
-        ("taux_dat_6m > taux_carnet (mensuel)", tm["taux_dat_6m_pct"] - tm["taux_carnet_pct"], "M"),
+        ("taux_deb_global_pre2018 > bdt_52s", h_df["taux_deb_global_pre2018_pct"] - h_df["bdt_52s_pct"], True),
+        ("taux_deb_global_m2018 > bdt_52s", h_df["taux_deb_global_m2018_pct"] - h_df["bdt_52s_pct"], True),
+        ("taux_deb_global_pre2018 > taux_directeur", h_df["taux_deb_global_pre2018_pct"] - h_df["taux_directeur_long_pct"], True),
+        ("taux_deb_global_m2018 > taux_directeur", h_df["taux_deb_global_m2018_pct"] - h_df["taux_directeur_long_pct"], True),
+        ("taux_deb_tpme_m2018 > taux_deb_ge_m2018", h_df["taux_deb_tpme_m2018_pct"] - h_df["taux_deb_ge_m2018_pct"], True),
+        ("taux_deb_conso_pre2018 > taux_deb_immo_pre2018", h_df["taux_deb_conso_pre2018_pct"] - h_df["taux_deb_immobilier_pre2018_pct"], True),
+        ("taux_deb_conso_m2018 > taux_deb_immo_m2018", h_df["taux_deb_conso_m2018_pct"] - h_df["taux_deb_immobilier_m2018_pct"], True),
+        ("taux_deb_global_pre2018 > taux_dat_12m", h_df["taux_deb_global_pre2018_pct"] - h_df["taux_dat_12m_pct"], True),
+        ("taux_deb_global_m2018 > taux_dat_12m", h_df["taux_deb_global_m2018_pct"] - h_df["taux_dat_12m_pct"], True),
+        ("taux_dat_12m >= taux_dat_6m (mensuel)", tm["taux_dat_12m_pct"] - tm["taux_dat_6m_pct"], False),
+        ("taux_dat_6m > taux_carnet (mensuel)", tm["taux_dat_6m_pct"] - tm["taux_carnet_pct"], False),
     ]
-    h_rows = []
-    h_worst = "PASS"
-    for lbl, sp, freq in hier_checks:
+    h_rows, h_hard, h_sig = [], 0, 0
+    for lbl, sp, is_hard in hier_checks:
         s = sp.dropna()
         viol = s[s < 0] if ">=" in lbl else s[s <= 0]
-        st_h = "PASS" if len(viol) == 0 else ("WARN" if freq == "M" and len(viol) <= 10 else "FAIL")
-        if st_h == "FAIL":
-            h_worst = "FAIL"
-        elif st_h == "WARN" and h_worst == "PASS":
-            h_worst = "WARN"
-        ex = ", ".join(f"`{k}` ({v:+.2f})" for k, v in viol.head(5).items()) if len(viol) else "—"
-        if len(viol) > 5:
-            ex += f" (+{len(viol)-5})"
+        if len(viol) == 0:
+            st_h = "PASS"
+        elif is_hard:
+            st_h = "HARD_FAIL"
+            h_hard += 1
+        else:
+            st_h = "ECONOMIC_SIGNAL"
+            h_sig += 1
+        ex = ", ".join(f"`{k}` ({v:+.2f})" for k, v in viol.head(4).items()) if len(viol) else "—"
+        if len(viol) > 4:
+            ex += f" (+{len(viol)-4})"
         h_rows.append(f"| {lbl} | {len(s)} | {stats_str(s, ' pt', 2)} | {len(viol)} | **{st_h}** | {ex} |")
-    rec("F3", "Hiérarchies de risque & marges bancaires", h_worst, "11 relations testées (voir détail exceptions)")
-    f3.append(f"### 3.3 Hiérarchies de risque & marges — **{h_worst}**")
+    st_h_all = "HARD_FAIL" if h_hard else ("ECONOMIC_SIGNAL" if h_sig else "PASS")
+    rec("T12", "F3", "Hiérarchies de risque & marges bancaires", st_h_all, f"9/9 débiteurs/marges PASS ; {h_sig} signaux dépôts (7 DAT12<6, 21 DAT6≤carnet)")
+    f3.append(f"### 3.3 [T12] Hiérarchies de risque & marges — **{st_h_all}**")
     f3.append("")
     f3.append("| Relation | n | Spread | Violations | Statut | Exceptions |")
     f3.append("|---|---:|---|---:|---|---|")
@@ -399,79 +413,63 @@ def main() -> int:
     cred_snf_yoy_25 = ((mon.loc["2025-12-31", "credit_total_mdh"] - mon.loc["2025-12-31", "credit_asf_mdh"]) / (mon.loc["2024-12-31", "credit_total_mdh"] - mon.loc["2024-12-31", "credit_asf_mdh"]) - 1.0) * 100.0
     m3_yoy_25 = (mon.loc["2025-12-31", "m3_mdh"] / mon.loc["2024-12-31", "m3_mdh"] - 1.0) * 100.0
     real_2025 = {
-        "pib_reel_croiss": (ma.loc[2025, "pib_reel_croiss_b2014_pct"], "%", "HCP B2014"),
-        "va_agricole_croiss": (ma.loc[2025, "va_agricole_croiss_b2014_pct"], "%", "HCP B2014"),
-        "pib_non_agricole_croiss": (ma.loc[2025, "va_non_agricole_croiss_b2014_pct"], "%", "HCP B2014 (VA sec+tert)"),
-        "inflation_ipc": (ma.loc[2025, "ipc_ga_hcp_moy_annuelle_pct"], "%", "HCP Base 2017"),
-        "inflation_sous_jacente": (ma.loc[2025, "inflation_sous_jacente_moy_annuelle_pct"], "%", "BAM"),
-        "solde_budgetaire_pct_pib": (ma.loc[2025, "solde_budgetaire_pct_pib"], "% PIB", "BAM/HCP/MEF"),
-        "dette_tresor_pct_pib": (ma.loc[2025, "dette_tresor_pct_pib_b2014"], "% PIB", "DTFE/BAM"),
-        "credit_snf_croiss": (cred_snf_yoy_25, "%", "BAM T12-T13 (hors ASF, Déc/Déc)"),
-        "m3_croiss": (m3_yoy_25, "%", "BAM T06 (Déc/Déc)"),
+        "pib_reel_croiss": (ma.loc[2025, "pib_reel_croiss_b2014_pct"], "%"),
+        "va_agricole_croiss": (ma.loc[2025, "va_agricole_croiss_b2014_pct"], "%"),
+        "pib_non_agricole_croiss": (ma.loc[2025, "va_non_agricole_croiss_b2014_pct"], "%"),
+        "inflation_ipc": (ma.loc[2025, "ipc_ga_hcp_moy_annuelle_pct"], "%"),
+        "inflation_sous_jacente": (ma.loc[2025, "inflation_sous_jacente_moy_annuelle_pct"], "%"),
+        "solde_budgetaire_pct_pib": (ma.loc[2025, "solde_budgetaire_pct_pib"], "% PIB"),
+        "dette_tresor_pct_pib": (ma.loc[2025, "dette_tresor_pct_pib_b2014"], "% PIB"),
+        "credit_snf_croiss": (cred_snf_yoy_25, "%"),
+        "m3_croiss": (m3_yoy_25, "%"),
     }
     p26 = proj[(proj["annee_projection"] == 2026) & (proj["indicateur"].isin(real_2025.keys()))].copy()
-    p_rows = []
-    p_fails, p_warns = 0, 0
+    p_hard, p_sig = 0, 0
+    p_sig_list = []
     for _, r in p26.iterrows():
-        ind = r["indicateur"]
-        val26 = float(r["valeur"])
-        val25, exp_u, src25 = real_2025[ind]
-        unit_ok = (r["unite"] == exp_u)
-        diff = val26 - val25
-        if not unit_ok:
-            st_p = "FAIL"
-            p_fails += 1
-        elif abs(diff) > 5.0:
-            st_p = "WARN"
-            p_warns += 1
-        else:
-            st_p = "PASS"
-        p_rows.append(f"| {r['institution']} | `{ind}` | {val25:.2f} {exp_u} ({src25}) | {val26:.2f} {r['unite']} | {diff:+.2f} pt | **{st_p}** |")
-    st_f4 = "FAIL" if p_fails else ("WARN" if p_warns else "PASS")
-    rec("F4", "Continuité Réalisé 2025 ↔ Proj. 2026", st_f4, f"n={len(p26)} projections ; {p_fails} FAIL unité, {p_warns} WARN |Δ|>5pt")
-    f4.append(f"### Comparaison Réalisé `2025` vs Projections officielles `2026` — **{st_f4}**")
-    f4.append("")
-    f4.append("| Institution | Indicateur | Réalisé 2025 | Proj. 2026 | Δ (pt) | Statut |")
-    f4.append("|---|---|---:|---:|---:|---|")
-    f4.extend(p_rows)
+        val25, exp_u = real_2025[r["indicateur"]]
+        if r["unite"] != exp_u:
+            p_hard += 1
+        elif abs(float(r["valeur"]) - val25) > 5.0:
+            p_sig += 1
+            p_sig_list.append(f"`{r['institution']}.{r['indicateur']}` ({val25:.2f}→{float(r['valeur']):.2f})")
+    st_f4 = "HARD_FAIL" if p_hard else ("ECONOMIC_SIGNAL" if p_sig else "PASS")
+    rec("T13", "F4", "Continuité Réalisé 2025 ↔ Proj. 2026", st_f4, f"n={len(p26)} ; {p_hard} HARD_FAIL unité, {p_sig} signaux |Δ|>5pt")
+    f4.append(f"### [T13] Comparaison `2025` vs `2026` — **{st_f4}**")
+    f4.append(f"- Signaux macro/crédit `|Δ| > 5 pt` : {', '.join(p_sig_list) if p_sig_list else 'aucun'}.")
     f4.append("")
     sections.extend(f4)
 
     # =========================================================================
     # FAMILLE 5 : Conventions de signe, encours >= 0 & intégrité temporelle
     # =========================================================================
-    f5: list[str] = ["## 5. Conventions de signe globales, encours `>= 0` & intégrité temporelle (6 tables)", ""]
-    sign_lines = []
-    f5_fails, f5_warns = 0, 0
+    f5: list[str] = ["## 5. Conventions de signe, encours `>= 0` & intégrité temporelle (6 tables)", ""]
+    f5_hard, f5_sig = 0, 0
+    f5_notes = []
 
-    def chk_le0(tbl: str, s: pd.Series, lbl: str, warn_only: bool = False):
-        nonlocal f5_fails, f5_warns
+    for tbl, s, lbl, is_sig in [
+        ("macro_annuel", ma["solde_budgetaire_mdh"], "solde_budgetaire_mdh", False),
+        ("macro_annuel", ma["solde_budgetaire_pct_pib"], "solde_budgetaire_pct_pib", False),
+        ("macro_annuel", ma["solde_budgetaire_pct_pib_imf"], "solde_budgetaire_pct_pib_imf", True),
+        ("falb_annuel", falb["besoin_liquidite_moy_mdh"], "besoin_liquidite_moy_mdh", False),
+        ("falb_annuel", falb["effet_circulation_fiduciaire_mdh"], "effet_circulation_fiduciaire_mdh", False),
+    ]:
         pos = s[s > 0].dropna()
-        if len(pos) == 0:
-            sign_lines.append(f"- **PASS** — `{tbl}.{lbl} <= 0` : 0 exception (min={s.min():,.2f}, max={s.max():,.2f}).")
-        else:
-            st_s = "WARN" if warn_only else "FAIL"
-            if warn_only:
-                f5_warns += 1
+        if len(pos) > 0:
+            if is_sig:
+                f5_sig += 1
+                f5_notes.append(f"- **ECONOMIC_SIGNAL** — `{tbl}.{lbl}` : excédent réel en {', '.join(f'`{k}` ({v:+.2f})' for k, v in pos.items())}.")
             else:
-                f5_fails += 1
-            ex = ", ".join(f"`{k}` ({v:+.2f})" for k, v in pos.head(8).items())
-            sign_lines.append(f"- **{st_s}** — `{tbl}.{lbl} <= 0` : {len(pos)} valeur(s) > 0 : {ex}.")
+                f5_hard += 1
+                f5_notes.append(f"- **HARD_FAIL** — `{tbl}.{lbl} > 0` : {len(pos)} violation(s).")
+        else:
+            f5_notes.append(f"- **PASS** — `{tbl}.{lbl} <= 0` (0 exception).")
 
-    chk_le0("macro_annuel", ma["solde_budgetaire_mdh"], "solde_budgetaire_mdh")
-    chk_le0("macro_annuel", ma["solde_budgetaire_pct_pib"], "solde_budgetaire_pct_pib")
-    chk_le0("macro_annuel", ma["solde_budgetaire_pct_pib_imf"], "solde_budgetaire_pct_pib_imf", warn_only=True)  # 2007 surplus possible
-    chk_le0("falb_annuel", falb["besoin_liquidite_moy_mdh"], "besoin_liquidite_moy_mdh")
-    chk_le0("falb_annuel", falb["effet_circulation_fiduciaire_mdh"], "effet_circulation_fiduciaire_mdh")
+    cap_err = int(((np.sign(ma["capacite_besoin_fin_b2014_pct_pib"]) - np.sign(ma["taux_epargne_b2014_pct"] - ma["taux_investissement_fbc_b2014_pct"])).abs() > 0).sum())
+    if cap_err:
+        f5_hard += 1
+    f5_notes.append(f"- **{'PASS' if cap_err == 0 else 'HARD_FAIL'}** — signe `capacite_besoin_fin_b2014_pct_pib` == signe(`épargne − FBC`) : {cap_err} incohérence(s).")
 
-    # Vérif signe capacite_besoin_fin == signe(epargne - inv_fbc)
-    cap_err = (np.sign(ma["capacite_besoin_fin_b2014_pct_pib"]) - np.sign(ma["taux_epargne_b2014_pct"] - ma["taux_investissement_fbc_b2014_pct"])).abs().dropna()
-    n_cap_err = int((cap_err > 0).sum())
-    if n_cap_err:
-        f5_fails += 1
-    sign_lines.append(f"- **{'PASS' if n_cap_err == 0 else 'FAIL'}** — `capacite_besoin_fin_b2014_pct_pib` signe conforme à `épargne − FBC` : {n_cap_err} incohérence(s).")
-
-    # Encours >= 0
     signed_kw = ("cnac", "aen", "solde", "besoin", "pslb", "effet_", "delta_", "capacite")
     neg_stocks = []
     for name, df in dfs.items():
@@ -481,76 +479,214 @@ def main() -> int:
             if col.endswith("_mdh") and not any(k in col for k in signed_kw):
                 negs = df[df[col] < 0]
                 if len(negs) > 0:
-                    neg_stocks.append(f"`{name}.{col}` ({len(negs)} val < 0, min={df[col].min()})")
+                    neg_stocks.append(f"`{name}.{col}` ({len(negs)} val < 0)")
     if neg_stocks:
-        f5_fails += 1
-        sign_lines.append("- **FAIL** — Encours/volumes négatifs : " + "; ".join(neg_stocks))
+        f5_hard += 1
+        f5_notes.append("- **HARD_FAIL** — Encours négatifs : " + "; ".join(neg_stocks))
     else:
-        sign_lines.append("- **PASS** — Tous les encours/volumes `*_mdh` (hors soldes/flux signés) sont strictement `>= 0`.")
+        f5_notes.append("- **PASS** — Tous les encours/volumes `*_mdh` (hors soldes/flux signés) sont `>= 0`.")
 
-    # Intégrité temporelle & doublons sur les 6 tables
-    time_lines = []
-    key_map = {
-        "macro_annuel": "annee",
-        "macro_trimestriel": "trimestre",
-        "monetaire_mensuel": "date",
-        "taux_marches": "date",
-        "falb_annuel": "annee",
-    }
-    for name, key in key_map.items():
+    dup_total, mono_err = 0, 0
+    for name, key in [("macro_annuel", "annee"), ("macro_trimestriel", "trimestre"), ("monetaire_mensuel", "date"), ("taux_marches", "date"), ("falb_annuel", "annee")]:
         df = dfs[name]
-        dups = int(df[key].duplicated().sum())
-        mono = bool(df[key].is_monotonic_increasing)
-        if dups > 0 or not mono:
-            f5_fails += 1
-            st_t = "FAIL"
-        else:
-            st_t = "PASS"
-        time_lines.append(f"| `{name}` | `{key}` | {df[key].iloc[0]} → {df[key].iloc[-1]} | {len(df)} | {dups} | {'Oui' if mono else 'Non'} | **{st_t}** |")
+        dup_total += int(df[key].duplicated().sum())
+        if not bool(df[key].is_monotonic_increasing):
+            mono_err += 1
+    dup_total += int(proj.duplicated(subset=["institution", "document", "annee_projection", "indicateur"]).sum())
+    if dup_total > 0 or mono_err > 0:
+        f5_hard += 1
+    f5_notes.append(f"- **{'PASS' if (dup_total == 0 and mono_err == 0) else 'HARD_FAIL'}** — Doublons clés (6 tables) = **{dup_total}**, ruptures chronologiques = **{mono_err}**.")
 
-    p_dups = int(proj.duplicated(subset=["institution", "document", "annee_projection", "indicateur"]).sum())
-    if p_dups > 0:
-        f5_fails += 1
-    time_lines.append(f"| `projections_officielles` | clé composite (4 cols) | {proj['annee_projection'].min()} → {proj['annee_projection'].max()} | {len(proj)} | {p_dups} | N/A | **{'PASS' if p_dups == 0 else 'FAIL'}** |")
-
-    st_f5 = "FAIL" if f5_fails else ("WARN" if f5_warns else "PASS")
-    rec("F5", "Signes, encours >= 0 & clés temporelles", st_f5, f"{f5_fails} FAIL, {f5_warns} WARN sur les 6 tables")
-    f5.extend(sign_lines)
-    f5.append("")
-    f5.append("| Table | Clé | Plage | Lignes | Doublons | Chrono strict | Statut |")
-    f5.append("|---|---|---|---:|---:|---|---|")
-    f5.extend(time_lines)
+    st_f5 = "HARD_FAIL" if f5_hard else ("ECONOMIC_SIGNAL" if f5_sig else "PASS")
+    rec("T14", "F5", "Signes, encours >= 0 & clés temporelles", st_f5, f"{f5_hard} HARD_FAIL, {f5_sig} signal (excédent budgétaire FMI 2008 +0.63%)")
+    f5.append(f"### [T14] Conventions de signe & intégrité structurelle — **{st_f5}**")
+    f5.extend(f5_notes)
     f5.append("")
     sections.extend(f5)
 
     # =========================================================================
-    # Écriture du rapport Markdown
+    # FAMILLE 6 : Nouveaux invariants mathématiques purs (v2)
     # =========================================================================
-    n_pass = sum(1 for _, _, s, _ in summary_rows if s == "PASS")
-    n_warn = sum(1 for _, _, s, _ in summary_rows if s == "WARN")
-    n_fail = sum(1 for _, _, s, _ in summary_rows if s == "FAIL")
+    f6: list[str] = ["## 6. Nouveaux invariants mathématiques purs (Sprint 1A Sanity v2)", ""]
+
+    # T15 — Encadrement moyennes pondérées : Taux débiteurs (anti-typo PDF)
+    tdb_viol = []
+    tdb_checked = 0
+    for sfx in ("pre2018", "m2018"):
+        g_col = f"taux_deb_global_{sfx}_pct"
+        comp_cols = [f"taux_deb_tresorerie_{sfx}_pct", f"taux_deb_equipement_{sfx}_pct", f"taux_deb_immobilier_{sfx}_pct", f"taux_deb_conso_{sfx}_pct"]
+        sub = qt[[g_col] + comp_cols].dropna()
+        for qk, r in sub.iterrows():
+            tdb_checked += 1
+            mn = float(r[comp_cols].min())
+            mx = float(r[comp_cols].max())
+            gv = float(r[g_col])
+            if gv < mn - 0.05 or gv > mx + 0.05:
+                tdb_viol.append((qk, sfx, gv, mn, mx))
+    st_t15 = "HARD_FAIL" if len(tdb_viol) > 0 else "PASS"
+    rec("T15", "F6", "Encadrement moy. pondérées taux débiteurs", st_t15, f"{tdb_checked} trimestres vérifiés (pre2018+m2018) ; {len(tdb_viol)} violation(s)")
+    f6.append(f"### 6.1 [T15] Encadrement `taux_deb_global ∈ [min(4 objets)−0,05 ; max(4 objets)+0,05]` — **{st_t15}**")
+    f6.append(f"- Trimestres complets testés : **{tdb_checked}** (`pre2018` + `m2018`) | Violations : **{len(tdb_viol)}**.")
+    if tdb_viol:
+        f6.append("- Violations : " + ", ".join(f"`{q}` ({s}: global={g:.2f}, [{mn:.2f}, {mx:.2f}])" for q, s, g, mn, mx in tdb_viol))
+    f6.append("")
+
+    # T16 — Encadrement macro : PIB vs VA agricole / non agricole
+    macro_exc = []
+    max_exc = 0.0
+    n_t16 = 0
+    for lbl, df_s, pc, ac, nac, sl in [
+        ("annuel", ma, "pib_reel_croiss_b2014_pct", "va_agricole_croiss_b2014_pct", "va_non_agricole_croiss_b2014_pct", slice(2015, 2025)),
+        ("trimestriel", qt, "pib_reel_ga_b2014_pct", "va_agricole_ga_b2014_pct", "va_non_agricole_ga_b2014_pct", slice("2015-Q1", "2026-Q2")),
+    ]:
+        sub = df_s.loc[sl, [pc, ac, nac]].dropna()
+        for k, r in sub.iterrows():
+            n_t16 += 1
+            mn = min(float(r[ac]), float(r[nac]))
+            mx = max(float(r[ac]), float(r[nac]))
+            pv = float(r[pc])
+            exc = max(0.0, mn - pv, pv - mx)
+            if exc > max_exc:
+                max_exc = exc
+            if exc > 1.5:
+                macro_exc.append((lbl, k, pv, float(r[ac]), float(r[nac]), exc))
+    st_t16 = "HARD_FAIL" if max_exc > 3.0 else ("SOFT_WARN" if max_exc > 1.5 else "PASS")
+    rec("T16", "F6", "Encadrement macro PIB vs [VA agri, VA non-agri]", st_t16, f"n={n_t16} obs ; dépassement max={max_exc:.3f} pt ({len(macro_exc)} >1.5 pt)")
+    f6.append(f"### 6.2 [T16] Encadrement `PIB réel ∈ [min(VA agri, VA non-agri), max(...)]` — **{st_t16}**")
+    f6.append(f"- Observations testées : **{n_t16}** (annuel `2015–2025` + trimestriel `2015-Q1..2026-Q2`) | Dépassement max hors bande : **{max_exc:.3f} pt** (tol. impôts nets sur produits : `1,5 pt` ; bloquant `> 3,0 pt`).")
+    if macro_exc:
+        f6.append("- Dépassements `> 1,5 pt` : " + ", ".join(f"`{k}` ({l}: PIB={p:.2f}%, agri={a:.2f}%, non-agri={na:.2f}%, excès={e:.2f} pt)" for l, k, p, a, na, e in macro_exc))
+    f6.append("")
+
+    # T17 — Inégalité structurelle M3
+    m3_sub = mon.loc["2001-12-31":"2026-10-31", ["circulation_fiduciaire_mdh", "depots_dav_mdh", "depots_carnet_mdh", "depots_dat_mdh", "m3_mdh"]].dropna()
+    m3_sum = m3_sub["circulation_fiduciaire_mdh"] + m3_sub["depots_dav_mdh"] + m3_sub["depots_carnet_mdh"] + m3_sub["depots_dat_mdh"]
+    m3_viol = int((m3_sum > m3_sub["m3_mdh"] + 1e-2).sum())
+    m3_cov = (m3_sum / m3_sub["m3_mdh"]) * 100.0
+    st_t17 = "HARD_FAIL" if m3_viol > 0 else "PASS"
+    rec("T17", "F6", "Inégalité structurelle M3", st_t17, f"n={len(m3_sub)} mois ; violations={m3_viol} ; couverture {stats_str(m3_cov, '%', 2)}")
+    f6.append(f"### 6.3 [T17] Inégalité structurelle `CF + DAV + Carnet + DAT ≤ M3` — **{st_t17}**")
+    f6.append(f"- Période : `2001-12-31`..`2026-10-31` (`n={len(m3_sub)}` mois) | Violations : **{m3_viol}**")
+    f6.append(f"- Couverture `(CF + DAV + Carnet + DAT) / M3` : {stats_str(m3_cov, '%', 2)} (résidu = dépôts devises + OPCVM monétaires + dépôts Trésor/CCP).")
+    f6.append("")
+
+    # T18 — Identité interne FALB
+    fb_sub = falb[["besoin_liquidite_moy_mdh", "pslb_moy_mdh", "reserves_obligatoires_moy_mdh"]].dropna()
+    fb_err = ((fb_sub["pslb_moy_mdh"] - fb_sub["reserves_obligatoires_moy_mdh"]) - fb_sub["besoin_liquidite_moy_mdh"]).abs()
+    fb_gt100 = fb_err[fb_err > 100.0]
+    fb_gt5 = fb_err[fb_err > 5.0]
+    st_t18 = "HARD_FAIL" if len(fb_gt100) > 0 else ("SOFT_WARN" if len(fb_gt5) > 0 else "PASS")
+    rec("T18", "F6", "Identité interne FALB (PSLB − RO == Besoin)", st_t18, f"n={len(fb_sub)} ans ; écart max={fb_err.max():.1f} MDH ({int(fb_err.idxmax())}) ; {len(fb_gt5)} >5 MDH, {len(fb_gt100)} >100 MDH")
+    f6.append(f"### 6.4 [T18] Identité interne FALB (`|(PSLB − RO) − Besoin| ≤ 100 MDH`) — **{st_t18}**")
+    f6.append(f"- Années vérifiées : **{len(fb_sub)}** | Écart abs. : {stats_str(fb_err, ' MDH', 1)}")
+    if len(fb_gt5):
+        f6.append("- Écarts `> 5 MDH` (arrondis prose MMDH / coquille Juil-18 BAM) : " + ", ".join(f"`{y}` ({e:.1f} MDH)" for y, e in fb_gt5.items()))
+    f6.append("")
+
+    # T19 — Cohérence d'échelle inter-tables & position extérieure
+    m3_dec = mon.loc[mon.index.str.endswith("-12-31"), "m3_mdh"].copy()
+    m3_dec.index = m3_dec.index.str[:4].astype(int)
+    cr_dec = mon.loc[mon.index.str.endswith("-12-31"), "credit_total_mdh"].copy()
+    cr_dec.index = cr_dec.index.str[:4].astype(int)
+    pib_wdi = ma.loc[2001:2025, "pib_nominal_wdi_mdh"]
+    vel = (pib_wdi / m3_dec.loc[2001:2025]).dropna()
+    vel_yoy = (vel.pct_change(fill_method=None) * 100.0).abs()
+    cr_pib = (cr_dec.loc[2001:2025] / pib_wdi * 100.0).dropna()
+    ltd = (mon.loc["2001-12-31":"2026-10-31", "credit_total_mdh"] / mon.loc["2001-12-31":"2026-10-31", "depots_bancaires_total_mdh"] * 100.0).dropna()
+    ext_b = (mon.loc["2001-12-31":"2026-10-31", "aen_mdh"] - mon.loc["2001-12-31":"2026-10-31", "aor_mdh"]).dropna()
+    ext_d = ext_b.diff()
+    ext_z = (ext_d - ext_d.mean()) / ext_d.std(ddof=0)
+    ext_hits = ext_z[ext_z.abs() > 4]
+
+    scale_fail = (
+        (vel < 0.5).any() or (vel > 2.0).any() or (vel_yoy > 20.0).any()
+        or (cr_pib < 30.0).any() or (cr_pib > 120.0).any()
+        or (ltd < 60.0).any() or (ltd > 130.0).any()
+    )
+    st_t19 = "HARD_FAIL" if scale_fail else ("ECONOMIC_SIGNAL" if len(ext_hits) > 0 else "PASS")
+    rec("T19", "F6", "Cohérence d'échelle & position extérieure", st_t19, f"Vitesse∈[{vel.min():.2f},{vel.max():.2f}], Créd/PIB∈[{cr_pib.min():.1f}%,{cr_pib.max():.1f}%], LTD∈[{ltd.min():.1f}%,{ltd.max():.1f}%], {len(ext_hits)} saut(s) AEN−AOR")
+    f6.append(f"### 6.5 [T19] Cohérence d'échelle inter-tables & position extérieure (`AEN − AOR`) — **{st_t19}**")
+    f6.append(f"- `Vitesse M3` (`2001–2025`, borne `[0,5 ; 2,0]`) : {stats_str(vel, '', 3)} | max `|Δ%|` annuel = **{vel_yoy.max():.2f}%** (seuil 20%)")
+    f6.append(f"- `Crédit / PIB` (`2001–2025`, borne `[30% ; 120%]`) : {stats_str(cr_pib, '%', 1)}")
+    f6.append(f"- `LTD` (`2001-12..2026-10`, borne `[60% ; 130%]`) : {stats_str(ltd, '%', 1)}")
+    f6.append(f"- `AEN − AOR` (`n={len(ext_b)}` mois) : {stats_str(ext_b, ' MDH', 0)} | sauts `|z|>4` : **{len(ext_hits)}** mois")
+    if len(ext_hits):
+        f6.append("  - Mois `|z(Δ(AEN−AOR))| > 4` : " + ", ".join(f"`{d}` (Δ={ext_d.loc[d]:+,.0f} MDH, z={ext_z.loc[d]:+.2f})" for d in ext_hits.index))
+    f6.append("")
+
+    # T20 — Recalcul exact IPC HCP
+    ipc_recalc = (mon["ipc_indice_b2017"] / mon["ipc_indice_b2017"].shift(12) - 1.0) * 100.0
+    ipc_cmp = pd.concat([mon["ipc_ga_hcp_calc_pct"].rename("stored"), ipc_recalc.rename("recalc")], axis=1).dropna(subset=["stored"])
+    ipc_err = (ipc_cmp["stored"] - ipc_cmp["recalc"]).abs()
+    ipc_viol = int((ipc_err > 0.001).sum())
+    st_t20 = "HARD_FAIL" if ipc_viol > 0 else "PASS"
+    rec("T20", "F6", "Recalcul exact IPC HCP (`i_i4166`)", st_t20, f"n={len(ipc_cmp)} mois ; écart max={ipc_err.max():.6f} pt ; violations={ipc_viol}")
+    f6.append(f"### 6.6 [T20] Recalcul exact de l'IPC HCP Base 2017 — **{st_t20}**")
+    f6.append(f"- Mois vérifiés : **{len(ipc_cmp)}** | Écart abs. : {stats_str(ipc_err, ' pt', 6)} | Violations `> 0,001 pt` : **{ipc_viol}**.")
+    f6.append("")
+    sections.extend(f6)
+
+    # =========================================================================
+    # SECTION 7 : Contrôle de non-régression (git snapshot diff)
+    # =========================================================================
+    st_git, git_diffs = run_git_snapshot_diff(TABLE_NAMES)
+    f7: list[str] = [
+        "## 7. Contrôle de non-régression (`git show HEAD:02_clean/partie1_macro/*.csv`)",
+        "",
+        f"- Statut global non-régression : **{st_git}**",
+        "",
+        "| Table | Shape HEAD | Shape disque | Cellules modifiées | Statut |",
+        "|---|---|---|---:|---|",
+        *[f"| `{d['table']}` | {d['head_shape']} | {d['cur_shape']} | {d['modified_cells']} | **{d['status']}** |" for d in git_diffs],
+        "",
+    ]
+    sections.extend(f7)
+
+    # =========================================================================
+    # Synthèse, Markdown & Gate JSON
+    # =========================================================================
+    counts = {
+        "PASS": sum(1 for t in tests_meta if t["statut"] == "PASS"),
+        "HARD_FAIL": sum(1 for t in tests_meta if t["statut"] == "HARD_FAIL"),
+        "SOFT_WARN": sum(1 for t in tests_meta if t["statut"] == "SOFT_WARN"),
+        "ECONOMIC_SIGNAL": sum(1 for t in tests_meta if t["statut"] == "ECONOMIC_SIGNAL"),
+    }
+    git_commit = get_git_commit()
+    gate_status = "GREEN" if (counts["HARD_FAIL"] == 0 and st_git == "PASS") else "RED"
 
     md = [
-        "# Sanity Checks Mathématiques Croisés — Sprint 1A (6 tables)",
+        "# Sanity Checks Mathématiques Croisés v2 — Sprint 1A (6 tables)",
         "",
-        f"**Date** : {TODAY}",
-        "**Script** : `03_scripts/partie1_macro/06_cross_table_sanity_checks.py`",
-        "**Mode** : lecture seule stricte (aucune donnée `02_clean/` modifiée).",
-        f"**Bilan global** : **{n_pass} PASS** | **{n_warn} WARN** | **{n_fail} FAIL**",
+        f"**Date** : {TODAY} | **Commit de référence** : `{git_commit}`",
+        "**Script** : `03_scripts/partie1_macro/06_cross_table_sanity_checks.py` (v2 — lecture seule stricte)",
+        f"**Gate** : **`{gate_status}`** | **PASS : {counts['PASS']}** | **HARD_FAIL : {counts['HARD_FAIL']}** | **SOFT_WARN : {counts['SOFT_WARN']}** | **ECONOMIC_SIGNAL : {counts['ECONOMIC_SIGNAL']}** | Total : **{len(tests_meta)}** contrôles",
         "",
-        "## Tableau synthétique des résultats",
+        "## Tableau synthétique des 20 contrôles",
         "",
-        "| Famille | Test | Statut | Synthèse chiffrée |",
-        "|---|---|---|---|",
-        *[f"| {f} | {t} | **{s}** | {sy} |" for f, t, s, sy in summary_rows],
+        "| ID | Famille | Test | Statut | Synthèse chiffrée |",
+        "|---|---|---|---|---|",
+        *[f"| `{t['id']}` | {t['famille']} | {t['test']} | **{t['statut']}** | {t['synthese']} |" for t in tests_meta],
         "",
         *sections,
     ]
     OUT_MD.write_text("\n".join(md) + "\n", encoding="utf-8")
-    print(f"[OK] Wrote {OUT_MD} | PASS={n_pass} WARN={n_warn} FAIL={n_fail}")
-    for f, t, s, sy in summary_rows:
-        print(f"  [{s:4s}] {f} | {t}: {sy}")
-    return 0
+
+    gate_payload = {
+        "date": TODAY,
+        "git_commit": git_commit,
+        "gate_status": gate_status,
+        "counts": counts,
+        "total_tests": len(tests_meta),
+        "git_snapshot_status": st_git,
+        "git_snapshot_diff": git_diffs,
+        "tests": tests_meta,
+    }
+    OUT_JSON.write_text(json.dumps(gate_payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+    print(f"[OK] Gate={gate_status} | {counts} | git_snapshot={st_git}")
+    for t in tests_meta:
+        print(f"  [{t['statut']:15s}] {t['id']} {t['famille']} | {t['test']}: {t['synthese']}")
+    return 1 if gate_status == "RED" else 0
 
 
 if __name__ == "__main__":

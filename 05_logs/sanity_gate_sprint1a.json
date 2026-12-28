@@ -1,0 +1,199 @@
+{
+  "date": "2026-12-28",
+  "git_commit": "4cb5fc6",
+  "gate_status": "GREEN",
+  "counts": {
+    "PASS": 9,
+    "HARD_FAIL": 0,
+    "SOFT_WARN": 2,
+    "ECONOMIC_SIGNAL": 9
+  },
+  "total_tests": 20,
+  "git_snapshot_status": "PASS",
+  "git_snapshot_diff": [
+    {
+      "table": "macro_annuel.csv",
+      "head_shape": "27x40",
+      "cur_shape": "27x40",
+      "modified_cells": 0,
+      "status": "PASS"
+    },
+    {
+      "table": "macro_trimestriel.csv",
+      "head_shape": "79x35",
+      "cur_shape": "79x35",
+      "modified_cells": 0,
+      "status": "PASS"
+    },
+    {
+      "table": "monetaire_mensuel.csv",
+      "head_shape": "324x33",
+      "cur_shape": "324x33",
+      "modified_cells": 0,
+      "status": "PASS"
+    },
+    {
+      "table": "taux_marches.csv",
+      "head_shape": "324x32",
+      "cur_shape": "324x32",
+      "modified_cells": 0,
+      "status": "PASS"
+    },
+    {
+      "table": "falb_annuel.csv",
+      "head_shape": "19x14",
+      "cur_shape": "19x14",
+      "modified_cells": 0,
+      "status": "PASS"
+    },
+    {
+      "table": "projections_officielles.csv",
+      "head_shape": "53x10",
+      "cur_shape": "53x10",
+      "modified_cells": 0,
+      "status": "PASS"
+    }
+  ],
+  "tests": [
+    {
+      "id": "T01",
+      "famille": "F1",
+      "test": "Résidu contreparties M3 (APN)",
+      "statut": "ECONOMIC_SIGNAL",
+      "synthese": "APN/M3 : min=-15.56%, méd=-12.08%, max=-6.27% ; 1 saut(s) |z|>4, 0 >10% M3"
+    },
+    {
+      "id": "T02",
+      "famille": "F1",
+      "test": "Pont CF (`monetaire` ↔ `falb`)",
+      "statut": "PASS",
+      "synthese": "n=18 (hors 2016) ; écart abs : min=197 MDH, méd=1,422 MDH, max=10,983 MDH ; écart rel : min=2.2%, méd=8.3%, max=34.8%"
+    },
+    {
+      "id": "T03",
+      "famille": "F1",
+      "test": "Pont AOR (`monetaire` ↔ `falb`)",
+      "statut": "SOFT_WARN",
+      "synthese": "n=19 ; écart abs : min=140 MDH, méd=2,943 MDH, max=37,395 MDH ; écart rel : min=1.0%, méd=14.2%, max=199.1%"
+    },
+    {
+      "id": "T04",
+      "famille": "F1",
+      "test": "Pont Refinancement (T01 ↔ FALB ↔ TM)",
+      "statut": "PASS",
+      "synthese": "FALB vs TM méd=0.28% (max 6.19%) ; T01 vs FALB méd=1.78%"
+    },
+    {
+      "id": "T05",
+      "famille": "F1",
+      "test": "Bornes bilancielles & BDT/CNAC",
+      "statut": "ECONOMIC_SIGNAL",
+      "synthese": "violations crédit=0, dépôts=0 ; BDT/CNAC min=0.63x, méd=0.78x, max=1.00x (0 >1.5x, 1 |z|>4)"
+    },
+    {
+      "id": "T06",
+      "famille": "F2",
+      "test": "Déflateur implicite du PIB (2001–2025)",
+      "statut": "ECONOMIC_SIGNAL",
+      "synthese": "min=-0.60%, méd=0.94%, max=7.34% ; 1 hors [-1,+6] ; r(IPC WDI)=0.66, r(IPC HCP 18-25)=0.64"
+    },
+    {
+      "id": "T07",
+      "famille": "F2",
+      "test": "Stock-flux finances publiques (2009–2025)",
+      "statut": "PASS",
+      "synthese": "SFA/PIB : min=-1.43%, méd=0.05%, max=1.53% ; 0 année(s) |SFA|>3% PIB"
+    },
+    {
+      "id": "T08",
+      "famille": "F2",
+      "test": "Agrégation trimestriel → annuel (2015–2025)",
+      "statut": "PASS",
+      "synthese": "PIB & VA non-agri < 0.50 pt, VA agri < 2.00 pt"
+    },
+    {
+      "id": "T09",
+      "famille": "F2",
+      "test": "Ratios recalculés dette & solde (2014–2025)",
+      "statut": "PASS",
+      "synthese": "dette max=0.0000 pt ; solde max=0.176 pt (millésime MEF 2024)"
+    },
+    {
+      "id": "T10",
+      "famille": "F3",
+      "test": "Corridor monétaire (TMP/TD & MONIA/TMP)",
+      "statut": "ECONOMIC_SIGNAL",
+      "synthese": "53 mois |TMP−TD|>50pb (tous 2001–2007) ; 0 mois MONIA>TMP"
+    },
+    {
+      "id": "T11",
+      "famille": "F3",
+      "test": "Monotonicité courbe BDT (13s→15A)",
+      "statut": "ECONOMIC_SIGNAL",
+      "synthese": "n=274 mois ; 17 inversions locales >5pb sur 17 mois"
+    },
+    {
+      "id": "T12",
+      "famille": "F3",
+      "test": "Hiérarchies de risque & marges bancaires",
+      "statut": "ECONOMIC_SIGNAL",
+      "synthese": "9/9 débiteurs/marges PASS ; 2 signaux dépôts (7 DAT12<6, 21 DAT6≤carnet)"
+    },
+    {
+      "id": "T13",
+      "famille": "F4",
+      "test": "Continuité Réalisé 2025 ↔ Proj. 2026",
+      "statut": "ECONOMIC_SIGNAL",
+      "synthese": "n=15 ; 0 HARD_FAIL unité, 3 signaux |Δ|>5pt"
+    },
+    {
+      "id": "T14",
+      "famille": "F5",
+      "test": "Signes, encours >= 0 & clés temporelles",
+      "statut": "ECONOMIC_SIGNAL",
+      "synthese": "0 HARD_FAIL, 1 signal (excédent budgétaire FMI 2008 +0.63%)"
+    },
+    {
+      "id": "T15",
+      "famille": "F6",
+      "test": "Encadrement moy. pondérées taux débiteurs",
+      "statut": "PASS",
+      "synthese": "66 trimestres vérifiés (pre2018+m2018) ; 0 violation(s)"
+    },
+    {
+      "id": "T16",
+      "famille": "F6",
+      "test": "Encadrement macro PIB vs [VA agri, VA non-agri]",
+      "statut": "PASS",
+      "synthese": "n=57 obs ; dépassement max=0.135 pt (0 >1.5 pt)"
+    },
+    {
+      "id": "T17",
+      "famille": "F6",
+      "test": "Inégalité structurelle M3",
+      "statut": "PASS",
+      "synthese": "n=299 mois ; violations=0 ; couverture min=78.85%, méd=84.19%, max=89.43%"
+    },
+    {
+      "id": "T18",
+      "famille": "F6",
+      "test": "Identité interne FALB (PSLB − RO == Besoin)",
+      "statut": "SOFT_WARN",
+      "synthese": "n=16 ans ; écart max=100.0 MDH (2013) ; 2 >5 MDH, 0 >100 MDH"
+    },
+    {
+      "id": "T19",
+      "famille": "F6",
+      "test": "Cohérence d'échelle & position extérieure",
+      "statut": "ECONOMIC_SIGNAL",
+      "synthese": "Vitesse∈[0.78,1.43], Créd/PIB∈[40.4%,83.3%], LTD∈[75.2%,107.7%], 1 saut(s) AEN−AOR"
+    },
+    {
+      "id": "T20",
+      "famille": "F6",
+      "test": "Recalcul exact IPC HCP (`i_i4166`)",
+      "statut": "PASS",
+      "synthese": "n=104 mois ; écart max=0.000050 pt ; violations=0"
+    }
+  ]
+}

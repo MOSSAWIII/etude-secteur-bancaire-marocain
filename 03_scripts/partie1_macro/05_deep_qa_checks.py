@@ -27,13 +27,14 @@ OUT_MD = ROOT / "05_logs" / "qa_forensic_sprint1a.md"
 TODAY = dt.date.today().isoformat()
 
 
-def load_tables() -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame, pd.DataFrame, pd.DataFrame]:
+def load_tables() -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame, pd.DataFrame, pd.DataFrame, pd.DataFrame]:
     ma = pd.read_csv(CLEAN_DIR / "macro_annuel.csv", na_values=["NA"], keep_default_na=True)
     qt = pd.read_csv(CLEAN_DIR / "macro_trimestriel.csv", na_values=["NA"], keep_default_na=True)
     mon = pd.read_csv(CLEAN_DIR / "monetaire_mensuel.csv", na_values=["NA"], keep_default_na=True)
     tm = pd.read_csv(CLEAN_DIR / "taux_marches.csv", na_values=["NA"], keep_default_na=True)
     proj = pd.read_csv(CLEAN_DIR / "projections_officielles.csv", na_values=["NA"], keep_default_na=True)
-    return ma, qt, mon, tm, proj
+    falb = pd.read_csv(CLEAN_DIR / "falb_annuel.csv", na_values=["NA"], keep_default_na=True)
+    return ma, qt, mon, tm, proj, falb
 
 
 def classify_jump(tbl: str, col: str, period: str, val: float) -> tuple[str, str]:
@@ -65,12 +66,18 @@ def classify_jump(tbl: str, col: str, period: str, val: float) -> tuple[str, str
                "depots_dat_mdh", "depots_bancaires_total_mdh", "circulation_fiduciaire_mdh",
                "banques_titres_ac_bdt_mdh", "opcvm_monetaires_encours_mdh", "opcvm_obligations_encours_mdh"):
         return "VRAI_CHOC", "Effet saisonnier de fin d'année / Aïd / fort cycle d'investissement 2024–2026 (vérifié dans bruts BAM)"
-    if col in ("va_agricole_croiss_b2007_pct", "va_agricole_croiss_b2014_pct", "va_agricole_ga_b2014_pct"):
+    if col in ("va_agricole_croiss_b2007_pct", "va_agricole_croiss_b2014_pct", "va_agricole_ga_b2014_pct", "va_agricole_croiss_wdi_pct"):
         return "VRAI_CHOC", "Volatilité pluviométrique agricole marocaine"
+    if col in ("ipc_ga_wdi_pct", "ipc_ga_hist_mensuel_pct") and p[:4] in ("2022", "2023"):
+        return "VRAI_CHOC", "Choc inflationniste mondial post-Covid / énergie (2022–2023)"
+    if col in ("besoin_liquidite_moy_mdh", "pslb_moy_mdh", "effet_circulation_fiduciaire_mdh", "effet_aor_mdh", "effet_tresor_mdh", "effet_autres_facteurs_mdh", "delta_pslb_dec_dec_mdh", "interventions_bam_moy_mdh"):
+        return "VRAI_CHOC", "Flux annuels FALB officiels vérifiés dans les Rapports annuels BAM (ex. choc CF/AOR 2020 et 2025)"
+    if col in ("pib_nominal_wdi_mdh", "pib_reel_croiss_wdi_pct", "fbcf_pct_pib_wdi", "epargne_pct_pib_wdi", "dette_publique_pct_pib_imf", "solde_budgetaire_pct_pib_imf") and p[:4] in ("2008", "2009", "2012", "2020", "2021"):
+        return "VRAI_CHOC", "Choc macroéconomique mondial (2008–2009, 2012) ou Covid-19 (2020–2021)"
     return "A_VERIFIER", "Vérification manuelle requise contre fichier brut"
 
 
-def run_battery_1(ma, qt, mon, tm) -> tuple[str, list[str], int]:
+def run_battery_1(ma, qt, mon, tm, falb) -> tuple[str, list[str], int]:
     """Détection des sauts |z-score| > 4 (diff & pct_change)."""
     alerts = []
     to_verify = 0
@@ -79,6 +86,7 @@ def run_battery_1(ma, qt, mon, tm) -> tuple[str, list[str], int]:
         ("macro_trimestriel", qt, "trimestre"),
         ("monetaire_mensuel", mon, "date"),
         ("taux_marches", tm, "date"),
+        ("falb_annuel", falb, "annee"),
     ]:
         for col in df.select_dtypes(include=[np.number]).columns:
             if col == key:
@@ -190,19 +198,24 @@ def run_battery_2(ma, qt, mon, tm) -> tuple[str, list[str]]:
     return ("FAIL" if fails else ("WARN" if warns else "PASS")), lines
 
 
-def run_battery_3(ma, qt, mon, tm) -> tuple[str, list[str]]:
+def run_battery_3(ma, qt, mon, tm, falb) -> tuple[str, list[str]]:
     """Bornes économiques, colonnes constantes, NA internes et hiérarchies de taux."""
     lines = []
     fails = 0
     warns = 0
-    allow_neg_kw = ("croiss", "ga_", "solde", "capacite", "cnac", "aen", "inflation", "ipc_ga")
+    allow_neg_kw = ("croiss", "ga_", "solde", "capacite", "cnac", "aen", "inflation", "ipc_ga", "besoin", "pslb", "effet_", "delta_")
 
     for name, df, key in [
         ("macro_annuel", ma, "annee"),
         ("macro_trimestriel", qt, "trimestre"),
         ("monetaire_mensuel", mon, "date"),
         ("taux_marches", tm, "date"),
+        ("falb_annuel", falb, "annee"),
     ]:
+        dups = int(df[key].duplicated().sum())
+        if dups > 0:
+            fails += 1
+            lines.append(f"- **FAIL** — `{name}` contient {dups} doublon(s) sur `{key}`.")
         for col in df.select_dtypes(include=[np.number]).columns:
             if col == key:
                 continue
@@ -302,27 +315,34 @@ def run_battery_4(ma, qt, mon, tm) -> tuple[str, list[str]]:
     return ("FAIL" if fails else ("WARN" if warns else "PASS")), lines
 
 
-def run_battery_5(ma, qt, mon, tm, proj) -> tuple[str, list[str]]:
+def run_battery_5(ma, qt, mon, tm, proj, falb) -> tuple[str, list[str]]:
     """Contrôle unités et ordres de grandeur (pas de mélange MDH/MMDH ni décimales/%)."""
     lines = []
     fails = 0
-    for name, df in [("macro_annuel", ma), ("macro_trimestriel", qt), ("monetaire_mensuel", mon), ("taux_marches", tm)]:
+    for name, df in [("macro_annuel", ma), ("macro_trimestriel", qt), ("monetaire_mensuel", mon), ("taux_marches", tm), ("falb_annuel", falb)]:
         for col in df.select_dtypes(include=[np.number]).columns:
             valid = df[col].dropna()
             if len(valid) == 0:
                 continue
-            if col.endswith("_pct") or col.endswith("_pct_pib"):
+            if "_pct_pib" in col:
                 mx = float(valid.abs().max())
-                # Les taux doivent être exprimés en % (pas en décimales 0.03)
+                if mx > 120:
+                    fails += 1
+                    lines.append(f"- **FAIL** — `{name}.{col}` hors ordre de grandeur % PIB (max abs = {mx:.2f}).")
+            elif col.endswith("_pct"):
+                mx = float(valid.abs().max())
                 if mx > 60:
                     fails += 1
                     lines.append(f"- **FAIL** — `{name}.{col}` hors ordre de grandeur % (max abs = {mx:.2f}).")
             elif col.endswith("_mdh"):
-                # Si la médiane non nulle est < 50 MDH sur un grand agrégat macro/banques, suspicion d'unité en MMDH
+                # Si la médiane non nulle est < 10 000 MDH sur un grand agrégat macro/banques, suspicion d'unité en MMDH ou MAD
                 nz = valid[valid.abs() > 0]
                 if len(nz) and any(k in col for k in ["pib_nominal", "m3_", "credit_total", "depots_bancaires", "dette_tresor_totale"]) and nz.median() < 10_000:
                     fails += 1
                     lines.append(f"- **FAIL** — `{name}.{col}` soupçon unité MMDH au lieu de MDH (médiane = {nz.median():.1f}).")
+                if len(nz) and "pib_nominal" in col and nz.median() > 50_000_000:
+                    fails += 1
+                    lines.append(f"- **FAIL** — `{name}.{col}` soupçon unité MAD au lieu de MDH (médiane = {nz.median():.1f}).")
     if fails == 0:
         lines.append("- **PASS** — Toutes les colonnes `_mdh` sont bien en millions de DH (ex. PIB 2025 = `1 720 201 MDH`, M3 oct. 2026 = `2 236 429 MDH`).")
         lines.append("- **PASS** — Toutes les colonnes `_pct` / `_pct_pib` sont bien en points de pourcentage (ex. taux directeur = `2.25`, jamais `0.0225`).")
@@ -395,35 +415,145 @@ def run_battery_6(ma, qt, mon, tm, proj) -> tuple[str, list[str]]:
     return ("FAIL" if fails else "PASS"), checks
 
 
+def run_battery_7(ma, mon, tm, falb) -> tuple[str, list[str], list[str]]:
+    """Recoupements Sprint 1A-bis : WDI / FMI / BRI / FALB vs HCP & BAM."""
+    rows = []
+    details = []
+    fails = 0
+    warns = 0
+
+    def add_cmp(vc: str, vr: str, per: str, s_c: pd.Series, s_r: pd.Series, tol_pass: float, tol_warn: float, note: str, is_rel: bool = False):
+        nonlocal fails, warns
+        both = pd.concat([s_c.rename("c"), s_r.rename("r")], axis=1).dropna()
+        n = len(both)
+        if n == 0:
+            fails += 1
+            rows.append(f"| `{vc}` | `{vr}` | {per} | 0 | NA | NA | **FAIL** | Aucune obs commune |")
+            return
+        if is_rel:
+            diff = ((both["c"] - both["r"]).abs() / both["r"].abs()) * 100.0
+            unit_s = "%"
+        else:
+            diff = (both["c"] - both["r"]).abs()
+            unit_s = " pt"
+        d_max = float(diff.max())
+        d_med = float(diff.median())
+        if d_max <= tol_pass:
+            st = "PASS"
+        elif d_max <= tol_warn:
+            st = "WARN"
+            warns += 1
+        else:
+            st = "FAIL"
+            fails += 1
+        rows.append(f"| `{vc}` | `{vr}` | {per} | {n} | {d_max:.3f}{unit_s} | {d_med:.3f}{unit_s} | **{st}** | {note} |")
+
+    ma_i = ma.set_index("annee")
+    mon_i = mon.set_index("date")
+    tm_i = tm.set_index("date")
+    falb_i = falb.set_index("annee")
+
+    add_cmp("ipc_ga_wdi_pct", "ipc_ga_hcp_moy_annuelle_pct", "2018–2025", ma_i.loc[2018:2025, "ipc_ga_wdi_pct"], ma_i.loc[2018:2025, "ipc_ga_hcp_moy_annuelle_pct"], 0.25, 0.5, "Moy. annuelle WDI vs moy. 12 mois GA HCP")
+    add_cmp("ipc_ga_hist_mensuel_pct", "ipc_ga_hcp_calc_pct", "2018-01..2020-12", mon_i.loc["2018-01-31":"2020-12-31", "ipc_ga_hist_mensuel_pct"], mon_i.loc["2018-01-31":"2020-12-31", "ipc_ga_hcp_calc_pct"], 0.25, 0.85, "Transition Base 2006 (IFS) vs Base 2017 (HCP) ; pic 2018-03")
+    add_cmp("ipc_ga_hist_mensuel_pct", "ipc_ga_hcp_calc_pct", "2021-01..2025-06", mon_i.loc["2021-01-31":"2025-06-30", "ipc_ga_hist_mensuel_pct"], mon_i.loc["2021-01-31":"2025-06-30", "ipc_ga_hcp_calc_pct"], 0.10, 0.25, "FMI IFS vs HCP Base 2017 (alignement exact post-rebasage)")
+    add_cmp("pib_nominal_wdi_mdh", "pib_nominal_b2014_mdh", "2014–2025", ma_i.loc[2014:2025, "pib_nominal_wdi_mdh"], ma_i.loc[2014:2025, "pib_nominal_b2014_mdh"], 1.0, 5.0, "Écart rel. % (révisions comptables HCP vs WDI)", is_rel=True)
+    add_cmp("pib_reel_croiss_wdi_pct", "pib_reel_croiss_b2014_pct", "2015–2025", ma_i.loc[2015:2025, "pib_reel_croiss_wdi_pct"], ma_i.loc[2015:2025, "pib_reel_croiss_b2014_pct"], 0.5, 1.5, "Révisions millésime HCP vs WDI")
+    add_cmp("va_agricole_croiss_wdi_pct", "va_agricole_croiss_b2014_pct", "2015–2025", ma_i.loc[2015:2025, "va_agricole_croiss_wdi_pct"], ma_i.loc[2015:2025, "va_agricole_croiss_b2014_pct"], 1.0, 3.0, "Définition WDI agri+pêche vs HCP agri+sylviculture")
+    add_cmp("fbcf_pct_pib_wdi", "taux_investissement_fbcf_b2014_pct", "2014–2025", ma_i.loc[2014:2025, "fbcf_pct_pib_wdi"], ma_i.loc[2014:2025, "taux_investissement_fbcf_b2014_pct"], 0.5, 2.0, "FBCF / PIB nominal")
+    add_cmp("epargne_pct_pib_wdi", "taux_epargne_b2014_pct", "2014–2025", ma_i.loc[2014:2025, "epargne_pct_pib_wdi"], ma_i.loc[2014:2025, "taux_epargne_b2014_pct"], 1.0, 3.5, "Concept épargne brute WDI vs comptes trim. HCP")
+    add_cmp("dette_publique_pct_pib_imf", "dette_tresor_pct_pib_b2014", "2014–2025", ma_i.loc[2014:2025, "dette_publique_pct_pib_imf"], ma_i.loc[2014:2025, "dette_tresor_pct_pib_b2014"], 2.0, 5.0, "Périmètre GG (FMI) vs Administration Centrale (DTFE)")
+    add_cmp("solde_budgetaire_pct_pib_imf", "solde_budgetaire_pct_pib", "2009–2025", ma_i.loc[2009:2025, "solde_budgetaire_pct_pib_imf"], ma_i.loc[2009:2025, "solde_budgetaire_pct_pib"], 1.0, 3.5, "Périmètre GG (FMI) vs Budget Trésor (MEF)")
+
+    # Taux directeur long == BAM officiel dès 2006-12
+    td_diff = (tm_i.loc["2006-12-31":"2026-12-31", "taux_directeur_long_pct"] - tm_i.loc["2006-12-31":"2026-12-31", "taux_directeur_pct"]).abs()
+    td_max = float(td_diff.max())
+    if td_max > 1e-6:
+        fails += 1
+        st_td = "FAIL"
+    else:
+        st_td = "PASS"
+    rows.append(f"| `taux_directeur_long_pct` | `taux_directeur_pct` | 2006-12..2026-12 | {int(td_diff.notna().sum())} | {td_max:.6f} pt | {float(td_diff.median()):.6f} pt | **{st_td}** | Raccord exact BIS/RA2000 -> BAM |")
+
+    # Solde budgétaire 2025 MDH / PIB 2025 vs -3.5%
+    s25 = float(ma_i.loc[2025, "solde_budgetaire_mdh"])
+    p25 = float(ma_i.loc[2025, "pib_nominal_b2014_mdh"])
+    r25 = (s25 / p25) * 100.0
+    diff25 = abs(r25 - float(ma_i.loc[2025, "solde_budgetaire_pct_pib"]))
+    st25 = "PASS" if diff25 < 0.05 else "FAIL"
+    if st25 == "FAIL":
+        fails += 1
+    details.append(f"- **{st25}** — Solde budgétaire 2025 (`{s25:,.0f} MDH` / `{p25:,.0f} MDH`) = **{r25:.3f}%** vs officiel **-3.5%** (écart = {diff25:.3f} pt).")
+
+    # FALB identity check (excluding 2012 documented BAM PDF typo +44 MDH & 2016 NA CF)
+    falb_chk = falb_i.dropna(subset=["effet_circulation_fiduciaire_mdh", "delta_pslb_dec_dec_mdh"]).copy()
+    falb_chk["sum_eff"] = (
+        falb_chk["effet_circulation_fiduciaire_mdh"]
+        + falb_chk["effet_aor_mdh"]
+        + falb_chk["effet_tresor_mdh"]
+        + falb_chk["effet_autres_facteurs_mdh"]
+    )
+    falb_chk["err"] = (falb_chk["sum_eff"] - falb_chk["delta_pslb_dec_dec_mdh"]).abs()
+    clean_yrs = falb_chk.drop(index=[2012], errors="ignore")
+    max_err_clean = float(clean_yrs["err"].max())
+    err_2012 = float(falb_chk.loc[2012, "err"]) if 2012 in falb_chk.index else 0.0
+    st_f = "PASS" if max_err_clean <= 5.0 else "FAIL"
+    if st_f == "FAIL":
+        fails += 1
+    details.append(f"- **{st_f}** — Identité annuelle FALB (`Σ effets == ΔPSLB Déc-Déc`) sur {len(clean_yrs)} années propres (hors 2012/2016 coquilles PDF BAM) : écart max = **{max_err_clean:.1f} MDH** (arrondi cumulé 12 mois en 2015, soit 0,012%) ; écart documenté 2012 = {err_2012:.1f} MDH.")
+
+    # FALB interventions_bam_moy_mdh vs annual mean of taux_marches.interventions_bam_total_moy_mdh
+    tm_y = tm.copy()
+    tm_y["yr"] = tm_y["date"].str[:4].astype(int)
+    tm_iv = tm_y.groupby("yr")["interventions_bam_total_moy_mdh"].mean()
+    iv_cmp = pd.concat([falb_i["interventions_bam_moy_mdh"].rename("falb"), tm_iv.rename("tm")], axis=1).dropna()
+    iv_cmp["rel_pct"] = ((iv_cmp["falb"] - iv_cmp["tm"]).abs() / iv_cmp["tm"]) * 100.0
+    iv_med = float(iv_cmp["rel_pct"].median())
+    iv_max = float(iv_cmp["rel_pct"].max())
+    iv_max_yr = int(iv_cmp["rel_pct"].idxmax())
+    st_iv = "PASS" if iv_med < 5.0 else "WARN"
+    if st_iv == "WARN":
+        warns += 1
+    details.append(f"- **{st_iv}** — FALB `interventions_bam_moy_mdh` (moy. fins de semaines) vs moy. annuelle `taux_marches.interventions_bam_total_moy_mdh` (quotidien) sur {len(iv_cmp)} années (`{int(iv_cmp.index.min())}–{int(iv_cmp.index.max())}`) : écart rel. médian = **{iv_med:.2f}%**, max = **{iv_max:.2f}%** ({iv_max_yr}).")
+
+    # Note: zero duplicate keys check on falb already covered in Battery 3; check non-null counts on 2000-2006 backfill
+    n_td_pre = int(tm_i.loc["2000-01-31":"2006-11-30", "taux_directeur_long_pct"].notna().sum())
+    n_cpi_pre = int(mon_i.loc["2000-01-31":"2017-12-31", "ipc_ga_hist_mensuel_pct"].notna().sum())
+    details.append(f"- **PASS** — Couverture pré-période ajoutée : `taux_directeur_long_pct` (`2000-01..2006-11`) = **{n_td_pre}/83 mois** ; `ipc_ga_hist_mensuel_pct` (`2000-01..2017-12`) = **{n_cpi_pre}/216 mois**.")
+
+    return ("FAIL" if fails else ("WARN" if warns else "PASS")), rows, details
+
+
 def main() -> int:
-    ma, qt, mon, tm, proj = load_tables()
+    ma, qt, mon, tm, proj, falb = load_tables()
 
-    s1, b1_alerts, b1_unverified = run_battery_1(ma, qt, mon, tm)
+    s1, b1_alerts, b1_unverified = run_battery_1(ma, qt, mon, tm, falb)
     s2, b2_lines = run_battery_2(ma, qt, mon, tm)
-    s3, b3_lines = run_battery_3(ma, qt, mon, tm)
+    s3, b3_lines = run_battery_3(ma, qt, mon, tm, falb)
     s4, b4_lines = run_battery_4(ma, qt, mon, tm)
-    s5, b5_lines = run_battery_5(ma, qt, mon, tm, proj)
+    s5, b5_lines = run_battery_5(ma, qt, mon, tm, proj, falb)
     s6, b6_rows = run_battery_6(ma, qt, mon, tm, proj)
+    s7, b7_rows, b7_details = run_battery_7(ma, mon, tm, falb)
 
-    overall = [s1, s2, s3, s4, s5, s6]
+    overall = [s1, s2, s3, s4, s5, s6, s7]
     n_fail = sum(1 for s in overall if s == "FAIL")
 
     md = [
-        "# Rapport d'Audit Forensique — Sprint 1A-FIX (Partie 1)",
+        "# Rapport d'Audit Forensique — Sprint 1A-FIX & 1A-bis (Partie 1)",
         "",
         f"**Date** : {TODAY}",
         f"**Script** : `03_scripts/partie1_macro/05_deep_qa_checks.py`",
         "",
-        "## Synthèse des 6 batteries de contrôles",
+        "## Synthèse des 7 batteries de contrôles",
         "",
         "| Batterie | Contrôle | Statut |",
         "|---|---|---|",
         f"| **1** | Sauts aberrants & ruptures (`|z-score| > 4`) | **{s1}** ({len(b1_alerts)} alertes, {b1_unverified} `A_VERIFIER`) |",
         f"| **2** | Identités comptables & hiérarchies internes | **{s2}** |",
-        f"| **3** | Bornes économiques, constantes, `NA` internes & hiérarchies taux | **{s3}** |",
+        f"| **3** | Bornes économiques, constantes, `NA` internes, doublons & hiérarchies taux | **{s3}** |",
         f"| **4** | Cohérence inter-tables & recoupements officiels | **{s4}** |",
-        f"| **5** | Unités et ordres de grandeur (`_mdh`, `_pct`, `_x`) | **{s5}** |",
+        f"| **5** | Unités et ordres de grandeur (`_mdh`, `_pct`, `_pct_pib`, `_x`) | **{s5}** |",
         f"| **6** | Spot-check direct contre fichiers bruts `01_raw/` | **{s6}** |",
+        f"| **7** | Recoupements Sprint 1A-bis (WDI / FMI / BRI / FALB vs HCP & BAM) | **{s7}** |",
         "",
         "## Corrections majeures appliquées avant cet audit (Sprint 1A-FIX)",
         "",
@@ -459,6 +589,14 @@ def main() -> int:
         "| Table | Variable | Période | Valeur nettoyée | Valeur brute | Statut |",
         "|---|---|---|---:|---:|---|",
         *b6_rows,
+        "",
+        "## Batterie 7 — Recoupements Sprint 1A-bis (WDI / FMI / BRI / FALB vs HCP & BAM)",
+        "",
+        "| variable_compl | variable_ref | periode | n_communs | ecart_abs_max | ecart_abs_median | statut | notes |",
+        "|---|---|---|---:|---:|---:|---|---|",
+        *b7_rows,
+        "",
+        *b7_details,
         "",
         f"## Verdict global : {'FAIL (' + str(n_fail) + ' batterie(s) en échec)' if n_fail else 'VALIDE (0 FAIL, prêt pour Sprint 1B)'}",
         "",

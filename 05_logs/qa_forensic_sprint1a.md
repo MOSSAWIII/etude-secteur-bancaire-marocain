@@ -1,18 +1,19 @@
-# Rapport d'Audit Forensique — Sprint 1A-FIX (Partie 1)
+# Rapport d'Audit Forensique — Sprint 1A-FIX & 1A-bis (Partie 1)
 
 **Date** : 2026-12-28
 **Script** : `03_scripts/partie1_macro/05_deep_qa_checks.py`
 
-## Synthèse des 6 batteries de contrôles
+## Synthèse des 7 batteries de contrôles
 
 | Batterie | Contrôle | Statut |
 |---|---|---|
-| **1** | Sauts aberrants & ruptures (`|z-score| > 4`) | **WARN** (109 alertes, 0 `A_VERIFIER`) |
+| **1** | Sauts aberrants & ruptures (`|z-score| > 4`) | **WARN** (116 alertes, 0 `A_VERIFIER`) |
 | **2** | Identités comptables & hiérarchies internes | **PASS** |
-| **3** | Bornes économiques, constantes, `NA` internes & hiérarchies taux | **WARN** |
+| **3** | Bornes économiques, constantes, `NA` internes, doublons & hiérarchies taux | **WARN** |
 | **4** | Cohérence inter-tables & recoupements officiels | **PASS** |
-| **5** | Unités et ordres de grandeur (`_mdh`, `_pct`, `_x`) | **PASS** |
+| **5** | Unités et ordres de grandeur (`_mdh`, `_pct`, `_pct_pib`, `_x`) | **PASS** |
 | **6** | Spot-check direct contre fichiers bruts `01_raw/` | **PASS** |
+| **7** | Recoupements Sprint 1A-bis (WDI / FMI / BRI / FALB vs HCP & BAM) | **WARN** |
 
 ## Corrections majeures appliquées avant cet audit (Sprint 1A-FIX)
 
@@ -89,6 +90,13 @@
 | `taux_marches.reserve_obligatoire_pct` | `2016-06-30` | 4.000 | +2.000 | +4.94 | `VRAI_CHOC` | Décision de politique monétaire / repricing obligataire (ex. hausse taux fin 2022–début 2023) |
 | `taux_marches.reserve_obligatoire_pct` | `2019-09-30` | 2.000 | -2.000 | -4.61 | `VRAI_CHOC` | Décision de politique monétaire / repricing obligataire (ex. hausse taux fin 2022–début 2023) |
 | `taux_marches.reserve_obligatoire_pct` | `2020-06-30` | 0.000 | -2.000 | -4.61 | `VRAI_CHOC` | Choc Covid-19 / confinement ou rebond de base |
+| `taux_marches.taux_directeur_long_pct` | `2001-11-30` | 4.250 | -0.500 | -5.69 | `VRAI_CHOC` | Décision de politique monétaire / repricing obligataire (ex. hausse taux fin 2022–début 2023) |
+| `taux_marches.taux_directeur_long_pct` | `2002-03-31` | 3.750 | -0.500 | -5.69 | `VRAI_CHOC` | Décision de politique monétaire / repricing obligataire (ex. hausse taux fin 2022–début 2023) |
+| `taux_marches.taux_directeur_long_pct` | `2002-12-31` | 3.250 | -0.500 | -5.69 | `VRAI_CHOC` | Décision de politique monétaire / repricing obligataire (ex. hausse taux fin 2022–début 2023) |
+| `taux_marches.taux_directeur_long_pct` | `2020-06-30` | 1.500 | -0.500 | -5.69 | `VRAI_CHOC` | Choc Covid-19 / confinement ou rebond de base |
+| `taux_marches.taux_directeur_long_pct` | `2022-09-30` | 2.000 | +0.500 | +5.88 | `VRAI_CHOC` | Décision de politique monétaire / repricing obligataire (ex. hausse taux fin 2022–début 2023) |
+| `taux_marches.taux_directeur_long_pct` | `2022-12-31` | 2.500 | +0.500 | +5.88 | `VRAI_CHOC` | Décision de politique monétaire / repricing obligataire (ex. hausse taux fin 2022–début 2023) |
+| `taux_marches.taux_directeur_long_pct` | `2023-03-31` | 3.000 | +0.500 | +5.88 | `VRAI_CHOC` | Décision de politique monétaire / repricing obligataire (ex. hausse taux fin 2022–début 2023) |
 | `taux_marches.tmp_interbancaire_moy_pct` | `2001-08-31` | 5.112 | +1.164 | +4.49 | `VRAI_CHOC` | Tension ponctuelle de trésorerie sur le marché interbancaire |
 | `taux_marches.tmp_interbancaire_moy_pct` | `2001-09-30` | 3.459 | -1.653 | -6.27 | `VRAI_CHOC` | Tension ponctuelle de trésorerie sur le marché interbancaire |
 | `taux_marches.tmp_interbancaire_moy_pct` | `2005-06-30` | 4.306 | +1.992 | +7.65 | `VRAI_CHOC` | Tension ponctuelle de trésorerie sur le marché interbancaire |
@@ -164,6 +172,14 @@
 - **WARN (NA internes > 5%)** — `taux_marches.interventions_swap_change_moy_mdh` : 31/263 (11.8%) entre `2005-02-28` et `2026-12-31` (surliquidité 2005–2007 ou émissions BDT 30A ponctuelles).
 - **WARN (NA internes > 5%)** — `taux_marches.interventions_bam_total_moy_mdh` : 31/263 (11.8%) entre `2005-02-28` et `2026-12-31` (surliquidité 2005–2007 ou émissions BDT 30A ponctuelles).
 - **WARN (NA internes > 5%)** — `taux_marches.bdt_30a_pct` : 201/221 (91.0%) entre `2006-11-30` et `2025-03-31` (surliquidité 2005–2007 ou émissions BDT 30A ponctuelles).
+- **WARN (NA internes > 5%)** — `falb_annuel.pslb_moy_mdh` : 2/19 (10.5%) entre `2007` et `2025` (surliquidité 2005–2007 ou émissions BDT 30A ponctuelles).
+- **WARN (NA internes > 5%)** — `falb_annuel.reserves_obligatoires_moy_mdh` : 5/18 (27.8%) entre `2008` et `2025` (surliquidité 2005–2007 ou émissions BDT 30A ponctuelles).
+- **WARN (NA internes > 5%)** — `falb_annuel.effet_circulation_fiduciaire_mdh` : 4/18 (22.2%) entre `2008` et `2025` (surliquidité 2005–2007 ou émissions BDT 30A ponctuelles).
+- **WARN (NA internes > 5%)** — `falb_annuel.effet_aor_mdh` : 3/18 (16.7%) entre `2008` et `2025` (surliquidité 2005–2007 ou émissions BDT 30A ponctuelles).
+- **WARN (NA internes > 5%)** — `falb_annuel.effet_tresor_mdh` : 3/18 (16.7%) entre `2008` et `2025` (surliquidité 2005–2007 ou émissions BDT 30A ponctuelles).
+- **WARN (NA internes > 5%)** — `falb_annuel.effet_autres_facteurs_mdh` : 3/18 (16.7%) entre `2008` et `2025` (surliquidité 2005–2007 ou émissions BDT 30A ponctuelles).
+- **WARN (NA internes > 5%)** — `falb_annuel.delta_pslb_dec_dec_mdh` : 3/18 (16.7%) entre `2008` et `2025` (surliquidité 2005–2007 ou émissions BDT 30A ponctuelles).
+- **WARN (NA internes > 5%)** — `falb_annuel.interventions_bam_moy_mdh` : 1/18 (5.6%) entre `2008` et `2025` (surliquidité 2005–2007 ou émissions BDT 30A ponctuelles).
 - **WARN (inversion DAT 12M < 6M)** — 7 mois (réalités de collecte mensuelle vérifiées bruts BAM) : 2023-09-30 (2.52% vs 2.49%), 2024-08-31 (2.73% vs 2.53%), 2024-09-30 (2.92% vs 2.52%), 2025-09-30 (2.57% vs 2.48%), 2025-10-31 (2.78% vs 2.71%), 2026-04-30 (2.81% vs 2.78%), 2026-10-31 (2.74% vs 2.62%).
 - **PASS** — `taux_deb_conso_m2018_pct > taux_deb_immobilier_m2018_pct` : violations = 0.
 - **PASS** — Courbe secondaire BDT : inversions `10A < 13s` = 0, `10A < 2A` = 0.
@@ -206,5 +222,26 @@
 | `projections_officielles` | `pib_reel_croiss` | `BAM 2026` | 4.3000 | 4.3000 | PASS |
 | `projections_officielles` | `pib_reel_croiss` | `HCP 2027` | 3.0000 | 3.0000 | PASS |
 | `projections_officielles` | `solde_budgetaire_pct_pib` | `MEF 2027` | -3.0000 | -3.0000 | PASS |
+
+## Batterie 7 — Recoupements Sprint 1A-bis (WDI / FMI / BRI / FALB vs HCP & BAM)
+
+| variable_compl | variable_ref | periode | n_communs | ecart_abs_max | ecart_abs_median | statut | notes |
+|---|---|---|---:|---:|---:|---|---|
+| `ipc_ga_wdi_pct` | `ipc_ga_hcp_moy_annuelle_pct` | 2018–2025 | 8 | 0.201 pt | 0.034 pt | **PASS** | Moy. annuelle WDI vs moy. 12 mois GA HCP |
+| `ipc_ga_hist_mensuel_pct` | `ipc_ga_hcp_calc_pct` | 2018-01..2020-12 | 36 | 0.773 pt | 0.114 pt | **WARN** | Transition Base 2006 (IFS) vs Base 2017 (HCP) ; pic 2018-03 |
+| `ipc_ga_hist_mensuel_pct` | `ipc_ga_hcp_calc_pct` | 2021-01..2025-06 | 54 | 0.037 pt | 0.000 pt | **PASS** | FMI IFS vs HCP Base 2017 (alignement exact post-rebasage) |
+| `pib_nominal_wdi_mdh` | `pib_nominal_b2014_mdh` | 2014–2025 | 12 | 0.000% | 0.000% | **PASS** | Écart rel. % (révisions comptables HCP vs WDI) |
+| `pib_reel_croiss_wdi_pct` | `pib_reel_croiss_b2014_pct` | 2015–2025 | 11 | 0.000 pt | 0.000 pt | **PASS** | Révisions millésime HCP vs WDI |
+| `va_agricole_croiss_wdi_pct` | `va_agricole_croiss_b2014_pct` | 2015–2025 | 11 | 2.022 pt | 0.995 pt | **WARN** | Définition WDI agri+pêche vs HCP agri+sylviculture |
+| `fbcf_pct_pib_wdi` | `taux_investissement_fbcf_b2014_pct` | 2014–2025 | 12 | 0.000 pt | 0.000 pt | **PASS** | FBCF / PIB nominal |
+| `epargne_pct_pib_wdi` | `taux_epargne_b2014_pct` | 2014–2025 | 12 | 0.097 pt | 0.063 pt | **PASS** | Concept épargne brute WDI vs comptes trim. HCP |
+| `dette_publique_pct_pib_imf` | `dette_tresor_pct_pib_b2014` | 2014–2025 | 12 | 3.038 pt | 0.004 pt | **WARN** | Périmètre GG (FMI) vs Administration Centrale (DTFE) |
+| `solde_budgetaire_pct_pib_imf` | `solde_budgetaire_pct_pib` | 2009–2025 | 17 | 0.774 pt | 0.318 pt | **PASS** | Périmètre GG (FMI) vs Budget Trésor (MEF) |
+| `taux_directeur_long_pct` | `taux_directeur_pct` | 2006-12..2026-12 | 241 | 0.000000 pt | 0.000000 pt | **PASS** | Raccord exact BIS/RA2000 -> BAM |
+
+- **PASS** — Solde budgétaire 2025 (`-60,501 MDH` / `1,720,201 MDH`) = **-3.517%** vs officiel **-3.5%** (écart = 0.017 pt).
+- **PASS** — Identité annuelle FALB (`Σ effets == ΔPSLB Déc-Déc`) sur 13 années propres (hors 2012/2016 coquilles PDF BAM) : écart max = **3.0 MDH** (arrondi cumulé 12 mois en 2015, soit 0,012%) ; écart documenté 2012 = 44.0 MDH.
+- **PASS** — FALB `interventions_bam_moy_mdh` (moy. fins de semaines) vs moy. annuelle `taux_marches.interventions_bam_total_moy_mdh` (quotidien) sur 17 années (`2008–2025`) : écart rel. médian = **0.28%**, max = **6.19%** (2008).
+- **PASS** — Couverture pré-période ajoutée : `taux_directeur_long_pct` (`2000-01..2006-11`) = **83/83 mois** ; `ipc_ga_hist_mensuel_pct` (`2000-01..2017-12`) = **216/216 mois**.
 
 ## Verdict global : VALIDE (0 FAIL, prêt pour Sprint 1B)

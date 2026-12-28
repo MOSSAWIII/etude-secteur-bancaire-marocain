@@ -19,6 +19,7 @@ from __future__ import annotations
 import calendar
 import csv
 import datetime as dt
+import json
 import math
 import re
 import warnings
@@ -34,6 +35,7 @@ ROOT = Path(__file__).resolve().parents[2]
 RAW_BAM = ROOT / "01_raw" / "partie1_macro" / "bam"
 RAW_HCP = ROOT / "01_raw" / "partie1_macro" / "hcp"
 RAW_MEF = ROOT / "01_raw" / "partie1_macro" / "dtfe_mef"
+RAW_BF = ROOT / "01_raw" / "partie1_macro" / "backfill_intl"
 CLEAN_DIR = ROOT / "02_clean" / "partie1_macro"
 CLEAN_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -64,6 +66,33 @@ def to_float_fr(val) -> float:
         return float(s)
     except ValueError:
         return np.nan
+
+
+def read_wdi_json(path: Path) -> pd.Series:
+    """Read World Bank WDI JSON v2 -> pd.Series indexed by int year."""
+    obj = json.loads(path.read_text(encoding="utf-8"))
+    data = {}
+    if isinstance(obj, list) and len(obj) >= 2 and isinstance(obj[1], list):
+        for r in obj[1]:
+            if r.get("value") is not None:
+                data[int(r["date"])] = float(r["value"])
+    return pd.Series(data, dtype=float).sort_index()
+
+
+def read_dbnomics_series(path: Path) -> pd.Series:
+    """Read DBnomics v22 JSON series -> pd.Series indexed by raw period string."""
+    obj = json.loads(path.read_text(encoding="utf-8"))
+    d0 = obj["series"]["docs"][0]
+    data = {}
+    for p, v in zip(d0["period"], d0["value"]):
+        if v is None or v == "NA":
+            data[str(p)] = np.nan
+        else:
+            try:
+                data[str(p)] = float(v)
+            except (ValueError, TypeError):
+                data[str(p)] = np.nan
+    return pd.Series(data, dtype=float).sort_index()
 
 
 def to_eom(d) -> str:
@@ -494,6 +523,13 @@ def build_monetaire_mensuel() -> pd.DataFrame:
     base["ipc_ga_pct"] = pd.to_numeric(df_inf.iloc[:, 1], errors="coerce")
     base["inflation_sous_jacente_ga_pct"] = pd.to_numeric(df_inf.iloc[:, 2], errors="coerce")
 
+    # Sprint 1A-bis : IPC mensuel long FMI IFS (M.MA.PCPI_IX via DBnomics, 1957-01..2025-06)
+    ifs_cpi = read_dbnomics_series(RAW_BF / "imf_ifs_cpi_monthly.json")
+    ifs_cpi.index = [to_eom(f"{p}-01") for p in ifs_cpi.index]
+    ifs_cpi = ifs_cpi.sort_index()
+    ifs_cpi_ga = ifs_cpi.pct_change(12, fill_method=None) * 100.0
+    base["ipc_ga_hist_mensuel_pct"] = ifs_cpi_ga.reindex(base.index)
+
     out = base.round(4)
     out.to_csv(CLEAN_DIR / "monetaire_mensuel.csv", encoding="utf-8", na_rep="NA")
     print(f"  saved monetaire_mensuel.csv: shape={out.shape}")
@@ -569,6 +605,23 @@ def build_taux_marches(mon_df: pd.DataFrame) -> pd.DataFrame:
             ro_vals.append(sub["ro"].iloc[-1] if len(sub) else np.nan)
     base["taux_directeur_pct"] = td_vals
     base["reserve_obligatoire_pct"] = ro_vals
+
+    # Sprint 1A-bis : Taux directeur long (2000-01 .. 2026-12), colonne dédiée sans modifier taux_directeur_pct
+    #   - 2000-01..2000-12 : 5.00% (BAM Rapport annuel 2000, p. 79 & p. 173, taux des avances à 7 jours)
+    #   - 2001-01..2006-11 : BIS WS_CBPOL D.MA (fin de mois, via DBnomics)
+    #   - 2006-12..2026-12 : copie exacte de taux_directeur_pct (BAM officiel)
+    bis_d = read_dbnomics_series(RAW_BF / "bis_cbpol_daily.json").dropna()
+    bis_d.index = [to_eom(p) for p in bis_d.index]
+    bis_eom = bis_d.groupby(level=0).last()
+    td_long = []
+    for ds, td_bam in zip(dates, td_vals):
+        if ds <= "2000-12-31":
+            td_long.append(5.00)
+        elif ds < "2006-12-31":
+            td_long.append(float(bis_eom.loc[ds]) if ds in bis_eom.index else np.nan)
+        else:
+            td_long.append(td_bam)
+    base["taux_directeur_long_pct"] = td_long
 
     # 2. TMP interbancaire (daily -> monthly mean & eom)
     tmp_raw = pd.read_csv(RAW_BAM / "bam_tmp_interbancaire_raw.csv", sep=";", encoding="utf-8")
@@ -915,8 +968,27 @@ def build_macro_annuel(mon_df: pd.DataFrame, q_df: pd.DataFrame, tm_df: pd.DataF
     base["solde_budgetaire_mdh"] = base.index.map(solde_mdh)
     base["solde_budgetaire_pct_pib"] = base.index.map(solde_pct)
     # 2025 officiel : déficit budgétaire = -3.5% du PIB (BAM RPM T4 2026 p.63 & HCP BEE 2027 p.45)
+    # et -60 501 MDH (MEF REBCMT PLF 2027 p.24 Tab. 11, base SCRT DTFE)
+    if pd.isna(base.loc[2025, "solde_budgetaire_mdh"]):
+        base.loc[2025, "solde_budgetaire_mdh"] = -60501.0
     if pd.isna(base.loc[2025, "solde_budgetaire_pct_pib"]):
         base.loc[2025, "solde_budgetaire_pct_pib"] = -3.5
+
+    # Sprint 1A-bis : Compléments historiques WDI (2000-2025) & FMI WEO (2000-2025, hors projections > 2025)
+    base["ipc_ga_wdi_pct"] = read_wdi_json(RAW_BF / "wdi_ipc_ga.json")
+    base["pib_nominal_wdi_mdh"] = read_wdi_json(RAW_BF / "wdi_pib_nominal_mad.json") / 1e6
+    base["pib_reel_croiss_wdi_pct"] = read_wdi_json(RAW_BF / "wdi_pib_reel_croiss.json")
+    base["va_agricole_croiss_wdi_pct"] = read_wdi_json(RAW_BF / "wdi_va_agri_croiss.json")
+    base["fbcf_pct_pib_wdi"] = read_wdi_json(RAW_BF / "wdi_fbcf_pct_pib.json")
+    base["epargne_pct_pib_wdi"] = read_wdi_json(RAW_BF / "wdi_epargne_pct_pib.json")
+
+    weo_debt = read_dbnomics_series(RAW_BF / "imf_weo_debt_pct_gdp.json")
+    weo_debt.index = weo_debt.index.astype(int)
+    base["dette_publique_pct_pib_imf"] = weo_debt.loc[(weo_debt.index >= 2000) & (weo_debt.index <= 2025)]
+
+    weo_bal = read_dbnomics_series(RAW_BF / "imf_weo_fiscal_bal_pct_gdp.json")
+    weo_bal.index = weo_bal.index.astype(int)
+    base["solde_budgetaire_pct_pib_imf"] = weo_bal.loc[(weo_bal.index >= 2000) & (weo_bal.index <= 2025)]
 
     # Adjudications BDT agrégées annuellement (somme(propose)/somme(adjuge))
     tm_y = tm_df.copy()

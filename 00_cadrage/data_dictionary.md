@@ -58,6 +58,14 @@
 | `dette_tresor_pct_pib_b2014` | Dette du Trésor / PIB nominal Base 2014 | `macro_annuel.csv` | % PIB | annuelle | `macro` | `MEF_DETTE / HCP_I_I4272` | dette_tresor_totale_mdh / pib_nominal_b2014_mdh * 100 | Voir `05_logs/audit_sprint1a.md` |
 | `solde_budgetaire_mdh` | Solde budgétaire global du Trésor | `macro_annuel.csv` | MDH | annuelle | `macro` | `MEF_FINANCES_PUBLIQUES` | Négatif = déficit | Voir `05_logs/audit_sprint1a.md` |
 | `solde_budgetaire_pct_pib` | Solde budgétaire global / PIB | `macro_annuel.csv` | % PIB | annuelle | `macro` | `MEF_FINANCES_PUBLIQUES` | 2009-2024 MEF xls ; 2025 RPM T4 / HCP BEE | Voir `05_logs/audit_sprint1a.md` |
+| `ipc_ga_wdi_pct` | Inflation IPC moyenne annuelle (Banque Mondiale WDI) | `macro_annuel.csv` | % | annuelle | `macro` | `WDI_IPC_GA` | Série dédiée 2000-2025 (FP.CPI.TOTL.ZG) | Voir `05_logs/audit_sprint1a.md` |
+| `pib_nominal_wdi_mdh` | PIB nominal en dirhams (Banque Mondiale WDI) | `macro_annuel.csv` | MDH | annuelle | `macro` | `WDI_PIB_NOMINAL` | NY.GDP.MKTP.CN / 1e6 (2000-2025) | Voir `05_logs/audit_sprint1a.md` |
+| `pib_reel_croiss_wdi_pct` | Croissance du PIB réel (Banque Mondiale WDI) | `macro_annuel.csv` | % | annuelle | `macro` | `WDI_PIB_REEL` | NY.GDP.MKTP.KD.ZG (2000-2025) | Voir `05_logs/audit_sprint1a.md` |
+| `va_agricole_croiss_wdi_pct` | Croissance VA agricole (Banque Mondiale WDI) | `macro_annuel.csv` | % | annuelle | `macro` | `WDI_VA_AGRI` | NV.AGR.TOTL.KD.ZG (2000-2025) | Voir `05_logs/audit_sprint1a.md` |
+| `fbcf_pct_pib_wdi` | FBCF en % du PIB (Banque Mondiale WDI) | `macro_annuel.csv` | % PIB | annuelle | `macro` | `WDI_FBCF_PCT` | NE.GDI.FTOT.ZS (2000-2025) | Voir `05_logs/audit_sprint1a.md` |
+| `epargne_pct_pib_wdi` | Épargne nationale brute en % du PIB (WDI) | `macro_annuel.csv` | % PIB | annuelle | `macro` | `WDI_EPARGNE_PCT` | NY.GNS.ICTR.ZS (2000-2025) | Voir `05_logs/audit_sprint1a.md` |
+| `dette_publique_pct_pib_imf` | Dette brute administrations publiques % PIB (FMI WEO) | `macro_annuel.csv` | % PIB | annuelle | `macro` | `IMF_WEO_DEBT` | GGXWDG_NGDP (2000-2025 hors projections, périmètre GG) | Voir `05_logs/audit_sprint1a.md` |
+| `solde_budgetaire_pct_pib_imf` | Solde budgétaire net administrations publiques % PIB (FMI WEO) | `macro_annuel.csv` | % PIB | annuelle | `macro` | `IMF_WEO_BAL` | GGXCNL_NGDP (2000-2025 hors projections, périmètre GG) | Voir `05_logs/audit_sprint1a.md` |
 | `bdt_adj_propose_annuel_mdh` | Volume annuel soumissionné adjudications BDT | `macro_annuel.csv` | MDH | annuelle | `macro` | `BAM_BDT_ADJUDICATIONS` | Somme lundis 2024-2026 | Voir `05_logs/audit_sprint1a.md` |
 | `bdt_adj_levees_brutes_annuel_mdh` | Volume annuel adjugé brut BDT | `macro_annuel.csv` | MDH | annuelle | `macro` | `BAM_BDT_ADJUDICATIONS` | Somme lundis 2024-2026 | Voir `05_logs/audit_sprint1a.md` |
 | `bdt_adj_taux_couverture_annuel_x` | Taux de couverture annuel adjudications BDT | `macro_annuel.csv` | x | annuelle | `macro` | `BAM_BDT_ADJUDICATIONS` | somme(proposé) / somme(adjugé) | Voir `05_logs/audit_sprint1a.md` |
@@ -125,8 +133,10 @@
 | `ipc_ga_hcp_calc_pct` | Inflation IPC GA calculée depuis indice HCP Base 2017 | `monetaire_mensuel.csv` | % | mensuelle | `macro` | `HCP_I_I4166` | (I_t / I_{t-12} - 1) * 100 (complète en 2025) | Voir `05_logs/audit_sprint1a.md` |
 | `ipc_ga_pct` | Inflation IPC en glissement annuel | `monetaire_mensuel.csv` | % | mensuelle | `macro` | `BAM_INFLATION` | Depuis janv. 2018 | Voir `05_logs/audit_sprint1a.md` |
 | `inflation_sous_jacente_ga_pct` | Inflation sous-jacente en glissement annuel | `monetaire_mensuel.csv` | % | mensuelle | `macro` | `BAM_INFLATION` | Depuis janv. 2018 | Voir `05_logs/audit_sprint1a.md` |
+| `ipc_ga_hist_mensuel_pct` | Inflation IPC mensuelle GA (FMI IFS, historique long) | `monetaire_mensuel.csv` | % | mensuelle | `macro` | `IMF_IFS_CPI_M` | M.MA.PCPI_IX pct_change(12)*100 (2000-01..2025-06) | Voir `05_logs/audit_sprint1a.md` |
 | `taux_directeur_pct` | Taux directeur BAM (fin de mois) | `taux_marches.csv` | % | mensuelle | `macro` | `BAM_TAUX_DIRECTEUR` | Maintenu entre décisions officielles depuis déc. 2006 | Voir `05_logs/audit_sprint1a.md` |
 | `reserve_obligatoire_pct` | Taux de réserve obligatoire (fin de mois) | `taux_marches.csv` | % | mensuelle | `macro` | `BAM_TAUX_DIRECTEUR` | Maintenu entre décisions officielles depuis déc. 2006 | Voir `05_logs/audit_sprint1a.md` |
+| `taux_directeur_long_pct` | Taux directeur BAM long (2000-01 à 2026-12) | `taux_marches.csv` | % | mensuelle | `macro` | `BAM_RA_2000 / BIS_CBPOL / BAM` | 2000 RA2000 (5.00%) ; 2001-2006-11 BIS D.MA ; >=2006-12 exact BAM | Voir `05_logs/audit_sprint1a.md` |
 | `tmp_interbancaire_moy_pct` | TMP interbancaire (moyenne mensuelle) | `taux_marches.csv` | % | mensuelle | `macro` | `BAM_TMP_MMI` | Moyenne observations quotidiennes | Voir `05_logs/audit_sprint1a.md` |
 | `tmp_interbancaire_eom_pct` | TMP interbancaire (fin de mois) | `taux_marches.csv` | % | mensuelle | `macro` | `BAM_TMP_MMI` | Dernier jour ouvré publié | Voir `05_logs/audit_sprint1a.md` |
 | `monia_moy_pct` | Indice MONIA (moyenne mensuelle) | `taux_marches.csv` | % | mensuelle | `macro` | `BAM_MONIA` | Créé en janv. 2020 | Voir `05_logs/audit_sprint1a.md` |
@@ -155,6 +165,18 @@
 | `bdt_adj_propose_mdh` | bdt_adj_propose_mdh | `taux_marches.csv` | voir table | mensuelle | `macro` | `Sources Partie 1` | Valeur officielle brute ou agrégée | Voir `05_logs/audit_sprint1a.md` |
 | `bdt_adj_adjuge_mdh` | bdt_adj_adjuge_mdh | `taux_marches.csv` | voir table | mensuelle | `macro` | `Sources Partie 1` | Valeur officielle brute ou agrégée | Voir `05_logs/audit_sprint1a.md` |
 | `bdt_adj_taux_couverture_x` | bdt_adj_taux_couverture_x | `taux_marches.csv` | voir table | mensuelle | `macro` | `Sources Partie 1` | Valeur officielle brute ou agrégée | Voir `05_logs/audit_sprint1a.md` |
+| `besoin_liquidite_moy_mdh` | Excédent (+) ou besoin (-) moyen annuel de liquidité bancaire | `falb_annuel.csv` | MDH | annuelle | `secteur` | `BAM_RA_2008..2025` | PSLB - Réserves obligatoires (négatif = déficit) | Voir `05_logs/audit_sprint1a.md` |
+| `pslb_moy_mdh` | Position structurelle de liquidité des banques (moy. annuelle) | `falb_annuel.csv` | MDH | annuelle | `secteur` | `BAM_RA_2008..2025` | AOR + PNT_liq + Autres - CF | Voir `05_logs/audit_sprint1a.md` |
+| `reserves_obligatoires_moy_mdh` | Réserves obligatoires moyennes annuelles | `falb_annuel.csv` | MDH | annuelle | `secteur` | `BAM_RA_2008..2025` | Moy. 12 mois Tab A7.3 ou prose officielle | Voir `05_logs/audit_sprint1a.md` |
+| `effet_circulation_fiduciaire_mdh` | Effet liquidité annuel de la circulation fiduciaire (Déc N - Déc N-1) | `falb_annuel.csv` | MDH | annuelle | `secteur` | `BAM_RA_2008..2025` | -(CF_dec_N - CF_dec_N-1) ; <0 = ponction (NA en 2016) | Voir `05_logs/audit_sprint1a.md` |
+| `effet_aor_mdh` | Effet liquidité annuel des avoirs extérieurs nets de BAM | `falb_annuel.csv` | MDH | annuelle | `secteur` | `BAM_RA_2008..2025` | AOR_dec_N - AOR_dec_N-1 ; >0 = injection | Voir `05_logs/audit_sprint1a.md` |
+| `effet_tresor_mdh` | Effet liquidité annuel de la position nette du Trésor (signe unifié) | `falb_annuel.csv` | MDH | annuelle | `secteur` | `BAM_RA_2008..2025` | PNT_liq_dec_N - PNT_liq_dec_N-1 (PNT inversé dans RA 2024-2025) | Voir `05_logs/audit_sprint1a.md` |
+| `effet_autres_facteurs_mdh` | Effet liquidité annuel des autres facteurs nets | `falb_annuel.csv` | MDH | annuelle | `secteur` | `BAM_RA_2008..2025` | Autres_dec_N - Autres_dec_N-1 ; >0 = injection | Voir `05_logs/audit_sprint1a.md` |
+| `delta_pslb_dec_dec_mdh` | Variation annuelle de la PSLB (Déc N - Déc N-1) | `falb_annuel.csv` | MDH | annuelle | `secteur` | `BAM_RA_2008..2025` | effet_cf + effet_aor + effet_tresor + effet_autres | Voir `05_logs/audit_sprint1a.md` |
+| `interventions_bam_moy_mdh` | Interventions totales de BAM (moy. annuelle) | `falb_annuel.csv` | MDH | annuelle | `secteur` | `BAM_RA_2008..2025` | Moy. 12 mois Tab A7.3 ou prose officielle | Voir `05_logs/audit_sprint1a.md` |
+| `source_doc` | Rapport annuel BAM source | `falb_annuel.csv` | texte | annuelle | `secteur` | `BAM_RA_2008..2025` | Référence documentaire | Voir `05_logs/audit_sprint1a.md` |
+| `page_source` | Page / tableau PDF source | `falb_annuel.csv` | texte | annuelle | `secteur` | `BAM_RA_2008..2025` | Référence exacte | Voir `05_logs/audit_sprint1a.md` |
+| `notes` | Notes de contrôle, anomalies PDF et conventions | `falb_annuel.csv` | texte | annuelle | `secteur` | `BAM_RA_2008..2025` | Traçabilité | Voir `05_logs/audit_sprint1a.md` |
 | `institution` | institution | `projections_officielles.csv` | voir table | annuelle (long) | `macro` | `Sources Partie 1` | Valeur officielle brute ou agrégée | Voir `05_logs/audit_sprint1a.md` |
 | `document` | document | `projections_officielles.csv` | voir table | annuelle (long) | `macro` | `Sources Partie 1` | Valeur officielle brute ou agrégée | Voir `05_logs/audit_sprint1a.md` |
 | `date_publication` | date_publication | `projections_officielles.csv` | voir table | annuelle (long) | `macro` | `Sources Partie 1` | Valeur officielle brute ou agrégée | Voir `05_logs/audit_sprint1a.md` |
@@ -163,8 +185,8 @@
 | `indicateur` | indicateur | `projections_officielles.csv` | voir table | annuelle (long) | `macro` | `Sources Partie 1` | Valeur officielle brute ou agrégée | Voir `05_logs/audit_sprint1a.md` |
 | `valeur` | valeur | `projections_officielles.csv` | voir table | annuelle (long) | `macro` | `Sources Partie 1` | Valeur officielle brute ou agrégée | Voir `05_logs/audit_sprint1a.md` |
 | `unite` | unite | `projections_officielles.csv` | voir table | annuelle (long) | `macro` | `Sources Partie 1` | Valeur officielle brute ou agrégée | Voir `05_logs/audit_sprint1a.md` |
-| `page_source` | page_source | `projections_officielles.csv` | voir table | annuelle (long) | `macro` | `Sources Partie 1` | Valeur officielle brute ou agrégée | Voir `05_logs/audit_sprint1a.md` |
-| `notes` | notes | `projections_officielles.csv` | voir table | annuelle (long) | `macro` | `Sources Partie 1` | Valeur officielle brute ou agrégée | Voir `05_logs/audit_sprint1a.md` |
+| `page_source` | Page / tableau PDF source | `projections_officielles.csv` | texte | annuelle (long) | `secteur` | `BAM_RA_2008..2025` | Référence exacte | Voir `05_logs/audit_sprint1a.md` |
+| `notes` | Notes de contrôle, anomalies PDF et conventions | `projections_officielles.csv` | texte | annuelle (long) | `secteur` | `BAM_RA_2008..2025` | Traçabilité | Voir `05_logs/audit_sprint1a.md` |
 
 ---
 

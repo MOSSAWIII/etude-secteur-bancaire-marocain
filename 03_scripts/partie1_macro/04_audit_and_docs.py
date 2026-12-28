@@ -45,6 +45,10 @@ def col_source_map() -> dict[tuple[str, str], str]:
         m[("macro_annuel.csv", c)] = "MEF (finances-publiques.xls 2009-2024) + RPM T4 2026/HCP BEE 2027 (2025)"
     for c in ["bdt_adj_propose_annuel_mdh", "bdt_adj_levees_brutes_annuel_mdh", "bdt_adj_taux_couverture_annuel_x"]:
         m[("macro_annuel.csv", c)] = "BAM (blockcsv adjudications BDT 2024-2026)"
+    for c in ["ipc_ga_wdi_pct", "pib_nominal_wdi_mdh", "pib_reel_croiss_wdi_pct", "va_agricole_croiss_wdi_pct", "fbcf_pct_pib_wdi", "epargne_pct_pib_wdi"]:
+        m[("macro_annuel.csv", c)] = "Banque Mondiale WDI API v2 (MAR, 2000-2025, complément dédié *_wdi)"
+    for c in ["dette_publique_pct_pib_imf", "solde_budgetaire_pct_pib_imf"]:
+        m[("macro_annuel.csv", c)] = "FMI WEO via DBnomics (MAR, GG % PIB, 2000-2025 hors proj. >2025)"
 
     # macro_trimestriel.csv
     for c in [
@@ -88,10 +92,12 @@ def col_source_map() -> dict[tuple[str, str], str]:
     m[("monetaire_mensuel.csv", "ipc_ga_hcp_calc_pct")] = "HCP IPC Base 100 2017 (glissement annuel calculé depuis i_i4166)"
     for c in ["ipc_ga_pct", "inflation_sous_jacente_ga_pct"]:
         m[("monetaire_mensuel.csv", c)] = "BAM (inflation et inflation sous-jacente)"
+    m[("monetaire_mensuel.csv", "ipc_ga_hist_mensuel_pct")] = "FMI IFS via DBnomics (M.MA.PCPI_IX, GA calculé 2000-01..2025-06)"
 
     # taux_marches.csv
     for c in ["taux_directeur_pct", "reserve_obligatoire_pct"]:
         m[("taux_marches.csv", c)] = "BAM (Historique décisions politique monétaire)"
+    m[("taux_marches.csv", "taux_directeur_long_pct")] = "BAM RA 2000 (2000) + BIS WS_CBPOL D.MA (2001-2006-11) + BAM officiel (dès 2006-12)"
     for c in ["tmp_interbancaire_moy_pct", "tmp_interbancaire_eom_pct"]:
         m[("taux_marches.csv", c)] = "BAM (Marché monétaire interbancaire quotidien)"
     for c in ["monia_moy_pct", "monia_eom_pct"]:
@@ -113,6 +119,15 @@ def col_source_map() -> dict[tuple[str, str], str]:
         m[("taux_marches.csv", c)] = "BAM (Courbe secondaire BDT fin de mois, interp. linéaire sans extrapol.)"
     for c in ["bdt_adj_propose_mdh", "bdt_adj_adjuge_mdh", "bdt_adj_taux_couverture_x"]:
         m[("taux_marches.csv", c)] = "BAM (Adjudications BDT hebdo, lundis 2024-2026)"
+
+    # falb_annuel.csv
+    for c in [
+        "besoin_liquidite_moy_mdh", "pslb_moy_mdh", "reserves_obligatoires_moy_mdh",
+        "effet_circulation_fiduciaire_mdh", "effet_aor_mdh", "effet_tresor_mdh",
+        "effet_autres_facteurs_mdh", "delta_pslb_dec_dec_mdh", "interventions_bam_moy_mdh",
+        "source_doc", "page_source", "notes",
+    ]:
+        m[("falb_annuel.csv", c)] = "BAM Rapports annuels 2008-2025 (Tab A7.3 / XI-1 / A8.3 & prose Ch. 2.2/1.9)"
     return m
 
 
@@ -123,6 +138,7 @@ def run_audit() -> None:
         ("macro_trimestriel.csv", "trimestre"),
         ("monetaire_mensuel.csv", "date"),
         ("taux_marches.csv", "date"),
+        ("falb_annuel.csv", "annee"),
         ("projections_officielles.csv", None),
     ]
 
@@ -192,11 +208,11 @@ def run_audit() -> None:
 
     # Build Markdown audit report
     lines = [
-        "# Audit Qualité & Couverture — Sprint 1A (Partie 1 : Macroéconomie, Politique Monétaire & Marchés)",
+        "# Audit Qualité & Couverture — Sprint 1A / 1A-FIX / 1A-bis (Partie 1 : Macroéconomie, Politique Monétaire & Marchés)",
         "",
         f"**Date d'audit** : {TODAY}",
-        "**Périmètre** : 5 tables CSV nettoyées dans `02_clean/partie1_macro/` (`UTF-8`, séparateur `,`, valeurs manquantes `NA`).",
-        "**Sources** : Bank Al-Maghrib (`bkam.ma`), HCP (`data.gov.ma` & `hcp.ma`), MEF/DTFE (`finances.gov.ma`).",
+        "**Périmètre** : 6 tables CSV nettoyées dans `02_clean/partie1_macro/` (`UTF-8`, séparateur `,`, valeurs manquantes `NA`).",
+        "**Sources** : Bank Al-Maghrib (`bkam.ma`, Rapports annuels 2000–2025), HCP (`data.gov.ma` & `hcp.ma`), MEF/DTFE (`finances.gov.ma`), Banque Mondiale WDI, FMI WEO/IFS & BRI (via DBnomics).",
         "",
         "## 1. Contrôles de cohérence et d'intégrité",
         "",
@@ -226,26 +242,28 @@ def run_audit() -> None:
         "10. **Définition du taux d'investissement Base 2014** — Deux colonnes distinctes sont fournies dans `macro_annuel.csv` : `taux_investissement_fbcf_b2014_pct` (`FBCF / PIB`, strictement hors stocks) et `taux_investissement_fbc_b2014_pct` (`(FBCF + variation de stocks + objets de valeur) / PIB`, convention HCP BEE 2027).",
         "11. **Projections d'inflation non comparables entre institutions** — BAM publie l'IPC et l'inflation sous-jacente ; HCP (BEE 2027) publie l'indice implicite du PIB (déflateur) ; MEF (REBCMT) publie le prix de consommation des ménages en comptabilité nationale. Chaque indicateur est libellé distinctement dans `projections_officielles.csv`.",
         "12. **Interventions BAM & reprises de liquidité (`blockcsv/14410`)** — Vérification brute sur 7 881 jours (2005–2026) : les colonnes `Reprises de Liquidité à 7 jours` et `Facilités de dépôts à 24h` ne contiennent aucune valeur numérique non-`-` (`0.000` sur les mois actifs, `NA` sur les 31 mois de surliquidité 2005–2007 entièrement `-`).",
+        "13. **Compléments historiques internationaux Sprint 1A-bis (`*_wdi`, `*_imf`, `ipc_ga_hist_mensuel_pct`, `taux_directeur_long_pct`)** — Aucune colonne primaire BAM ou HCP Base 2014 n'est modifiée ou écrasée. Les séries WDI (`2000–2025`, `NY.GDP.MKTP.CN` converti en MDH) et FMI WEO (`2000–2025`, hors projections `2026–2030`, périmètre *General Government* vs Administration Centrale DTFE/MEF) sont stockées dans des colonnes dédiées. L'IPC mensuel FMI IFS (`M.MA.PCPI_IX`) couvre `2000-01` à `2025-06`. Le taux directeur long `taux_directeur_long_pct` raccorde `2000` (5,00%, RA 2000 p.79/173), `2001-01..2006-11` (BIS `WS_CBPOL D.MA`) et `2006-12..2026-12` (copie exacte BAM).",
+        "14. **Convention unifiée & normalisation `PNT` dans `falb_annuel.csv` (`2007–2025`)** — Tous les effets annuels sont en impact sur la liquidité bancaire (`> 0` expansif, `< 0` restrictif), soit `effet_cf = -(CF_dec_N - CF_dec_N-1)` et `effet_cf + effet_aor + effet_tresor + effet_autres == delta_pslb_dec_dec_mdh`. **Anomalies sources BAM PDF identifiées et documentées** : (a) dans les `RA 2024` et `RA 2025` (Tab. A7.3), `PNT` est affiché avec le signe opposé à `2008–2023` (normalisé par `-PNT` pour vérifier l'identité à ≤ 1 MDH sur chaque mois) ; (b) dans `RA 2016 p.272`, `Déc-15 (-66)` est dupliqué en `Janv-16`, décalant `Billets et Monnaies` d'une colonne et tronquant `Déc-16` (`effet_circulation_fiduciaire_mdh` laissé `NA` pour 2016, sans imputation) ; (c) dans `RA 2018 p.263`, `Juil-18` imprime `-64 484` au lieu de `-63 784` (`PSLB - RO`) ; (d) dans `RA 2012 p.276`, écarts source de `+83 MDH` (Mai-12) et `-39 MDH` (Juin-12).",
         "",
         "## 4. Séries manquantes, partielles ou bloquées (et pistes de complétion)",
         "",
         "| Série / Source | Statut | Cause exacte | Piste de complétion |",
         "|---|---|---|---|",
-        "| **Facteurs Autonomes de Liquidité Bancaire (FALB) mensuels** (`bkam.ma`) | `ABSENT_CSV` | La page HTML officielle FALB de BAM ne propose aucun fichier CSV/XLSX téléchargeable (0 lien détecté). | Extraction annuelle/trimestrielle depuis les Rapports annuels BAM (2005–2025) si nécessaire en Sprint 1B. |",
+        "| **Facteurs Autonomes de Liquidité Bancaire (FALB) mensuels** (`bkam.ma`) | `PARTIEL_RESOLU` | Pas de CSV mensuel sur `bkam.ma`, mais **série annuelle 2007–2025** extraite proprement dans `falb_annuel.csv` (11 années en niveaux complets, 4 années en variations Tab A7.3, 4 années en moyennes prose ; `effet_cf` `NA` en 2016 pour coquille PDF BAM). | Couverture annuelle suffisante pour l'analyse structurelle Sprint 1B. |",
         "| **Prévision chiffrée du besoin de liquidité 2026–2028** (BAM) | `NA` | Non publiée dans le texte/tableaux du RPM T4 2026 (seul le réalisé oct.–nov. 2026 de 136,2 MMDH figure p. 31). | À suivre dans les prochaines éditions du RPM / conférence de presse BAM. |",
-        "| **AMMC OPCVM hebdomadaire & indicateurs mensuels** (`ammc.ma`) | `BLOQUE_TEMP` | Timeout TCP récurrent (`ConnectTimeoutError` sur port 443) lors des 2 tentatives de téléchargement. | Non bloquant : les séries mensuelles officielles OPCVM monétaires (T05) et obligations (T26) sont complètes via BAM. Retenter le contrôle croisé AMMC ultérieurement. |",
-        "| **Dette du Trésor trimestrielle DTFE post-2022T4** | `PARTIEL` | Le fichier Excel `dette-tresor-trimestriel.xls` publié par le MEF arrête l'encours à `2022T4` (colonne `2023T4` vide sur les lignes d'encours). | Annuels 2023–2025 complétés dans `macro_annuel.csv` via BAM RPM T4 2026 Tab. 4.4 (source MEF/DTFE). Bulletins trimestriels PDF DTFE à parser si fréquence trimestrielle post-2022 requise. |",
-        "| **Solde budgétaire 2025 en MDH** (MEF) | `PARTIEL` | `finances-publiques.xls` s'arrête à 2024 et les URL devinées `SCRT_Decembre-2025.pdf` ont renvoyé HTTP 404. | Le ratio 2025 (`-3,5%` du PIB) est intégré depuis BAM RPM T4 2026 p. 63 & HCP BEE 2027 p. 45. SCRT nov. 2026 téléchargée pour suivi infra-annuel 2026. |",
-        "| **Adjudications BDT pré-2024** (`bkam.ma`) | `PARTIEL` | L'endpoint `blockcsv/1776` requiert une date exacte de règlement (`date=DD/MM/YYYY`) et n'offre pas d'export de plage ; collecte ciblée sur les lundis 2024–2026. | Étendre la boucle aux lundis 2005–2023 si l'historique long des taux de couverture adjudications est requis en Sprint 1B. |",
-        "| **Taux directeur & réserve obligatoire pré-déc. 2006** | `PARTIEL` | Le tableau HTML `Historique-des-decisions` sur `bkam.ma` débute le `19/12/2006`. | Compléter ponctuellement 2000–2006 depuis les anciens Rapports annuels BAM si requis. |",
-        "| **Taux moyens pondérés DAT pré-sept. 2013** | `PARTIEL` | Le flux `blockcsv/643786` de BAM remonte jusqu'à septembre 2013 uniquement. | Consulter les archives BAM (revues/rapports annuels) si historique 2000–2013 requis. |",
-        "| **IPC mensuel Base 2006 (pré-2017)** | `ABSENT_CKAN` | Seul l'IPC Base 100 = 2017 (`i_i4166`) est disponible sur `data.gov.ma` (depuis janv. 2017). | Rechercher d'éventuelles archives Base 2006 sur `hcp.ma` en cas de besoin de rétropolation séparée. |",
+        "| **AMMC OPCVM hebdomadaire & indicateurs mensuels** (`ammc.ma`) | `BLOQUE_TEMP` | Timeout TCP récurrent (`ConnectTimeoutError` sur port 443) lors des 2 tentatives de téléchargement. | Non bloquant : les séries mensuelles officielles OPCVM monétaires (T05) et obligations (T26) sont complètes via BAM. |",
+        "| **Dette du Trésor trimestrielle DTFE post-2022T4** | `PARTIEL` | `dette-tresor-trimestriel.xls` arrête l'encours à `2022T4`. | Annuels 2023–2025 complétés (BAM RPM T4 2026 Tab. 4.4) + série longue FMI WEO `2000–2025` (`dette_publique_pct_pib_imf`). |",
+        "| **Solde budgétaire 2025 en MDH** (MEF) | `RESOLU` | `finances-publiques.xls` s'arrête à 2024 et `SCRT_Decembre-2025.pdf` a renvoyé 404. | Complété via **MEF REBCMT PLF 2027 p.24 Tab. 11** (`-60 501 MDH`, base SCRT DTFE, soit `-3,52%` du PIB 2025) + série longue FMI WEO `2000–2025`. |",
+        "| **Adjudications BDT pré-2024** (`bkam.ma`) | `PARTIEL` | L'endpoint `blockcsv/1776` requiert une date exacte de règlement (`date=DD/MM/YYYY`) ; collecte ciblée sur 2024–2026. | Étendre la boucle si l'historique long des taux de couverture adjudications est requis. |",
+        "| **Taux directeur & réserve obligatoire pré-déc. 2006** | `RESOLU_TD` | Le tableau HTML `bkam.ma` débute le `19/12/2006`. | `taux_directeur_long_pct` complété **2000-01..2006-11** (BAM RA 2000 + BIS `WS_CBPOL D.MA`). Réserve obligatoire pré-2006 non backfilée. |",
+        "| **Taux moyens pondérés DAT pré-sept. 2013** | `PARTIEL` | Le flux `blockcsv/643786` de BAM remonte jusqu'à septembre 2013 uniquement. | Consulter les archives BAM si historique 2000–2013 requis. |",
+        "| **IPC mensuel pré-2017** | `RESOLU_IFS` | Seul l'IPC HCP Base 2017 (`i_i4166`) est disponible sur `data.gov.ma` depuis janv. 2017. | Complété en colonne dédiée `ipc_ga_hist_mensuel_pct` (`2000-01..2025-06`) via **FMI IFS `M.MA.PCPI_IX`** (et annuel `ipc_ga_wdi_pct` `2000–2025`). |",
         "| **Courbe secondaire BDT 2000–2002** | `NA` | Aucune publication retournée avant 2003 sur l'endpoint `blockcsv/2340` de BAM. | `NA` conservé conformément aux règles strictes. |",
-        "| **Comptes nationaux annuels Base 2007 (2000–2006)** | `ABSENT_CKAN` | Les fichiers Base 2007 disponibles sur `data.gov.ma` débutent en 2007. | `NA` conservé (aucun mélange avec Base 1998). |",
+        "| **Comptes nationaux annuels 2000–2006** | `RESOLU_WDI` | Les fichiers HCP Base 2007 (`data.gov.ma`) débutent en 2007. | Complétés `2000–2025` en colonnes dédiées `*_wdi` (Banque Mondiale WDI, sans mélange avec HCP Base 2014). |",
         "",
-        "## 5. Verdict Sprint 1A",
+        "## 5. Verdict Sprint 1A / 1A-FIX / 1A-bis",
         "",
-        "La base de données propre de la Partie 1 est constituée, traçable, vérifiée et prête pour la validation avant lancement des calculs économétriques, indicateurs dérivés et graphiques du **Sprint 1B**.",
+        "La base de données propre de la Partie 1 (6 tables CSV, couverture `2000–2026` enrichie et recoupée) est constituée, traçable, auditée et prête pour le lancement du **Sprint 1B**.",
     ])
 
     audit_path = LOGS_DIR / "audit_sprint1a.md"
@@ -259,6 +277,7 @@ def update_sources_registry() -> None:
         LOGS_DIR / "collect_log_bam_bdt.json",
         LOGS_DIR / "collect_log_hcp_pdfs.json",
         LOGS_DIR / "collect_log_other.json",
+        LOGS_DIR / "collect_log_backfill.json",
     ]
     all_entries = []
     for lf in log_files:
@@ -297,6 +316,25 @@ def update_sources_registry() -> None:
         "notes": "Timeout TCP sur port 443 lors de 2 tentatives ; séries OPCVM couvertes par BAM T05 & T26",
     })
 
+    # Explicit Sprint 1A-bis provenance rows for pre-2006 policy rate decisions & 2025 fiscal balance
+    pre2006_td = [
+        ("BAM_TD_DEC_2000_01_01", "https://www.bkam.ma/content/download/17854/145723/rp2000.pdf", "01_raw/partie1_macro/bam/bam_ra_2000.pdf", "Taux directeur (avances à 7j) = 5.00% sur toute l'année 2000 (BAM RA 2000, p. 79 & p. 173)"),
+        ("BAM_TD_DEC_2001_03_21", "https://api.db.nomics.world/v22/series/BIS/WS_CBPOL/D.MA?observations=1", "01_raw/partie1_macro/backfill_intl/bis_cbpol_daily.json", "Baisse de 25 pb : 5.00% -> 4.75% effective le 2001-03-21 (BIS WS_CBPOL D.MA & BAM RA 2000)"),
+        ("BAM_TD_DEC_2001_11_08", "https://api.db.nomics.world/v22/series/BIS/WS_CBPOL/D.MA?observations=1", "01_raw/partie1_macro/backfill_intl/bis_cbpol_daily.json", "Baisse de 50 pb : 4.75% -> 4.25% effective le 2001-11-08 (BIS WS_CBPOL D.MA)"),
+        ("BAM_TD_DEC_2002_03_19", "https://api.db.nomics.world/v22/series/BIS/WS_CBPOL/D.MA?observations=1", "01_raw/partie1_macro/backfill_intl/bis_cbpol_daily.json", "Baisse de 50 pb : 4.25% -> 3.75% effective le 2002-03-19 (BIS WS_CBPOL D.MA)"),
+        ("BAM_TD_DEC_2002_12_26", "https://api.db.nomics.world/v22/series/BIS/WS_CBPOL/D.MA?observations=1", "01_raw/partie1_macro/backfill_intl/bis_cbpol_daily.json", "Baisse de 50 pb : 3.75% -> 3.25% effective le 2002-12-26 (BIS WS_CBPOL D.MA ; confirmé 3.25% jusqu'au 19/12/2006)"),
+        ("MEF_REBCMT_SOLDE_2025", "https://www.finances.gov.ma/Publication/db/2025/REBCMT-PLF2027VF.pdf", "01_raw/partie1_macro/dtfe_mef/mef_plf2027_rebcmt.pdf", "Solde budgétaire 2025 = -60 501 MDH (p.24 Tab. 11, base SCRT DTFE ; -3.5% du PIB p.15)"),
+    ]
+    for sid, url, lp, note in pre2006_td:
+        all_entries.append({
+            "source_id": sid,
+            "url": url,
+            "date_acces": TODAY,
+            "local_path": lp,
+            "statut": "OK",
+            "notes": note,
+        })
+
     def infer_meta(e: dict) -> tuple[str, str, str, str, str, str, str]:
         sid = e["source_id"]
         if sid.startswith("BAM_MON_") or sid == "BAM_NSDD_SERIES":
@@ -325,6 +363,20 @@ def update_sources_registry() -> None:
             return "1.1", sid, "MEF / DTFE", "annuelle/mensuelle", "MDH / % PIB", "macro", "02_clean/partie1_macro/macro_annuel.csv"
         if sid.startswith("AMMC"):
             return "1.2", sid, "AMMC", "hebdomadaire/mensuelle", "MDH", "secteur", "NA"
+        if sid.startswith("WDI_"):
+            return "1.1", sid, "Banque Mondiale (WDI API v2)", "annuelle", "% ou MDH", "macro", "02_clean/partie1_macro/macro_annuel.csv"
+        if sid == "IMF_IFS_CPI_M":
+            return "1.1", sid, "FMI IFS (via DBnomics)", "mensuelle", "indice / %", "macro", "02_clean/partie1_macro/monetaire_mensuel.csv"
+        if sid.startswith("IMF_WEO_"):
+            return "1.1", sid, "FMI WEO (via DBnomics)", "annuelle", "% PIB", "macro", "02_clean/partie1_macro/macro_annuel.csv"
+        if sid.startswith("BIS_CBPOL") or sid.startswith("BAM_TD_DEC_"):
+            return "1.2", sid, "BRI / BAM RA 2000", "quotidienne/mensuelle", "%", "macro", "02_clean/partie1_macro/taux_marches.csv"
+        if sid == "BAM_RA_2000":
+            return "1.2", sid, "Bank Al-Maghrib (RA 2000)", "annuelle", "%", "macro", "02_clean/partie1_macro/taux_marches.csv"
+        if sid.startswith("BAM_RA_"):
+            return "1.2", sid, "Bank Al-Maghrib (Rapports annuels)", "annuelle", "MDH", "secteur", "02_clean/partie1_macro/falb_annuel.csv"
+        if sid == "MEF_REBCMT_SOLDE_2025":
+            return "1.1", sid, "MEF / DB (REBCMT PLF 2027)", "annuelle", "MDH", "macro", "02_clean/partie1_macro/macro_annuel.csv"
         return "1", sid, "Institution officielle", "NA", "NA", "macro", "NA"
 
     out = CADRAGE_DIR / "sources_registry.csv"
@@ -386,6 +438,28 @@ def update_data_dictionary() -> None:
         "bdt_adj_propose_annuel_mdh": ("Volume annuel soumissionné adjudications BDT", "MDH", "macro", "BAM_BDT_ADJUDICATIONS", "Somme lundis 2024-2026"),
         "bdt_adj_levees_brutes_annuel_mdh": ("Volume annuel adjugé brut BDT", "MDH", "macro", "BAM_BDT_ADJUDICATIONS", "Somme lundis 2024-2026"),
         "bdt_adj_taux_couverture_annuel_x": ("Taux de couverture annuel adjudications BDT", "x", "macro", "BAM_BDT_ADJUDICATIONS", "somme(proposé) / somme(adjugé)"),
+        "ipc_ga_wdi_pct": ("Inflation IPC moyenne annuelle (Banque Mondiale WDI)", "%", "macro", "WDI_IPC_GA", "Série dédiée 2000-2025 (FP.CPI.TOTL.ZG)"),
+        "pib_nominal_wdi_mdh": ("PIB nominal en dirhams (Banque Mondiale WDI)", "MDH", "macro", "WDI_PIB_NOMINAL", "NY.GDP.MKTP.CN / 1e6 (2000-2025)"),
+        "pib_reel_croiss_wdi_pct": ("Croissance du PIB réel (Banque Mondiale WDI)", "%", "macro", "WDI_PIB_REEL", "NY.GDP.MKTP.KD.ZG (2000-2025)"),
+        "va_agricole_croiss_wdi_pct": ("Croissance VA agricole (Banque Mondiale WDI)", "%", "macro", "WDI_VA_AGRI", "NV.AGR.TOTL.KD.ZG (2000-2025)"),
+        "fbcf_pct_pib_wdi": ("FBCF en % du PIB (Banque Mondiale WDI)", "% PIB", "macro", "WDI_FBCF_PCT", "NE.GDI.FTOT.ZS (2000-2025)"),
+        "epargne_pct_pib_wdi": ("Épargne nationale brute en % du PIB (WDI)", "% PIB", "macro", "WDI_EPARGNE_PCT", "NY.GNS.ICTR.ZS (2000-2025)"),
+        "dette_publique_pct_pib_imf": ("Dette brute administrations publiques % PIB (FMI WEO)", "% PIB", "macro", "IMF_WEO_DEBT", "GGXWDG_NGDP (2000-2025 hors projections, périmètre GG)"),
+        "solde_budgetaire_pct_pib_imf": ("Solde budgétaire net administrations publiques % PIB (FMI WEO)", "% PIB", "macro", "IMF_WEO_BAL", "GGXCNL_NGDP (2000-2025 hors projections, périmètre GG)"),
+        "ipc_ga_hist_mensuel_pct": ("Inflation IPC mensuelle GA (FMI IFS, historique long)", "%", "macro", "IMF_IFS_CPI_M", "M.MA.PCPI_IX pct_change(12)*100 (2000-01..2025-06)"),
+        "taux_directeur_long_pct": ("Taux directeur BAM long (2000-01 à 2026-12)", "%", "macro", "BAM_RA_2000 / BIS_CBPOL / BAM", "2000 RA2000 (5.00%) ; 2001-2006-11 BIS D.MA ; >=2006-12 exact BAM"),
+        "besoin_liquidite_moy_mdh": ("Excédent (+) ou besoin (-) moyen annuel de liquidité bancaire", "MDH", "secteur", "BAM_RA_2008..2025", "PSLB - Réserves obligatoires (négatif = déficit)"),
+        "pslb_moy_mdh": ("Position structurelle de liquidité des banques (moy. annuelle)", "MDH", "secteur", "BAM_RA_2008..2025", "AOR + PNT_liq + Autres - CF"),
+        "reserves_obligatoires_moy_mdh": ("Réserves obligatoires moyennes annuelles", "MDH", "secteur", "BAM_RA_2008..2025", "Moy. 12 mois Tab A7.3 ou prose officielle"),
+        "effet_circulation_fiduciaire_mdh": ("Effet liquidité annuel de la circulation fiduciaire (Déc N - Déc N-1)", "MDH", "secteur", "BAM_RA_2008..2025", "-(CF_dec_N - CF_dec_N-1) ; <0 = ponction (NA en 2016)"),
+        "effet_aor_mdh": ("Effet liquidité annuel des avoirs extérieurs nets de BAM", "MDH", "secteur", "BAM_RA_2008..2025", "AOR_dec_N - AOR_dec_N-1 ; >0 = injection"),
+        "effet_tresor_mdh": ("Effet liquidité annuel de la position nette du Trésor (signe unifié)", "MDH", "secteur", "BAM_RA_2008..2025", "PNT_liq_dec_N - PNT_liq_dec_N-1 (PNT inversé dans RA 2024-2025)"),
+        "effet_autres_facteurs_mdh": ("Effet liquidité annuel des autres facteurs nets", "MDH", "secteur", "BAM_RA_2008..2025", "Autres_dec_N - Autres_dec_N-1 ; >0 = injection"),
+        "delta_pslb_dec_dec_mdh": ("Variation annuelle de la PSLB (Déc N - Déc N-1)", "MDH", "secteur", "BAM_RA_2008..2025", "effet_cf + effet_aor + effet_tresor + effet_autres"),
+        "interventions_bam_moy_mdh": ("Interventions totales de BAM (moy. annuelle)", "MDH", "secteur", "BAM_RA_2008..2025", "Moy. 12 mois Tab A7.3 ou prose officielle"),
+        "source_doc": ("Rapport annuel BAM source", "texte", "secteur", "BAM_RA_2008..2025", "Référence documentaire"),
+        "page_source": ("Page / tableau PDF source", "texte", "secteur", "BAM_RA_2008..2025", "Référence exacte"),
+        "notes": ("Notes de contrôle, anomalies PDF et conventions", "texte", "secteur", "BAM_RA_2008..2025", "Traçabilité"),
         "m3_mdh": ("Agrégat monétaire M3", "MDH", "secteur", "BAM_MON_06", "Fin de mois, depuis déc. 2001"),
         "circulation_fiduciaire_mdh": ("Circulation fiduciaire hors banques", "MDH", "secteur", "BAM_MON_06", "Fin de mois, depuis déc. 2001"),
         "aor_mdh": ("Avoirs officiels de réserve (AOR)", "MDH", "macro", "BAM_MON_08", "Réforme méthodologique 30/11/2015"),
@@ -441,6 +515,7 @@ def update_data_dictionary() -> None:
         ("macro_trimestriel.csv", "trimestrielle"),
         ("monetaire_mensuel.csv", "mensuelle"),
         ("taux_marches.csv", "mensuelle"),
+        ("falb_annuel.csv", "annuelle"),
         ("projections_officielles.csv", "annuelle (long)"),
     ]:
         df = pd.read_csv(CLEAN_DIR / fname, nrows=1)

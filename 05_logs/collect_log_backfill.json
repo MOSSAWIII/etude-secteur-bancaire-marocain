@@ -1,0 +1,272 @@
+[
+  {
+    "source_id": "WDI_IPC_GA",
+    "url": "https://api.worldbank.org/v2/country/MAR/indicator/FP.CPI.TOTL.ZG?format=json&date=2000:2026&per_page=100",
+    "date_acces": "2026-12-28",
+    "status_code": 200,
+    "bytes": 5998,
+    "local_path": "01_raw/partie1_macro/backfill_intl/wdi_ipc_ga.json",
+    "statut": "OK",
+    "notes": "Inflation consumer prices annual %"
+  },
+  {
+    "source_id": "WDI_PIB_NOMINAL",
+    "url": "https://api.worldbank.org/v2/country/MAR/indicator/NY.GDP.MKTP.CN?format=json&date=2000:2026&per_page=100",
+    "date_acces": "2026-12-28",
+    "status_code": 200,
+    "bytes": 5382,
+    "local_path": "01_raw/partie1_macro/backfill_intl/wdi_pib_nominal_mad.json",
+    "statut": "OK",
+    "notes": "GDP current LCU (MAD)"
+  },
+  {
+    "source_id": "WDI_PIB_REEL",
+    "url": "https://api.worldbank.org/v2/country/MAR/indicator/NY.GDP.MKTP.KD.ZG?format=json&date=2000:2026&per_page=100",
+    "date_acces": "2026-12-28",
+    "status_code": 200,
+    "bytes": 5654,
+    "local_path": "01_raw/partie1_macro/backfill_intl/wdi_pib_reel_croiss.json",
+    "statut": "OK",
+    "notes": "GDP growth annual %"
+  },
+  {
+    "source_id": "WDI_VA_AGRI",
+    "url": "https://api.worldbank.org/v2/country/MAR/indicator/NV.AGR.TOTL.KD.ZG?format=json&date=2000:2026&per_page=100",
+    "date_acces": "2026-12-28",
+    "status_code": 200,
+    "bytes": 6803,
+    "local_path": "01_raw/partie1_macro/backfill_intl/wdi_va_agri_croiss.json",
+    "statut": "OK",
+    "notes": "Agriculture VA growth annual %"
+  },
+  {
+    "source_id": "WDI_FBCF_PCT",
+    "url": "https://api.worldbank.org/v2/country/MAR/indicator/NE.GDI.FTOT.ZS?format=json&date=2000:2026&per_page=100",
+    "date_acces": "2026-12-28",
+    "status_code": 200,
+    "bytes": 6069,
+    "local_path": "01_raw/partie1_macro/backfill_intl/wdi_fbcf_pct_pib.json",
+    "statut": "OK",
+    "notes": "Gross fixed capital formation % GDP"
+  },
+  {
+    "source_id": "WDI_EPARGNE_PCT",
+    "url": "https://api.worldbank.org/v2/country/MAR/indicator/NY.GNS.ICTR.ZS?format=json&date=2000:2026&per_page=100",
+    "date_acces": "2026-12-28",
+    "status_code": 200,
+    "bytes": 5655,
+    "local_path": "01_raw/partie1_macro/backfill_intl/wdi_epargne_pct_pib.json",
+    "statut": "OK",
+    "notes": "Gross savings % GDP"
+  },
+  {
+    "source_id": "IMF_IFS_CPI_M",
+    "url": "https://api.db.nomics.world/v22/series/IMF/IFS/M.MA.PCPI_IX?observations=1",
+    "date_acces": "2026-12-28",
+    "status_code": 200,
+    "bytes": 263403,
+    "local_path": "01_raw/partie1_macro/backfill_intl/imf_ifs_cpi_monthly.json",
+    "statut": "OK",
+    "notes": "IMF IFS monthly CPI index MAR"
+  },
+  {
+    "source_id": "IMF_WEO_DEBT",
+    "url": "https://api.db.nomics.world/v22/series/IMF/WEO:latest/MAR.GGXWDG_NGDP.pcent_gdp?observations=1",
+    "date_acces": "2026-12-28",
+    "status_code": 200,
+    "bytes": 9293,
+    "local_path": "01_raw/partie1_macro/backfill_intl/imf_weo_debt_pct_gdp.json",
+    "statut": "OK",
+    "notes": "IMF WEO GG gross debt % GDP"
+  },
+  {
+    "source_id": "IMF_WEO_BAL",
+    "url": "https://api.db.nomics.world/v22/series/IMF/WEO:latest/MAR.GGXCNL_NGDP.pcent_gdp?observations=1",
+    "date_acces": "2026-12-28",
+    "status_code": 200,
+    "bytes": 9299,
+    "local_path": "01_raw/partie1_macro/backfill_intl/imf_weo_fiscal_bal_pct_gdp.json",
+    "statut": "OK",
+    "notes": "IMF WEO GG net lending/borrowing % GDP"
+  },
+  {
+    "source_id": "BIS_CBPOL_D",
+    "url": "https://api.db.nomics.world/v22/series/BIS/WS_CBPOL/D.MA?observations=1",
+    "date_acces": "2026-12-28",
+    "status_code": 200,
+    "bytes": 316122,
+    "local_path": "01_raw/partie1_macro/backfill_intl/bis_cbpol_daily.json",
+    "statut": "OK",
+    "notes": "BIS Central Bank Policy Rate daily MAR"
+  },
+  {
+    "source_id": "BIS_CBPOL_M",
+    "url": "https://api.db.nomics.world/v22/series/BIS/WS_CBPOL/M.MA?observations=1",
+    "date_acces": "2026-12-28",
+    "status_code": 200,
+    "bytes": 50183,
+    "local_path": "01_raw/partie1_macro/backfill_intl/bis_cbpol_monthly.json",
+    "statut": "OK",
+    "notes": "BIS Central Bank Policy Rate monthly MAR"
+  },
+  {
+    "source_id": "BAM_RA_2000",
+    "url": "https://www.bkam.ma/content/download/17854/145723/rp2000.pdf",
+    "date_acces": "2026-12-28",
+    "status_code": 200,
+    "bytes": 641365,
+    "local_path": "01_raw/partie1_macro/bam/bam_ra_2000.pdf",
+    "statut": "OK",
+    "notes": "Taux directeur 2000"
+  },
+  {
+    "source_id": "BAM_RA_2008",
+    "url": "https://www.bkam.ma/content/download/17898/145919/rp2008.pdf",
+    "date_acces": "2026-12-28",
+    "status_code": 200,
+    "bytes": 3789523,
+    "local_path": "01_raw/partie1_macro/bam/bam_ra_2008.pdf",
+    "statut": "OK",
+    "notes": "FALB 2007-2008"
+  },
+  {
+    "source_id": "BAM_RA_2010",
+    "url": "https://www.bkam.ma/content/download/14798/123793/DERI-RAPPORT%20ANNUEL%202010_fr.pdf",
+    "date_acces": "2026-12-28",
+    "status_code": 200,
+    "bytes": 5126509,
+    "local_path": "01_raw/partie1_macro/bam/bam_ra_2010.pdf",
+    "statut": "OK",
+    "notes": "FALB 2009-2010"
+  },
+  {
+    "source_id": "BAM_RA_2012",
+    "url": "https://www.bkam.ma/content/download/17893/145905/rp2012.pdf",
+    "date_acces": "2026-12-28",
+    "status_code": 200,
+    "bytes": 7981361,
+    "local_path": "01_raw/partie1_macro/bam/bam_ra_2012.pdf",
+    "statut": "OK",
+    "notes": "FALB 2011-2012"
+  },
+  {
+    "source_id": "BAM_RA_2014",
+    "url": "https://www.bkam.ma/content/download/17890/145887/rp2014.pdf",
+    "date_acces": "2026-12-28",
+    "status_code": 200,
+    "bytes": 5676426,
+    "local_path": "01_raw/partie1_macro/bam/bam_ra_2014.pdf",
+    "statut": "OK",
+    "notes": "FALB 2013-2014"
+  },
+  {
+    "source_id": "BAM_RA_2015",
+    "url": "https://www.bkam.ma/content/download/361124/3036813/Rapport+annuel-2015_fr.pdf",
+    "date_acces": "2026-12-28",
+    "status_code": 200,
+    "bytes": 8271466,
+    "local_path": "01_raw/partie1_macro/bam/bam_ra_2015.pdf",
+    "statut": "OK",
+    "notes": "FALB 2014-2015"
+  },
+  {
+    "source_id": "BAM_RA_2016",
+    "url": "https://www.bkam.ma/content/download/531155/5554860/rapport_annuel_2016_fr.pdf",
+    "date_acces": "2026-12-28",
+    "status_code": 200,
+    "bytes": 6620780,
+    "local_path": "01_raw/partie1_macro/bam/bam_ra_2016.pdf",
+    "statut": "OK",
+    "notes": "FALB 2015-2016"
+  },
+  {
+    "source_id": "BAM_RA_2017",
+    "url": "https://www.bkam.ma/content/download/593593/6504644/RA%202017-fr.pdf",
+    "date_acces": "2026-12-28",
+    "status_code": 200,
+    "bytes": 8916745,
+    "local_path": "01_raw/partie1_macro/bam/bam_ra_2017.pdf",
+    "statut": "OK",
+    "notes": "FALB 2016-2017"
+  },
+  {
+    "source_id": "BAM_RA_2018",
+    "url": "https://www.bkam.ma/content/download/667171/7639430/RA_2018_FR.pdf",
+    "date_acces": "2026-12-28",
+    "status_code": 200,
+    "bytes": 10614105,
+    "local_path": "01_raw/partie1_macro/bam/bam_ra_2018.pdf",
+    "statut": "OK",
+    "notes": "FALB 2017-2018"
+  },
+  {
+    "source_id": "BAM_RA_2019",
+    "url": "https://www.bkam.ma/content/download/711070/8207241/BAM-RA19-Fr.pdf",
+    "date_acces": "2026-12-28",
+    "status_code": 200,
+    "bytes": 3586040,
+    "local_path": "01_raw/partie1_macro/bam/bam_ra_2019.pdf",
+    "statut": "OK",
+    "notes": "FALB 2018-2019"
+  },
+  {
+    "source_id": "BAM_RA_2020",
+    "url": "https://www.bkam.ma/content/download/739779/8421328/BAM-RA20-Fr.pdf",
+    "date_acces": "2026-12-28",
+    "status_code": 200,
+    "bytes": 11551191,
+    "local_path": "01_raw/partie1_macro/bam/bam_ra_2020.pdf",
+    "statut": "OK",
+    "notes": "FALB 2019-2020"
+  },
+  {
+    "source_id": "BAM_RA_2021",
+    "url": "https://www.bkam.ma/content/download/765668/8601021/RA-2021-FR.pdf",
+    "date_acces": "2026-12-28",
+    "status_code": 200,
+    "bytes": 14831368,
+    "local_path": "01_raw/partie1_macro/bam/bam_ra_2021.pdf",
+    "statut": "OK",
+    "notes": "FALB 2020-2021"
+  },
+  {
+    "source_id": "BAM_RA_2022",
+    "url": "https://www.bkam.ma/content/download/788536/8758333/RA-2022-FR.pdf",
+    "date_acces": "2026-12-28",
+    "status_code": 200,
+    "bytes": 9174919,
+    "local_path": "01_raw/partie1_macro/bam/bam_ra_2022.pdf",
+    "statut": "OK",
+    "notes": "FALB 2021-2022"
+  },
+  {
+    "source_id": "BAM_RA_2023",
+    "url": "https://www.bkam.ma/content/download/809663/8903269/RAPPORT%20FR%20_23.pdf",
+    "date_acces": "2026-12-28",
+    "status_code": 200,
+    "bytes": 18275532,
+    "local_path": "01_raw/partie1_macro/bam/bam_ra_2023.pdf",
+    "statut": "OK",
+    "notes": "FALB 2022-2023"
+  },
+  {
+    "source_id": "BAM_RA_2024",
+    "url": "https://www.bkam.ma/content/download/829011/9037410/Rapport%2024%20FR.pdf",
+    "date_acces": "2026-12-28",
+    "status_code": 200,
+    "bytes": 10007595,
+    "local_path": "01_raw/partie1_macro/bam/bam_ra_2024.pdf",
+    "statut": "OK",
+    "notes": "FALB 2023-2024"
+  },
+  {
+    "source_id": "BAM_RA_2025",
+    "url": "https://www.bkam.ma/content/download/847720/9164323/RAPPORT%20FR%2025.pdf",
+    "date_acces": "2026-12-28",
+    "status_code": 200,
+    "bytes": 9026188,
+    "local_path": "01_raw/partie1_macro/bam/bam_ra_2025.pdf",
+    "statut": "OK",
+    "notes": "FALB 2024-2025"
+  }
+]

@@ -1,15 +1,16 @@
-# Audit Qualité & Couverture — Sprint 1A (Partie 1 : Macroéconomie, Politique Monétaire & Marchés)
+# Audit Qualité & Couverture — Sprint 1A / 1A-FIX / 1A-bis (Partie 1 : Macroéconomie, Politique Monétaire & Marchés)
 
 **Date d'audit** : 2026-12-28
-**Périmètre** : 5 tables CSV nettoyées dans `02_clean/partie1_macro/` (`UTF-8`, séparateur `,`, valeurs manquantes `NA`).
-**Sources** : Bank Al-Maghrib (`bkam.ma`), HCP (`data.gov.ma` & `hcp.ma`), MEF/DTFE (`finances.gov.ma`).
+**Périmètre** : 6 tables CSV nettoyées dans `02_clean/partie1_macro/` (`UTF-8`, séparateur `,`, valeurs manquantes `NA`).
+**Sources** : Bank Al-Maghrib (`bkam.ma`, Rapports annuels 2000–2025), HCP (`data.gov.ma` & `hcp.ma`), MEF/DTFE (`finances.gov.ma`), Banque Mondiale WDI, FMI WEO/IFS & BRI (via DBnomics).
 
 ## 1. Contrôles de cohérence et d'intégrité
 
-- `macro_annuel.csv` : 27 lignes, 32 colonnes, doublons sur `annee` = **0**
+- `macro_annuel.csv` : 27 lignes, 40 colonnes, doublons sur `annee` = **0**
 - `macro_trimestriel.csv` : 79 lignes, 35 colonnes, doublons sur `trimestre` = **0**
-- `monetaire_mensuel.csv` : 324 lignes, 32 colonnes, doublons sur `date` = **0**
-- `taux_marches.csv` : 324 lignes, 31 colonnes, doublons sur `date` = **0**
+- `monetaire_mensuel.csv` : 324 lignes, 33 colonnes, doublons sur `date` = **0**
+- `taux_marches.csv` : 324 lignes, 32 colonnes, doublons sur `date` = **0**
+- `falb_annuel.csv` : 19 lignes, 14 colonnes, doublons sur `annee` = **0**
 - `projections_officielles.csv` : 53 lignes, 10 colonnes (format long multi-institutions)
 - **Crédit par objet vs Total (2026-10-31)** : les 5 objets majeurs + CES couvrent **85.5%** du total (1,323,611 MDH ; écart = créances diverses à caractère financier/affacturage).
 - **Crédit par secteur vs Total (2026-10-31)** : SNF pub + SNF priv + Ménages + ASF couvrent **94.1%** du total (écart = administrations locales + ISBLSM).
@@ -49,8 +50,16 @@
 | `macro_annuel.csv` | `dette_tresor_interieure_mdh` | 2007 | 2025 | 19 | 8 | MEF/DTFE (2007-2022 xls) + BAM RPM T4 2026 Tab 4.4 (2023-2025) |
 | `macro_annuel.csv` | `dette_tresor_exterieure_mdh` | 2007 | 2025 | 19 | 8 | MEF/DTFE (2007-2022 xls) + BAM RPM T4 2026 Tab 4.4 (2023-2025) |
 | `macro_annuel.csv` | `dette_tresor_pct_pib_b2014` | 2014 | 2025 | 12 | 15 | MEF/DTFE (2007-2022 xls) + BAM RPM T4 2026 Tab 4.4 (2023-2025) |
-| `macro_annuel.csv` | `solde_budgetaire_mdh` | 2009 | 2024 | 16 | 11 | MEF (finances-publiques.xls 2009-2024) + RPM T4 2026/HCP BEE 2027 (2025) |
+| `macro_annuel.csv` | `solde_budgetaire_mdh` | 2009 | 2025 | 17 | 10 | MEF (finances-publiques.xls 2009-2024) + RPM T4 2026/HCP BEE 2027 (2025) |
 | `macro_annuel.csv` | `solde_budgetaire_pct_pib` | 2009 | 2025 | 17 | 10 | MEF (finances-publiques.xls 2009-2024) + RPM T4 2026/HCP BEE 2027 (2025) |
+| `macro_annuel.csv` | `ipc_ga_wdi_pct` | 2000 | 2025 | 26 | 1 | Banque Mondiale WDI API v2 (MAR, 2000-2025, complément dédié *_wdi) |
+| `macro_annuel.csv` | `pib_nominal_wdi_mdh` | 2000 | 2025 | 26 | 1 | Banque Mondiale WDI API v2 (MAR, 2000-2025, complément dédié *_wdi) |
+| `macro_annuel.csv` | `pib_reel_croiss_wdi_pct` | 2000 | 2025 | 26 | 1 | Banque Mondiale WDI API v2 (MAR, 2000-2025, complément dédié *_wdi) |
+| `macro_annuel.csv` | `va_agricole_croiss_wdi_pct` | 2000 | 2025 | 26 | 1 | Banque Mondiale WDI API v2 (MAR, 2000-2025, complément dédié *_wdi) |
+| `macro_annuel.csv` | `fbcf_pct_pib_wdi` | 2000 | 2025 | 26 | 1 | Banque Mondiale WDI API v2 (MAR, 2000-2025, complément dédié *_wdi) |
+| `macro_annuel.csv` | `epargne_pct_pib_wdi` | 2000 | 2025 | 26 | 1 | Banque Mondiale WDI API v2 (MAR, 2000-2025, complément dédié *_wdi) |
+| `macro_annuel.csv` | `dette_publique_pct_pib_imf` | 2000 | 2025 | 26 | 1 | FMI WEO via DBnomics (MAR, GG % PIB, 2000-2025 hors proj. >2025) |
+| `macro_annuel.csv` | `solde_budgetaire_pct_pib_imf` | 2000 | 2025 | 26 | 1 | FMI WEO via DBnomics (MAR, GG % PIB, 2000-2025 hors proj. >2025) |
 | `macro_annuel.csv` | `bdt_adj_propose_annuel_mdh` | 2024 | 2026 | 3 | 24 | BAM (blockcsv adjudications BDT 2024-2026) |
 | `macro_annuel.csv` | `bdt_adj_levees_brutes_annuel_mdh` | 2024 | 2026 | 3 | 24 | BAM (blockcsv adjudications BDT 2024-2026) |
 | `macro_annuel.csv` | `bdt_adj_taux_couverture_annuel_x` | 2024 | 2026 | 3 | 24 | BAM (blockcsv adjudications BDT 2024-2026) |
@@ -118,8 +127,10 @@
 | `monetaire_mensuel.csv` | `ipc_ga_hcp_calc_pct` | 2018-01-31 | 2026-08-31 | 104 | 220 | HCP IPC Base 100 2017 (glissement annuel calculé depuis i_i4166) |
 | `monetaire_mensuel.csv` | `ipc_ga_pct` | 2018-01-31 | 2026-11-30 | 105 | 219 | BAM (inflation et inflation sous-jacente) |
 | `monetaire_mensuel.csv` | `inflation_sous_jacente_ga_pct` | 2018-01-31 | 2026-11-30 | 107 | 217 | BAM (inflation et inflation sous-jacente) |
+| `monetaire_mensuel.csv` | `ipc_ga_hist_mensuel_pct` | 2000-01-31 | 2025-06-30 | 306 | 18 | FMI IFS via DBnomics (M.MA.PCPI_IX, GA calculé 2000-01..2025-06) |
 | `taux_marches.csv` | `taux_directeur_pct` | 2006-12-31 | 2026-12-31 | 241 | 83 | BAM (Historique décisions politique monétaire) |
 | `taux_marches.csv` | `reserve_obligatoire_pct` | 2006-12-31 | 2026-12-31 | 241 | 83 | BAM (Historique décisions politique monétaire) |
+| `taux_marches.csv` | `taux_directeur_long_pct` | 2000-01-31 | 2026-12-31 | 324 | 0 | BAM RA 2000 (2000) + BIS WS_CBPOL D.MA (2001-2006-11) + BAM officiel (dès 2006-12) |
 | `taux_marches.csv` | `tmp_interbancaire_moy_pct` | 2001-01-31 | 2026-12-31 | 312 | 12 | BAM (Marché monétaire interbancaire quotidien) |
 | `taux_marches.csv` | `tmp_interbancaire_eom_pct` | 2001-01-31 | 2026-12-31 | 312 | 12 | BAM (Marché monétaire interbancaire quotidien) |
 | `taux_marches.csv` | `monia_moy_pct` | 2020-01-31 | 2026-12-31 | 84 | 240 | BAM (Indice MONIA quotidien) |
@@ -148,6 +159,18 @@
 | `taux_marches.csv` | `bdt_adj_propose_mdh` | 2024-01-31 | 2026-12-31 | 36 | 288 | BAM (Adjudications BDT hebdo, lundis 2024-2026) |
 | `taux_marches.csv` | `bdt_adj_adjuge_mdh` | 2024-01-31 | 2026-12-31 | 36 | 288 | BAM (Adjudications BDT hebdo, lundis 2024-2026) |
 | `taux_marches.csv` | `bdt_adj_taux_couverture_x` | 2024-01-31 | 2026-12-31 | 36 | 288 | BAM (Adjudications BDT hebdo, lundis 2024-2026) |
+| `falb_annuel.csv` | `besoin_liquidite_moy_mdh` | 2007 | 2025 | 19 | 0 | BAM Rapports annuels 2008-2025 (Tab A7.3 / XI-1 / A8.3 & prose Ch. 2.2/1.9) |
+| `falb_annuel.csv` | `pslb_moy_mdh` | 2007 | 2025 | 17 | 2 | BAM Rapports annuels 2008-2025 (Tab A7.3 / XI-1 / A8.3 & prose Ch. 2.2/1.9) |
+| `falb_annuel.csv` | `reserves_obligatoires_moy_mdh` | 2008 | 2025 | 13 | 6 | BAM Rapports annuels 2008-2025 (Tab A7.3 / XI-1 / A8.3 & prose Ch. 2.2/1.9) |
+| `falb_annuel.csv` | `effet_circulation_fiduciaire_mdh` | 2008 | 2025 | 14 | 5 | BAM Rapports annuels 2008-2025 (Tab A7.3 / XI-1 / A8.3 & prose Ch. 2.2/1.9) |
+| `falb_annuel.csv` | `effet_aor_mdh` | 2008 | 2025 | 15 | 4 | BAM Rapports annuels 2008-2025 (Tab A7.3 / XI-1 / A8.3 & prose Ch. 2.2/1.9) |
+| `falb_annuel.csv` | `effet_tresor_mdh` | 2008 | 2025 | 15 | 4 | BAM Rapports annuels 2008-2025 (Tab A7.3 / XI-1 / A8.3 & prose Ch. 2.2/1.9) |
+| `falb_annuel.csv` | `effet_autres_facteurs_mdh` | 2008 | 2025 | 15 | 4 | BAM Rapports annuels 2008-2025 (Tab A7.3 / XI-1 / A8.3 & prose Ch. 2.2/1.9) |
+| `falb_annuel.csv` | `delta_pslb_dec_dec_mdh` | 2008 | 2025 | 15 | 4 | BAM Rapports annuels 2008-2025 (Tab A7.3 / XI-1 / A8.3 & prose Ch. 2.2/1.9) |
+| `falb_annuel.csv` | `interventions_bam_moy_mdh` | 2008 | 2025 | 17 | 2 | BAM Rapports annuels 2008-2025 (Tab A7.3 / XI-1 / A8.3 & prose Ch. 2.2/1.9) |
+| `falb_annuel.csv` | `source_doc` | 2007 | 2025 | 19 | 0 | BAM Rapports annuels 2008-2025 (Tab A7.3 / XI-1 / A8.3 & prose Ch. 2.2/1.9) |
+| `falb_annuel.csv` | `page_source` | 2007 | 2025 | 19 | 0 | BAM Rapports annuels 2008-2025 (Tab A7.3 / XI-1 / A8.3 & prose Ch. 2.2/1.9) |
+| `falb_annuel.csv` | `notes` | 2007 | 2025 | 19 | 0 | BAM Rapports annuels 2008-2025 (Tab A7.3 / XI-1 / A8.3 & prose Ch. 2.2/1.9) |
 | `projections_officielles.csv` | `valeur (par institution/année)` | 2026 | 2028 | 50 | 3 | BAM RPM T4 2026 / HCP BEE 2027 / MEF PLF 2027 |
 
 ## 3. Ruptures méthodologiques et changements de base documentés
@@ -164,23 +187,25 @@
 10. **Définition du taux d'investissement Base 2014** — Deux colonnes distinctes sont fournies dans `macro_annuel.csv` : `taux_investissement_fbcf_b2014_pct` (`FBCF / PIB`, strictement hors stocks) et `taux_investissement_fbc_b2014_pct` (`(FBCF + variation de stocks + objets de valeur) / PIB`, convention HCP BEE 2027).
 11. **Projections d'inflation non comparables entre institutions** — BAM publie l'IPC et l'inflation sous-jacente ; HCP (BEE 2027) publie l'indice implicite du PIB (déflateur) ; MEF (REBCMT) publie le prix de consommation des ménages en comptabilité nationale. Chaque indicateur est libellé distinctement dans `projections_officielles.csv`.
 12. **Interventions BAM & reprises de liquidité (`blockcsv/14410`)** — Vérification brute sur 7 881 jours (2005–2026) : les colonnes `Reprises de Liquidité à 7 jours` et `Facilités de dépôts à 24h` ne contiennent aucune valeur numérique non-`-` (`0.000` sur les mois actifs, `NA` sur les 31 mois de surliquidité 2005–2007 entièrement `-`).
+13. **Compléments historiques internationaux Sprint 1A-bis (`*_wdi`, `*_imf`, `ipc_ga_hist_mensuel_pct`, `taux_directeur_long_pct`)** — Aucune colonne primaire BAM ou HCP Base 2014 n'est modifiée ou écrasée. Les séries WDI (`2000–2025`, `NY.GDP.MKTP.CN` converti en MDH) et FMI WEO (`2000–2025`, hors projections `2026–2030`, périmètre *General Government* vs Administration Centrale DTFE/MEF) sont stockées dans des colonnes dédiées. L'IPC mensuel FMI IFS (`M.MA.PCPI_IX`) couvre `2000-01` à `2025-06`. Le taux directeur long `taux_directeur_long_pct` raccorde `2000` (5,00%, RA 2000 p.79/173), `2001-01..2006-11` (BIS `WS_CBPOL D.MA`) et `2006-12..2026-12` (copie exacte BAM).
+14. **Convention unifiée & normalisation `PNT` dans `falb_annuel.csv` (`2007–2025`)** — Tous les effets annuels sont en impact sur la liquidité bancaire (`> 0` expansif, `< 0` restrictif), soit `effet_cf = -(CF_dec_N - CF_dec_N-1)` et `effet_cf + effet_aor + effet_tresor + effet_autres == delta_pslb_dec_dec_mdh`. **Anomalies sources BAM PDF identifiées et documentées** : (a) dans les `RA 2024` et `RA 2025` (Tab. A7.3), `PNT` est affiché avec le signe opposé à `2008–2023` (normalisé par `-PNT` pour vérifier l'identité à ≤ 1 MDH sur chaque mois) ; (b) dans `RA 2016 p.272`, `Déc-15 (-66)` est dupliqué en `Janv-16`, décalant `Billets et Monnaies` d'une colonne et tronquant `Déc-16` (`effet_circulation_fiduciaire_mdh` laissé `NA` pour 2016, sans imputation) ; (c) dans `RA 2018 p.263`, `Juil-18` imprime `-64 484` au lieu de `-63 784` (`PSLB - RO`) ; (d) dans `RA 2012 p.276`, écarts source de `+83 MDH` (Mai-12) et `-39 MDH` (Juin-12).
 
 ## 4. Séries manquantes, partielles ou bloquées (et pistes de complétion)
 
 | Série / Source | Statut | Cause exacte | Piste de complétion |
 |---|---|---|---|
-| **Facteurs Autonomes de Liquidité Bancaire (FALB) mensuels** (`bkam.ma`) | `ABSENT_CSV` | La page HTML officielle FALB de BAM ne propose aucun fichier CSV/XLSX téléchargeable (0 lien détecté). | Extraction annuelle/trimestrielle depuis les Rapports annuels BAM (2005–2025) si nécessaire en Sprint 1B. |
+| **Facteurs Autonomes de Liquidité Bancaire (FALB) mensuels** (`bkam.ma`) | `PARTIEL_RESOLU` | Pas de CSV mensuel sur `bkam.ma`, mais **série annuelle 2007–2025** extraite proprement dans `falb_annuel.csv` (11 années en niveaux complets, 4 années en variations Tab A7.3, 4 années en moyennes prose ; `effet_cf` `NA` en 2016 pour coquille PDF BAM). | Couverture annuelle suffisante pour l'analyse structurelle Sprint 1B. |
 | **Prévision chiffrée du besoin de liquidité 2026–2028** (BAM) | `NA` | Non publiée dans le texte/tableaux du RPM T4 2026 (seul le réalisé oct.–nov. 2026 de 136,2 MMDH figure p. 31). | À suivre dans les prochaines éditions du RPM / conférence de presse BAM. |
-| **AMMC OPCVM hebdomadaire & indicateurs mensuels** (`ammc.ma`) | `BLOQUE_TEMP` | Timeout TCP récurrent (`ConnectTimeoutError` sur port 443) lors des 2 tentatives de téléchargement. | Non bloquant : les séries mensuelles officielles OPCVM monétaires (T05) et obligations (T26) sont complètes via BAM. Retenter le contrôle croisé AMMC ultérieurement. |
-| **Dette du Trésor trimestrielle DTFE post-2022T4** | `PARTIEL` | Le fichier Excel `dette-tresor-trimestriel.xls` publié par le MEF arrête l'encours à `2022T4` (colonne `2023T4` vide sur les lignes d'encours). | Annuels 2023–2025 complétés dans `macro_annuel.csv` via BAM RPM T4 2026 Tab. 4.4 (source MEF/DTFE). Bulletins trimestriels PDF DTFE à parser si fréquence trimestrielle post-2022 requise. |
-| **Solde budgétaire 2025 en MDH** (MEF) | `PARTIEL` | `finances-publiques.xls` s'arrête à 2024 et les URL devinées `SCRT_Decembre-2025.pdf` ont renvoyé HTTP 404. | Le ratio 2025 (`-3,5%` du PIB) est intégré depuis BAM RPM T4 2026 p. 63 & HCP BEE 2027 p. 45. SCRT nov. 2026 téléchargée pour suivi infra-annuel 2026. |
-| **Adjudications BDT pré-2024** (`bkam.ma`) | `PARTIEL` | L'endpoint `blockcsv/1776` requiert une date exacte de règlement (`date=DD/MM/YYYY`) et n'offre pas d'export de plage ; collecte ciblée sur les lundis 2024–2026. | Étendre la boucle aux lundis 2005–2023 si l'historique long des taux de couverture adjudications est requis en Sprint 1B. |
-| **Taux directeur & réserve obligatoire pré-déc. 2006** | `PARTIEL` | Le tableau HTML `Historique-des-decisions` sur `bkam.ma` débute le `19/12/2006`. | Compléter ponctuellement 2000–2006 depuis les anciens Rapports annuels BAM si requis. |
-| **Taux moyens pondérés DAT pré-sept. 2013** | `PARTIEL` | Le flux `blockcsv/643786` de BAM remonte jusqu'à septembre 2013 uniquement. | Consulter les archives BAM (revues/rapports annuels) si historique 2000–2013 requis. |
-| **IPC mensuel Base 2006 (pré-2017)** | `ABSENT_CKAN` | Seul l'IPC Base 100 = 2017 (`i_i4166`) est disponible sur `data.gov.ma` (depuis janv. 2017). | Rechercher d'éventuelles archives Base 2006 sur `hcp.ma` en cas de besoin de rétropolation séparée. |
+| **AMMC OPCVM hebdomadaire & indicateurs mensuels** (`ammc.ma`) | `BLOQUE_TEMP` | Timeout TCP récurrent (`ConnectTimeoutError` sur port 443) lors des 2 tentatives de téléchargement. | Non bloquant : les séries mensuelles officielles OPCVM monétaires (T05) et obligations (T26) sont complètes via BAM. |
+| **Dette du Trésor trimestrielle DTFE post-2022T4** | `PARTIEL` | `dette-tresor-trimestriel.xls` arrête l'encours à `2022T4`. | Annuels 2023–2025 complétés (BAM RPM T4 2026 Tab. 4.4) + série longue FMI WEO `2000–2025` (`dette_publique_pct_pib_imf`). |
+| **Solde budgétaire 2025 en MDH** (MEF) | `RESOLU` | `finances-publiques.xls` s'arrête à 2024 et `SCRT_Decembre-2025.pdf` a renvoyé 404. | Complété via **MEF REBCMT PLF 2027 p.24 Tab. 11** (`-60 501 MDH`, base SCRT DTFE, soit `-3,52%` du PIB 2025) + série longue FMI WEO `2000–2025`. |
+| **Adjudications BDT pré-2024** (`bkam.ma`) | `PARTIEL` | L'endpoint `blockcsv/1776` requiert une date exacte de règlement (`date=DD/MM/YYYY`) ; collecte ciblée sur 2024–2026. | Étendre la boucle si l'historique long des taux de couverture adjudications est requis. |
+| **Taux directeur & réserve obligatoire pré-déc. 2006** | `RESOLU_TD` | Le tableau HTML `bkam.ma` débute le `19/12/2006`. | `taux_directeur_long_pct` complété **2000-01..2006-11** (BAM RA 2000 + BIS `WS_CBPOL D.MA`). Réserve obligatoire pré-2006 non backfilée. |
+| **Taux moyens pondérés DAT pré-sept. 2013** | `PARTIEL` | Le flux `blockcsv/643786` de BAM remonte jusqu'à septembre 2013 uniquement. | Consulter les archives BAM si historique 2000–2013 requis. |
+| **IPC mensuel pré-2017** | `RESOLU_IFS` | Seul l'IPC HCP Base 2017 (`i_i4166`) est disponible sur `data.gov.ma` depuis janv. 2017. | Complété en colonne dédiée `ipc_ga_hist_mensuel_pct` (`2000-01..2025-06`) via **FMI IFS `M.MA.PCPI_IX`** (et annuel `ipc_ga_wdi_pct` `2000–2025`). |
 | **Courbe secondaire BDT 2000–2002** | `NA` | Aucune publication retournée avant 2003 sur l'endpoint `blockcsv/2340` de BAM. | `NA` conservé conformément aux règles strictes. |
-| **Comptes nationaux annuels Base 2007 (2000–2006)** | `ABSENT_CKAN` | Les fichiers Base 2007 disponibles sur `data.gov.ma` débutent en 2007. | `NA` conservé (aucun mélange avec Base 1998). |
+| **Comptes nationaux annuels 2000–2006** | `RESOLU_WDI` | Les fichiers HCP Base 2007 (`data.gov.ma`) débutent en 2007. | Complétés `2000–2025` en colonnes dédiées `*_wdi` (Banque Mondiale WDI, sans mélange avec HCP Base 2014). |
 
-## 5. Verdict Sprint 1A
+## 5. Verdict Sprint 1A / 1A-FIX / 1A-bis
 
-La base de données propre de la Partie 1 est constituée, traçable, vérifiée et prête pour la validation avant lancement des calculs économétriques, indicateurs dérivés et graphiques du **Sprint 1B**.
+La base de données propre de la Partie 1 (6 tables CSV, couverture `2000–2026` enrichie et recoupée) est constituée, traçable, auditée et prête pour le lancement du **Sprint 1B**.

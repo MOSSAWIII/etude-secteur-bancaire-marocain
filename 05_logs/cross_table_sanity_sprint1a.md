@@ -1,10 +1,10 @@
 # Sanity Checks Mathématiques Croisés v2 — Sprint 1A (6 tables)
 
-**Date** : 2026-12-28 | **Commit de référence** : `4cb5fc6`
+**Date** : 2026-12-28 | **Commit de référence** : `73df423`
 **Script** : `03_scripts/partie1_macro/06_cross_table_sanity_checks.py` (v2 — lecture seule stricte)
-**Gate** : **`GREEN`** | **PASS : 9** | **HARD_FAIL : 0** | **SOFT_WARN : 2** | **ECONOMIC_SIGNAL : 9** | Total : **20** contrôles
+**Gate** : **`GREEN`** | **PASS : 12** | **HARD_FAIL : 0** | **SOFT_WARN : 3** | **ECONOMIC_SIGNAL : 10** | Total : **25** contrôles
 
-## Tableau synthétique des 20 contrôles
+## Tableau synthétique des 25 contrôles
 
 | ID | Famille | Test | Statut | Synthèse chiffrée |
 |---|---|---|---|---|
@@ -28,6 +28,11 @@
 | `T18` | F6 | Identité interne FALB (PSLB − RO == Besoin) | **SOFT_WARN** | n=16 ans ; écart max=100.0 MDH (2013) ; 2 >5 MDH, 0 >100 MDH |
 | `T19` | F6 | Cohérence d'échelle & position extérieure | **ECONOMIC_SIGNAL** | Vitesse∈[0.78,1.43], Créd/PIB∈[40.4%,83.3%], LTD∈[75.2%,107.7%], 1 saut(s) AEN−AOR |
 | `T20` | F6 | Recalcul exact IPC HCP (`i_i4166`) | **PASS** | n=104 mois ; écart max=0.000050 pt ; violations=0 |
+| `T21` | F6 | Encadrement sectoriel taux débiteurs | **SOFT_WARN** | Global∈[Part.,ENF] : 20 (0 v.) ; ENF≤TPME : 20 (0 v.) ; ENF_tot<GE_priv : 2 SOFT_WARN (périmètre EEP) |
+| `T22` | F6 | Agrégation mensuelle → annuelle adj. BDT | **PASS** | 2024–2026 : écart max proposé=0.0000%, adjugé=0.0000%, couv=0.000023x |
+| `T23` | F6 | Identités internes comptes nationaux | **PASS** | DI>PIB (0 v.), FBCF<DI (0 v.), RNBD>PIB (0 v.) ; épargne/PIB err max ann=0.00004 pt, trim=0.00005 pt |
+| `T24` | F6 | Alignement BDT obs_date & moy vs EOM | **ECONOMIC_SIGNAL** | BDT n=275 (0 décalage mois, délai max=6j) ; TMP>0.5pt=15, MONIA>0.5pt=1 |
+| `T25` | F6 | Cohérence interne projections_officielles | **PASS** | 6 couples (institution, année) vérifiés ; 0 violation(s) |
 
 ## 1. Identités monétaires & pont `monetaire_mensuel` ↔ `falb_annuel` ↔ `taux_marches`
 
@@ -185,6 +190,42 @@
 
 ### 6.6 [T20] Recalcul exact de l'IPC HCP Base 2017 — **PASS**
 - Mois vérifiés : **104** | Écart abs. : min=0.000000 pt, méd=0.000028 pt, max=0.000050 pt | Violations `> 0,001 pt` : **0**.
+
+### 6.7 [T21] Encadrement sectoriel des taux débiteurs (`macro_trimestriel.csv`) — **SOFT_WARN**
+- `min(Part., ENF) − 0,05 ≤ Global ≤ max(Part., ENF) + 0,05` (`n=20`) : **0** violation(s) (`HARD_FAIL` si > 0).
+- `ENF ≤ TPME + 0,05` (`2021-Q4..2026-Q3`, `n=20`) : **0** violation(s) (`HARD_FAIL` si > 0).
+- `ENF_total < GE_privées − 0,05` (`n=20`) : **2** occurrence(s) (`SOFT_WARN` de périmètre institutionnel).
+  - Occurrences : `2024-Q4` (GE_priv=5.08, ENF_tot=5.00, TPME_priv=5.70), `2025-Q1` (GE_priv=4.96, ENF_tot=4.84, TPME_priv=5.61)
+  - Preuve brute `bam_tdb_t4_2025.pdf` : `ENF` regroupe **publiques + privées** (EEP empruntant sous le taux des GE privées), tandis que `GE` et `TPME` décomposent uniquement **ENF privées** (`T4-2024 : ENF privées = 5,26% ∈ [5,08 ; 5,70]` ; `T1-2025 : ENF privées = 5,17% ∈ [4,96 ; 5,61]`).
+
+### 6.8 [T22] Agrégation mensuelle → annuelle des adjudications BDT (`2024–2026`) — **PASS**
+
+| Année | Σ mens. proposé | Annuel proposé (écart) | Σ mens. adjugé | Annuel adjugé (écart) | Ratio agrégé | Couv. stockée (écart) |
+|---:|---:|---:|---:|---:|---:|---:|
+| 2024 | 263,858 | 263,858 (0.0000%) | 103,776 | 103,776 (0.0000%) | 2.5426x | 2.5426x (0.000023) |
+| 2025 | 311,373 | 311,373 (0.0000%) | 131,977 | 131,977 (0.0000%) | 2.3593x | 2.3593x (0.000003) |
+| 2026 | 310,803 | 310,803 (0.0000%) | 104,980 | 104,980 (0.0000%) | 2.9606x | 2.9606x (0.000004) |
+
+### 6.9 [T23] Identités internes des comptes nationaux (Base 2014) — **PASS**
+- Annuel `2014–2025` (`n=12`) : `DI > PIB` (**0** viol.), `FBCF < DI` (**0** viol.)
+- Trimestriel `2014-Q1..2026-Q2` (`n=50`) : `RNBD > PIB` (**0** viol.)
+- Formule `taux_epargne_b2014_pct` : vs `ENB/PIB*100` (annuel max = **0.000042 pt**, trim. max = **0.000047 pt**) ; vs `ENB/RNBD*100` (trim. max = **2.113 pt** — confirme dénominateur = **PIB**).
+
+### 6.10 [T24] Alignement temporel `bdt_curve_obs_date` & écarts `moy` vs `eom` (`taux_marches.csv`) — **ECONOMIC_SIGNAL**
+- `bdt_curve_obs_date` même `YYYY-MM` que `date` (`n=275` mois) : **0** décalage(s) | délai `(EOM − obs_date)` : min=0 j, méd=0 j, max=6 j
+- `|TMP_moy − TMP_eom|` (`n=312`) : min=0.000 pt, méd=0.027 pt, max=1.855 pt | `> 0,50 pt` : **15** mois (`2001-02-28` (0.73), `2001-03-31` (0.65), `2001-06-30` (1.17), `2001-07-31` (1.85), `2001-08-31` (1.24), `2001-10-31` (0.61), `2002-03-31` (1.26), `2002-04-30` (0.57) (+7))
+- `|MONIA_moy − MONIA_eom|` (`n=84`) : min=0.001 pt, méd=0.026 pt, max=0.508 pt | `> 0,50 pt` : **1** mois
+
+### 6.11 [T25] Cohérence interne `projections_officielles.csv` (`PIB ∈ [min(agri, non-agri)−1 ; max(...)+1]`) — **PASS**
+
+| Institution | Année | PIB réel | VA agri | PIB non-agri | Bande tolérée | Statut |
+|---|---:|---:|---:|---:|---:|---|
+| BAM | 2026 | 4.30% | 18.50% | 2.70% | [1.70 ; 19.50] | **PASS** |
+| BAM | 2027 | 3.00% | -9.00% | 4.40% | [-10.00 ; 5.40] | **PASS** |
+| BAM | 2028 | 4.40% | 3.00% | 4.50% | [2.00 ; 5.50] | **PASS** |
+| HCP | 2026 | 4.80% | 19.10% | 3.30% | [2.30 ; 20.10] | **PASS** |
+| HCP | 2027 | 3.00% | -6.80% | 4.20% | [-7.80 ; 5.20] | **PASS** |
+| MEF | 2027 | 3.70% | 0.50% | 4.00% | [-0.50 ; 5.00] | **PASS** |
 
 ## 7. Contrôle de non-régression (`git show HEAD:02_clean/partie1_macro/*.csv`)
 

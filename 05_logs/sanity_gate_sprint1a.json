@@ -1,14 +1,14 @@
 {
   "date": "2026-12-28",
-  "git_commit": "4cb5fc6",
+  "git_commit": "73df423",
   "gate_status": "GREEN",
   "counts": {
-    "PASS": 9,
+    "PASS": 12,
     "HARD_FAIL": 0,
-    "SOFT_WARN": 2,
-    "ECONOMIC_SIGNAL": 9
+    "SOFT_WARN": 3,
+    "ECONOMIC_SIGNAL": 10
   },
-  "total_tests": 20,
+  "total_tests": 25,
   "git_snapshot_status": "PASS",
   "git_snapshot_diff": [
     {
@@ -194,6 +194,41 @@
       "test": "Recalcul exact IPC HCP (`i_i4166`)",
       "statut": "PASS",
       "synthese": "n=104 mois ; écart max=0.000050 pt ; violations=0"
+    },
+    {
+      "id": "T21",
+      "famille": "F6",
+      "test": "Encadrement sectoriel taux débiteurs",
+      "statut": "SOFT_WARN",
+      "synthese": "Global∈[Part.,ENF] : 20 (0 v.) ; ENF≤TPME : 20 (0 v.) ; ENF_tot<GE_priv : 2 SOFT_WARN (périmètre EEP)"
+    },
+    {
+      "id": "T22",
+      "famille": "F6",
+      "test": "Agrégation mensuelle → annuelle adj. BDT",
+      "statut": "PASS",
+      "synthese": "2024–2026 : écart max proposé=0.0000%, adjugé=0.0000%, couv=0.000023x"
+    },
+    {
+      "id": "T23",
+      "famille": "F6",
+      "test": "Identités internes comptes nationaux",
+      "statut": "PASS",
+      "synthese": "DI>PIB (0 v.), FBCF<DI (0 v.), RNBD>PIB (0 v.) ; épargne/PIB err max ann=0.00004 pt, trim=0.00005 pt"
+    },
+    {
+      "id": "T24",
+      "famille": "F6",
+      "test": "Alignement BDT obs_date & moy vs EOM",
+      "statut": "ECONOMIC_SIGNAL",
+      "synthese": "BDT n=275 (0 décalage mois, délai max=6j) ; TMP>0.5pt=15, MONIA>0.5pt=1"
+    },
+    {
+      "id": "T25",
+      "famille": "F6",
+      "test": "Cohérence interne projections_officielles",
+      "statut": "PASS",
+      "synthese": "6 couples (institution, année) vérifiés ; 0 violation(s)"
     }
   ]
 }

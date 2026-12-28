@@ -624,6 +624,135 @@ def main() -> int:
     f6.append(f"### 6.6 [T20] Recalcul exact de l'IPC HCP Base 2017 — **{st_t20}**")
     f6.append(f"- Mois vérifiés : **{len(ipc_cmp)}** | Écart abs. : {stats_str(ipc_err, ' pt', 6)} | Violations `> 0,001 pt` : **{ipc_viol}**.")
     f6.append("")
+
+    # T21 — Encadrement sectoriel des taux débiteurs (macro_trimestriel.csv)
+    t21_hi_viol, t21_lo_scope, t21_v2 = [], [], []
+    sub_e = qt[["taux_deb_ge_m2018_pct", "taux_deb_enf_m2018_pct", "taux_deb_tpme_m2018_pct"]].loc["2021-Q4":"2026-Q3"].dropna()
+    for qk, r in sub_e.iterrows():
+        if r["taux_deb_enf_m2018_pct"] > r["taux_deb_tpme_m2018_pct"] + 0.05:
+            t21_hi_viol.append((qk, float(r["taux_deb_ge_m2018_pct"]), float(r["taux_deb_enf_m2018_pct"]), float(r["taux_deb_tpme_m2018_pct"])))
+        if r["taux_deb_enf_m2018_pct"] < r["taux_deb_ge_m2018_pct"] - 0.05:
+            t21_lo_scope.append((qk, float(r["taux_deb_ge_m2018_pct"]), float(r["taux_deb_enf_m2018_pct"]), float(r["taux_deb_tpme_m2018_pct"])))
+    sub_g = qt[["taux_deb_global_m2018_pct", "taux_deb_particuliers_m2018_pct", "taux_deb_enf_m2018_pct"]].dropna()
+    for qk, r in sub_g.iterrows():
+        mn = min(float(r["taux_deb_particuliers_m2018_pct"]), float(r["taux_deb_enf_m2018_pct"]))
+        mx = max(float(r["taux_deb_particuliers_m2018_pct"]), float(r["taux_deb_enf_m2018_pct"]))
+        gv = float(r["taux_deb_global_m2018_pct"])
+        if gv < mn - 0.05 or gv > mx + 0.05:
+            t21_v2.append((qk, gv, mn, mx))
+    st_t21 = "HARD_FAIL" if (len(t21_hi_viol) > 0 or len(t21_v2) > 0) else ("SOFT_WARN" if len(t21_lo_scope) > 0 else "PASS")
+    rec("T21", "F6", "Encadrement sectoriel taux débiteurs", st_t21, f"Global∈[Part.,ENF] : {len(sub_g)} ({len(t21_v2)} v.) ; ENF≤TPME : {len(sub_e)} ({len(t21_hi_viol)} v.) ; ENF_tot<GE_priv : {len(t21_lo_scope)} SOFT_WARN (périmètre EEP)")
+    f6.append(f"### 6.7 [T21] Encadrement sectoriel des taux débiteurs (`macro_trimestriel.csv`) — **{st_t21}**")
+    f6.append(f"- `min(Part., ENF) − 0,05 ≤ Global ≤ max(Part., ENF) + 0,05` (`n={len(sub_g)}`) : **{len(t21_v2)}** violation(s) (`HARD_FAIL` si > 0).")
+    f6.append(f"- `ENF ≤ TPME + 0,05` (`2021-Q4..2026-Q3`, `n={len(sub_e)}`) : **{len(t21_hi_viol)}** violation(s) (`HARD_FAIL` si > 0).")
+    f6.append(f"- `ENF_total < GE_privées − 0,05` (`n={len(sub_e)}`) : **{len(t21_lo_scope)}** occurrence(s) (`SOFT_WARN` de périmètre institutionnel).")
+    if t21_lo_scope:
+        f6.append("  - Occurrences : " + ", ".join(f"`{q}` (GE_priv={g:.2f}, ENF_tot={e:.2f}, TPME_priv={t:.2f})" for q, g, e, t in t21_lo_scope))
+        f6.append("  - Preuve brute `bam_tdb_t4_2025.pdf` : `ENF` regroupe **publiques + privées** (EEP empruntant sous le taux des GE privées), tandis que `GE` et `TPME` décomposent uniquement **ENF privées** (`T4-2024 : ENF privées = 5,26% ∈ [5,08 ; 5,70]` ; `T1-2025 : ENF privées = 5,17% ∈ [4,96 ; 5,61]`).")
+    if t21_hi_viol:
+        f6.append("  - Viol. ENF>TPME : " + ", ".join(f"`{q}` (GE={g:.2f}, ENF={e:.2f}, TPME={t:.2f})" for q, g, e, t in t21_hi_viol))
+    if t21_v2:
+        f6.append("  - Viol. Global : " + ", ".join(f"`{q}` (Glob={g:.2f}, [{mn:.2f}, {mx:.2f}])" for q, g, mn, mx in t21_v2))
+    f6.append("")
+
+    # T22 — Agrégation mensuelle -> annuelle des adjudications BDT (2024-2026)
+    tm_y_adj = tm.copy()
+    tm_y_adj["yr"] = tm_y_adj.index.str[:4].astype(int)
+    adj_m_sum = tm_y_adj.loc[tm_y_adj["yr"].isin([2024, 2025, 2026])].groupby("yr")[["bdt_adj_propose_mdh", "bdt_adj_adjuge_mdh"]].sum(min_count=1)
+    adj_rows = []
+    t22_fail = 0
+    max_prop_err, max_adj_err, max_cov_err = 0.0, 0.0, 0.0
+    for yr in (2024, 2025, 2026):
+        sp = float(adj_m_sum.loc[yr, "bdt_adj_propose_mdh"])
+        sa = float(adj_m_sum.loc[yr, "bdt_adj_adjuge_mdh"])
+        ap = float(ma.loc[yr, "bdt_adj_propose_annuel_mdh"])
+        aa = float(ma.loc[yr, "bdt_adj_levees_brutes_annuel_mdh"])
+        ac = float(ma.loc[yr, "bdt_adj_taux_couverture_annuel_x"])
+        ep = abs(sp - ap) / ap * 100.0
+        ea = abs(sa - aa) / aa * 100.0
+        ec = abs(ac - (sp / sa))
+        max_prop_err = max(max_prop_err, ep)
+        max_adj_err = max(max_adj_err, ea)
+        max_cov_err = max(max_cov_err, ec)
+        if ep >= 0.1 or ea >= 0.1 or ec >= 1e-3:
+            t22_fail += 1
+        adj_rows.append(f"| {yr} | {sp:,.0f} | {ap:,.0f} ({ep:.4f}%) | {sa:,.0f} | {aa:,.0f} ({ea:.4f}%) | {sp/sa:.4f}x | {ac:.4f}x ({ec:.6f}) |")
+    st_t22 = "HARD_FAIL" if t22_fail else "PASS"
+    rec("T22", "F6", "Agrégation mensuelle → annuelle adj. BDT", st_t22, f"2024–2026 : écart max proposé={max_prop_err:.4f}%, adjugé={max_adj_err:.4f}%, couv={max_cov_err:.6f}x")
+    f6.append(f"### 6.8 [T22] Agrégation mensuelle → annuelle des adjudications BDT (`2024–2026`) — **{st_t22}**")
+    f6.append("")
+    f6.append("| Année | Σ mens. proposé | Annuel proposé (écart) | Σ mens. adjugé | Annuel adjugé (écart) | Ratio agrégé | Couv. stockée (écart) |")
+    f6.append("|---:|---:|---:|---:|---:|---:|---:|")
+    f6.extend(adj_rows)
+    f6.append("")
+
+    # T23 — Identités internes des comptes nationaux (macro_annuel & macro_trimestriel)
+    di_ann = ma.loc[2014:2025, ["demande_interieure_b2014_mdh", "pib_nominal_b2014_mdh", "fbcf_nominal_b2014_mdh", "epargne_nationale_b2014_mdh", "taux_epargne_b2014_pct"]].dropna()
+    v_di_pib = int((di_ann["demande_interieure_b2014_mdh"] <= di_ann["pib_nominal_b2014_mdh"]).sum())
+    v_fbcf_di = int((di_ann["fbcf_nominal_b2014_mdh"] >= di_ann["demande_interieure_b2014_mdh"]).sum())
+    ep_ann_err = (di_ann["taux_epargne_b2014_pct"] - (di_ann["epargne_nationale_b2014_mdh"] / di_ann["pib_nominal_b2014_mdh"] * 100.0)).abs()
+
+    q_cn = qt.loc["2014-Q1":"2026-Q2", ["rnbd_b2014_mdh", "pib_nominal_b2014_mdh", "epargne_nationale_b2014_mdh", "taux_epargne_b2014_pct"]].dropna()
+    v_rnbd_pib = int((q_cn["rnbd_b2014_mdh"] <= q_cn["pib_nominal_b2014_mdh"]).sum())
+    ep_q_pib_err = (q_cn["taux_epargne_b2014_pct"] - (q_cn["epargne_nationale_b2014_mdh"] / q_cn["pib_nominal_b2014_mdh"] * 100.0)).abs()
+    ep_q_rnbd_err = (q_cn["taux_epargne_b2014_pct"] - (q_cn["epargne_nationale_b2014_mdh"] / q_cn["rnbd_b2014_mdh"] * 100.0)).abs()
+
+    ep_formula_ok = (ep_ann_err.max() < 0.05) and (ep_q_pib_err.max() < 0.05 or ep_q_rnbd_err.max() < 0.05)
+    t23_fail = (v_di_pib > 0) or (v_fbcf_di > 0) or (v_rnbd_pib > 0) or (not ep_formula_ok)
+    st_t23 = "HARD_FAIL" if t23_fail else "PASS"
+    rec("T23", "F6", "Identités internes comptes nationaux", st_t23, f"DI>PIB ({v_di_pib} v.), FBCF<DI ({v_fbcf_di} v.), RNBD>PIB ({v_rnbd_pib} v.) ; épargne/PIB err max ann={ep_ann_err.max():.5f} pt, trim={ep_q_pib_err.max():.5f} pt")
+    f6.append(f"### 6.9 [T23] Identités internes des comptes nationaux (Base 2014) — **{st_t23}**")
+    f6.append(f"- Annuel `2014–2025` (`n={len(di_ann)}`) : `DI > PIB` (**{v_di_pib}** viol.), `FBCF < DI` (**{v_fbcf_di}** viol.)")
+    f6.append(f"- Trimestriel `2014-Q1..2026-Q2` (`n={len(q_cn)}`) : `RNBD > PIB` (**{v_rnbd_pib}** viol.)")
+    f6.append(f"- Formule `taux_epargne_b2014_pct` : vs `ENB/PIB*100` (annuel max = **{ep_ann_err.max():.6f} pt**, trim. max = **{ep_q_pib_err.max():.6f} pt**) ; vs `ENB/RNBD*100` (trim. max = **{ep_q_rnbd_err.max():.3f} pt** — confirme dénominateur = **PIB**).")
+    f6.append("")
+
+    # T24 — Alignement temporel bdt_curve_obs_date & écarts moy vs eom
+    obs_sub = tm[["bdt_curve_obs_date"]].dropna().copy()
+    obs_dt = pd.to_datetime(obs_sub["bdt_curve_obs_date"], format="mixed", dayfirst=True, errors="coerce")
+    # Re-parse strict ISO YYYY-MM-DD when matched to avoid dayfirst ambiguity
+    iso_mask = obs_sub["bdt_curve_obs_date"].astype(str).str.match(r"^\d{4}-\d{2}-\d{2}$")
+    if iso_mask.any():
+        obs_dt.loc[iso_mask] = pd.to_datetime(obs_sub.loc[iso_mask, "bdt_curve_obs_date"], format="%Y-%m-%d")
+    eom_dt = pd.to_datetime(obs_sub.index, format="%Y-%m-%d")
+    ym_mismatch = [d for d, o in zip(obs_sub.index, obs_dt) if pd.isna(o) or f"{o.year:04d}-{o.month:02d}" != d[:7]]
+    lag_days = pd.Series([(e - o).days for e, o in zip(eom_dt, obs_dt) if pd.notna(o)], dtype=float)
+
+    tmp_me = (tm["tmp_interbancaire_moy_pct"] - tm["tmp_interbancaire_eom_pct"]).abs().dropna()
+    tmp_me_gt = tmp_me[tmp_me > 0.50]
+    mon_me = (tm["monia_moy_pct"] - tm["monia_eom_pct"]).abs().dropna()
+    mon_me_gt = mon_me[mon_me > 0.50]
+    st_t24 = "HARD_FAIL" if len(ym_mismatch) > 0 else ("ECONOMIC_SIGNAL" if (len(tmp_me_gt) > 0 or len(mon_me_gt) > 0) else "PASS")
+    rec("T24", "F6", "Alignement BDT obs_date & moy vs EOM", st_t24, f"BDT n={len(obs_sub)} ({len(ym_mismatch)} décalage mois, délai max={lag_days.max():.0f}j) ; TMP>0.5pt={len(tmp_me_gt)}, MONIA>0.5pt={len(mon_me_gt)}")
+    f6.append(f"### 6.10 [T24] Alignement temporel `bdt_curve_obs_date` & écarts `moy` vs `eom` (`taux_marches.csv`) — **{st_t24}**")
+    f6.append(f"- `bdt_curve_obs_date` même `YYYY-MM` que `date` (`n={len(obs_sub)}` mois) : **{len(ym_mismatch)}** décalage(s) | délai `(EOM − obs_date)` : {stats_str(lag_days, ' j', 0)}")
+    if ym_mismatch:
+        f6.append("  - Décalages : " + ", ".join(f"`{d}`→`{obs_sub.loc[d,'bdt_curve_obs_date']}`" for d in ym_mismatch))
+    f6.append(f"- `|TMP_moy − TMP_eom|` (`n={len(tmp_me)}`) : {stats_str(tmp_me, ' pt', 3)} | `> 0,50 pt` : **{len(tmp_me_gt)}** mois" + (f" ({', '.join(f'`{d}` ({v:.2f})' for d, v in tmp_me_gt.head(8).items())}{' (+' + str(len(tmp_me_gt)-8) + ')' if len(tmp_me_gt)>8 else ''})" if len(tmp_me_gt) else ""))
+    f6.append(f"- `|MONIA_moy − MONIA_eom|` (`n={len(mon_me)}`) : {stats_str(mon_me, ' pt', 3)} | `> 0,50 pt` : **{len(mon_me_gt)}** mois")
+    f6.append("")
+
+    # T25 — Cohérence interne de projections_officielles.csv
+    p_piv = proj[proj["indicateur"].isin(["pib_reel_croiss", "va_agricole_croiss", "pib_non_agricole_croiss"])].pivot_table(
+        index=["institution", "annee_projection"], columns="indicateur", values="valeur", aggfunc="first"
+    ).dropna()
+    t25_viol = []
+    t25_rows = []
+    for (inst, yr), r in p_piv.iterrows():
+        pv, av, nav = float(r["pib_reel_croiss"]), float(r["va_agricole_croiss"]), float(r["pib_non_agricole_croiss"])
+        mn, mx = min(av, nav), max(av, nav)
+        ok = (mn - 1.0 <= pv <= mx + 1.0)
+        if not ok:
+            t25_viol.append((inst, yr, pv, av, nav))
+        t25_rows.append(f"| {inst} | {int(yr)} | {pv:.2f}% | {av:.2f}% | {nav:.2f}% | [{mn-1.0:.2f} ; {mx+1.0:.2f}] | **{'PASS' if ok else 'HARD_FAIL'}** |")
+    st_t25 = "HARD_FAIL" if len(t25_viol) > 0 else "PASS"
+    rec("T25", "F6", "Cohérence interne projections_officielles", st_t25, f"{len(p_piv)} couples (institution, année) vérifiés ; {len(t25_viol)} violation(s)")
+    f6.append(f"### 6.11 [T25] Cohérence interne `projections_officielles.csv` (`PIB ∈ [min(agri, non-agri)−1 ; max(...)+1]`) — **{st_t25}**")
+    f6.append("")
+    f6.append("| Institution | Année | PIB réel | VA agri | PIB non-agri | Bande tolérée | Statut |")
+    f6.append("|---|---:|---:|---:|---:|---:|---|")
+    f6.extend(t25_rows)
+    f6.append("")
     sections.extend(f6)
 
     # =========================================================================
@@ -661,7 +790,7 @@ def main() -> int:
         "**Script** : `03_scripts/partie1_macro/06_cross_table_sanity_checks.py` (v2 — lecture seule stricte)",
         f"**Gate** : **`{gate_status}`** | **PASS : {counts['PASS']}** | **HARD_FAIL : {counts['HARD_FAIL']}** | **SOFT_WARN : {counts['SOFT_WARN']}** | **ECONOMIC_SIGNAL : {counts['ECONOMIC_SIGNAL']}** | Total : **{len(tests_meta)}** contrôles",
         "",
-        "## Tableau synthétique des 20 contrôles",
+        "## Tableau synthétique des 25 contrôles",
         "",
         "| ID | Famille | Test | Statut | Synthèse chiffrée |",
         "|---|---|---|---|---|",

@@ -1,0 +1,53 @@
+# Fichiers sensibles et environnement
+.env
+.env.*
+*.env
+*.key
+*.pem
+*.p12
+*.pfx
+*.crt
+*credentials*
+*secret*
+secrets/
+credentials.json
+token.json
+
+# Caches et environnements Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+*.pyd
+.venv/
+venv/
+env/
+ENV/
+.ipynb_checkpoints/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.cache/
+*.egg-info/
+dist/
+build/
+
+# Fichiers système et temporaires
+.DS_Store
+._*
+Thumbs.db
+Desktop.ini
+~$*
+
+# Fichiers bruts lourds (01_raw/) — l'arborescence reste préservée via .gitkeep
+01_raw/**/*.pdf
+01_raw/**/*.xlsx
+01_raw/**/*.xls
+01_raw/**/*.xlsm
+01_raw/**/*.xlsb
+01_raw/**/*.zip
+01_raw/**/*.rar
+01_raw/**/*.7z
+01_raw/**/*.tar
+01_raw/**/*.gz
+!01_raw/**/.gitkeep

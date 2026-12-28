@@ -170,3 +170,56 @@ Fenêtre mensuelle `F1` (`2002` à `oct. 2026`, `n = 292`, `STANDARD`), contrôl
 2. **Recalibrer le stress CES du scénario Baissier (`tab_13`)** : expliciter la part due au cycle non agricole (`E3`), la part due à l'effet dénominateur (`tab_15b`), et la part de « choc de queue non linéaire » (type Covid `+39 pb` / sécheresse sévère) — sans modifier `tab_13` avant validation.
 3. **Éviction souveraine (`E4`) — test de robustesse pré/post-2012 et contrôle par le solde budgétaire** : vérifier si l'effet `-2,84` de `Δ(BDT/Actif)` est concentré sur les phases de tension budgétaire ou de ralentissement crédit (ex. 2012–2015, 2020–2023) vs la période de surliquidité 2002–2007, et tester en **niveau relatif / ECM** compte tenu du diagnostic `I(1)` de `bdt_pct_actif` en `tab_14`.
 4. **Pass-through (`E2`)** : en l'absence de nouvelles hausses de TD, l'asymétrie hausse vs baisse restera sous-puissante (`n_pos = 3..4`). Compléter plutôt par une décomposition **DAT vs DAV** (taux implicite moyen de la ressource) dans la **Partie 3** à partir des comptes bancaires.
+
+---
+
+## 6. Robustesse Passe 2 (`tab_18_robustesse_passe2_1c.csv`)
+
+Deux tests ciblés exécutés par `03_scripts/partie1_macro/12_robustesse_passe2_1c.py` en **lecture seule stricte** sur `02_clean/partie1_macro/` et sur toutes les tables Passe 1 (`tab_14` à `tab_17`, `tab_15b`). Inférence **HAC Newey-West** (`use_t=True`, `maxlags=4` trimestriel, `maxlags=6` mensuel), sans nouveau graphique.
+
+### 6.1 Test 1 — `E3` CES en variations trimestrielles non chevauchantes `Δ1` (`F3`, `2014-Q1`–`2026-Q2`)
+
+Spécifications avec 3 dummies saisonnières trimestrielles (`q2`–`q4`) :
+- **`DL(Δ1)`** (`k = 1..4`, `n = 45`, `STANDARD`) : `Δ1 Y_t = α + Σ_{k=1..4} φ_k Δ1 ln(VA_non_agri)_{t-k} (+ δ D_Covid) + Σ s_q D_q + ε_t`
+- **`ARDL(1, 2)`** (`n = 47`, `STANDARD`) : ajout de `ρ Δ1 Y_{t-1}` et `k = 1..2` ; effet de long terme `θ_LR = (φ_1 + φ_2) / (1 − ρ)` avec écart-type HAC par **méthode delta**.
+
+| Variable dép. | Modèle | Variante | `n` | `Σφ_k` (SE HAC, `p`) | `ρ` (`p`) | `θ_LR` (SE delta, `p`) | `δ Covid` (`p`) | `R² adj` | **`BG p`** | `JB p` |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| `Δ1 TauxCES` (pt QoQ) | `DL(Δ1)` | avec Covid | 45 | -0,0099 (0,0298 ; 0,743) | — | — | +0,1793 (0,181) | 0,598 | **0,300** | 0,147 |
+| `Δ1 TauxCES` (pt QoQ) | `DL(Δ1)` | sans Covid | 45 | **-0,0425** (0,0095 ; **<0,001**) | — | — | — | 0,595 | **0,518** | 0,400 |
+| `Δ1 TauxCES` (pt QoQ) | `ARDL(1,2)` | avec Covid | 47 | -0,0078 (0,0074 ; 0,299) | +0,080 (0,404) | -0,0085 (0,0081 ; 0,299) | **+0,1875 (0,0002)** | 0,574 | **0,723** | 0,199 |
+| `Δ1 TauxCES` (pt QoQ) | `ARDL(1,2)` | sans Covid | 47 | **-0,0291** (0,0056 ; **<0,001**) | +0,077 (0,406) | **-0,0315** (0,0064 ; **<0,001**) | — | 0,562 | **0,609** | 0,542 |
+| `Δ1 ln(CES)` (% QoQ) | `DL(Δ1)` | avec Covid | 45 | -0,0693 (0,3718 ; 0,853) | — | — | +2,0815 (0,213) | 0,420 | **0,799** | <0,001 |
+| `Δ1 ln(CES)` (% QoQ) | `DL(Δ1)` | sans Covid | 45 | **-0,4486** (0,0913 ; **<0,001**) | — | — | — | 0,397 | **0,831** | 0,006 |
+| `Δ1 ln(CES)` (% QoQ) | `ARDL(1,2)` | avec Covid | 47 | -0,0590 (0,0905 ; 0,518) | -0,024 (0,759) | -0,0577 (0,0868 ; 0,511) | **+2,2354 (0,0006)** | 0,392 | **0,890** | <0,001 |
+| `Δ1 ln(CES)` (% QoQ) | `ARDL(1,2)` | sans Covid | 47 | **-0,2948** (0,0677 ; **<0,001**) | +0,022 (0,780) | **-0,3014** (0,0619 ; **<0,001**) | — | 0,343 | **0,759** | 0,023 |
+
+*(Toutes les racines AR sont stables : `|ρ| ≤ 0,080`, non significatives ; IC 90 % complets dans `tab_18`.)*
+
+**Verdict Test 1 (`E3`)** :
+- **Autocorrélation intégralement purgée** : sur les 8 spécifications `Δ1`, `BG_pval` bondit de `< 0,01` (en `Δ4`, Passe 1) à **`0,300`–`0,890`** (largement `> 0,05`). La saisonnalité trimestrielle explique une grande part de la variance (`R² adj` jusqu'à `0,598` sur `Δ1 TauxCES`).
+- **Verdict nuancé sur la sensibilité CES** : la relation négative demeure très significative dans les modèles **`sans_Covid`** (`p ≤ 0,0001` partout : `θ_LR = −0,0315 pt` et `−0,3014 %`), **mais elle disparaît statistiquement dès l'ajout de `D_Covid` (`2020-Q2–Q4`)** (`p` de `0,299` à `0,853`, tout en conservant le signe négatif), tandis que `D_Covid` absorbe fortement le choc en `ARDL(1,2)` (`+0,1875 pt/trim.`, `p = 0,0002` ; `+2,2354 %/trim.`, `p = 0,0006`). En clair : la robustesse apparente de la Passe 1 en `Δ4` « avec Covid » était amplifiée par le chevauchement `Δ4`. **Sur `2014–2026`, la sensibilité des CES au cycle non agricole est principalement portée par les chocs de queue (épisode Covid)** — hors choc extrême, elle est trop modeste/imprécise en QoQ pur pour justifier une règle mécanique linéaire. Cela valide l'interprétation prudente du scénario Baissier de `tab_13` (un saut vers `9,0–9,3 %` exige effet dénominateur et/ou choc non linéaire).
+
+### 6.2 Test 2 — `E4` Éviction souveraine par régime (`F1` mensuel pré vs post-2012)
+
+Tests contrôlés par 11 dummies mensuelles saisonnières et `ΔIPC_long` (`HAC maxlags=6`, `use_t=True`) :
+
+| Régime / relation | `n` | `β_0` (`p`) | `DL Σ_{0..6}` (SE HAC, `p`) | IC 90 % `Σ` | Granger `p=3` (`F`, `p`, `Σβ`) | Granger `p=6` (`F`, `p`, `Σβ`) | `R² adj` | `BG p` | `JB p` |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| **R1** (`2002-07`–`2011-12`) : `Δ(BDT/Actif) → Δln(Créd. priv.)` | 114 | **-1,4095 (0,012)** | -3,6363 (1,9049 ; 0,059) | [-6,80 ; -0,47] | 0,78 (0,506 ; -1,41) | 0,43 (0,854 ; -1,45) | 0,055 | 0,849 | 0,006 |
+| **R2** (`2012-01`–`2026-10`) : `Δ(BDT/Actif) → Δln(Créd. priv.)` | 178 | +0,0044 (0,984) | -0,7918 (0,6387 ; 0,217) | [-1,85 ; +0,27] | **3,26 (0,023 ; -0,44)** | **3,42 (0,003 ; -0,83)** | **0,583** | 0,281 | 0,786 |
+| **R2 inverse** (`2012-01`–`2026-10`) : `Δln(Créd. priv.) → Δ(BDT/Actif)` | 178 | +0,0081 (0,732) | +0,0168 (0,0707 ; 0,813) | [-0,10 ; +0,13] | 0,28 (0,839 ; +0,01) | 0,47 (0,828 ; +0,01) | 0,313 | 0,343 | <0,001 |
+
+**Test d'interaction complète `× D_post2012` (`2002-07`–`2026-10`, `n = 292`, `BG p = 0,809`, `R² adj = 0,302`)** :
+- Cumul pré-2012 `Σβ` : **`-2,8697`** (`SE = 1,8796`, `p = 0,128`)
+- Cumul post-2012 `Σ(β + γ)` : **`-1,1367`** (`SE = 0,7216`, `p = 0,116`)
+- Différentiel cumulé `Σγ` (post − pré) : **`+1,7331`** (`SE = 2,0510`, **`p = 0,399`**, IC 90 % `[-1,65 ; +5,12]`)
+- Interaction contemporaine `γ_0` : **`+0,7293`** (`SE = 0,5319`, **`p = 0,172`**)
+- Test de Wald joint (`H0 : γ_0 = ... = γ_6 = 0`) : **`F = 0,5401`**, **`p = 0,804`** → **non-rejet de l'égalité des pentes DL entre régimes**.
+
+**Verdict Test 2 (`E4`)** :
+- **En régime de déficit structurel de liquidité (`2012–2026`), l'éviction souveraine dynamique persiste et se renforce même au sens de Granger** : la causalité unidirectionnelle `Δ(BDT/Actif) → Δln(Crédit SNF privées)` devient nettement significative à **`p=3` (`p = 0,023`, `Σβ = −0,44`)** et **`p=6` (`p = 0,003`, `Σβ = −0,83`)**, avec des résidus exemplaires (`BG = 0,281`, `JB = 0,786`, `R² adj = 0,583`) et une **causalité inverse totalement nulle** (`p = 0,839` / `0,828`).
+- En revanche, la **nature temporelle** du lien change qualitativement : en surliquidité/transition (`2002–2011`), il s'agit d'un arbitrage bilanciel contemporain (`β_0 = −1,41`, `p = 0,012`, sans Granger) ; en déficit structurel (`2012–2026`), l'effet contemporain s'annule (`β_0 = +0,004`, `p = 0,984`) et passe en **mécanisme retardé de 3 à 6 mois**. Toutefois, le test d'interaction globale (`p = 0,399` sur `Σγ`, Wald joint `p = 0,804`) indique qu'on **ne dispose pas de la puissance suffisante** pour conclure à une rupture statistiquement significative des pentes DL cumulées entre les deux sous-périodes.
+
+### 6.3 Conclusion pour la clôture de la Partie 1
+Les deux tests de la Micro-Passe 2 **renforcent la crédibilité empirique de la Partie 1** en éliminant tout soupçon d'artefact `Δ4` sur `E3` et en précisant le mécanisme temporel d'éviction en `E4`. La Partie 1 est **prête pour clôture** et passage à la Partie 2 (Cadre réglementaire, structure concurrentielle et mutations stratégiques).

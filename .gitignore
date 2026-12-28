@@ -50,4 +50,7 @@ Desktop.ini
 01_raw/**/*.7z
 01_raw/**/*.tar
 01_raw/**/*.gz
+01_raw/**/*.csv
+01_raw/**/*.html
+01_raw/**/*.json
 !01_raw/**/.gitkeep

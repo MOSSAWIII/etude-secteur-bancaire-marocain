@@ -1,0 +1,54 @@
+institution,document,date_publication,url,annee_projection,indicateur,valeur,unite,page_source,notes
+BAM,RPM T4 2026,2026-12,https://www.bkam.ma/content/download/855663/9217990/DEE-RPM-T4.pdf,2026,pib_reel_croiss,4.3,%,p.64 Tab 7.3,Hypothèse céréalière 90 MQx
+BAM,RPM T4 2026,2026-12,https://www.bkam.ma/content/download/855663/9217990/DEE-RPM-T4.pdf,2027,pib_reel_croiss,3.0,%,p.64 Tab 7.3,Hypothèse campagne céréalière moyenne
+BAM,RPM T4 2026,2026-12,https://www.bkam.ma/content/download/855663/9217990/DEE-RPM-T4.pdf,2028,pib_reel_croiss,4.4,%,p.64 Tab 7.3,Hypothèse campagne céréalière moyenne
+BAM,RPM T4 2026,2026-12,https://www.bkam.ma/content/download/855663/9217990/DEE-RPM-T4.pdf,2026,va_agricole_croiss,18.5,%,p.64 Tab 7.3,Récolte céréalière 90 MQx
+BAM,RPM T4 2026,2026-12,https://www.bkam.ma/content/download/855663/9217990/DEE-RPM-T4.pdf,2027,va_agricole_croiss,-9.0,%,p.64 Tab 7.3,Normalisation agricole
+BAM,RPM T4 2026,2026-12,https://www.bkam.ma/content/download/855663/9217990/DEE-RPM-T4.pdf,2028,va_agricole_croiss,3.0,%,p.64 Tab 7.3,Retour à moyenne
+BAM,RPM T4 2026,2026-12,https://www.bkam.ma/content/download/855663/9217990/DEE-RPM-T4.pdf,2026,pib_non_agricole_croiss,2.7,%,p.64 Tab 7.3,Ralentissement extraction/manufacturier
+BAM,RPM T4 2026,2026-12,https://www.bkam.ma/content/download/855663/9217990/DEE-RPM-T4.pdf,2027,pib_non_agricole_croiss,4.4,%,p.64 Tab 7.3,Effort d'investissement & PLF 2027
+BAM,RPM T4 2026,2026-12,https://www.bkam.ma/content/download/855663/9217990/DEE-RPM-T4.pdf,2028,pib_non_agricole_croiss,4.5,%,p.64 Tab 7.3,Demande intérieure
+BAM,RPM T4 2026,2026-12,https://www.bkam.ma/content/download/855663/9217990/DEE-RPM-T4.pdf,2026,inflation_ipc,0.7,%,p.65 Tab 7.4,Moyenne annuelle
+BAM,RPM T4 2026,2026-12,https://www.bkam.ma/content/download/855663/9217990/DEE-RPM-T4.pdf,2027,inflation_ipc,2.0,%,p.65 Tab 7.4,Moyenne annuelle
+BAM,RPM T4 2026,2026-12,https://www.bkam.ma/content/download/855663/9217990/DEE-RPM-T4.pdf,2028,inflation_ipc,1.4,%,p.65 Tab 7.4,Moyenne annuelle
+BAM,RPM T4 2026,2026-12,https://www.bkam.ma/content/download/855663/9217990/DEE-RPM-T4.pdf,2026,inflation_sous_jacente,-0.1,%,p.65 Tab 7.4,Moyenne annuelle
+BAM,RPM T4 2026,2026-12,https://www.bkam.ma/content/download/855663/9217990/DEE-RPM-T4.pdf,2027,inflation_sous_jacente,2.4,%,p.65 Tab 7.4,Moyenne annuelle
+BAM,RPM T4 2026,2026-12,https://www.bkam.ma/content/download/855663/9217990/DEE-RPM-T4.pdf,2028,inflation_sous_jacente,1.8,%,p.65 Tab 7.4,Moyenne annuelle
+BAM,RPM T4 2026,2026-12,https://www.bkam.ma/content/download/855663/9217990/DEE-RPM-T4.pdf,2026,solde_budgetaire_pct_pib,-3.1,% PIB,p.63 texte,Après -3.5% en 2025
+BAM,RPM T4 2026,2026-12,https://www.bkam.ma/content/download/855663/9217990/DEE-RPM-T4.pdf,2027,solde_budgetaire_pct_pib,-3.4,% PIB,p.63 texte,Base LF26/PLF27/PBT 2027-2029
+BAM,RPM T4 2026,2026-12,https://www.bkam.ma/content/download/855663/9217990/DEE-RPM-T4.pdf,2028,solde_budgetaire_pct_pib,-3.4,% PIB,p.63 texte,Stabilisation à moyen terme
+BAM,RPM T4 2026,2026-12,https://www.bkam.ma/content/download/855663/9217990/DEE-RPM-T4.pdf,2026,credit_snf_croiss,10.0,%,p.63 Tab 7.2,Crédit bancaire au secteur non financier
+BAM,RPM T4 2026,2026-12,https://www.bkam.ma/content/download/855663/9217990/DEE-RPM-T4.pdf,2027,credit_snf_croiss,6.7,%,p.63 Tab 7.2,Crédit bancaire au secteur non financier
+BAM,RPM T4 2026,2026-12,https://www.bkam.ma/content/download/855663/9217990/DEE-RPM-T4.pdf,2028,credit_snf_croiss,6.7,%,p.63 Tab 7.2,Crédit bancaire au secteur non financier
+BAM,RPM T4 2026,2026-12,https://www.bkam.ma/content/download/855663/9217990/DEE-RPM-T4.pdf,2026,m3_croiss,12.0,%,p.63 Tab 7.2,Agrégat M3
+BAM,RPM T4 2026,2026-12,https://www.bkam.ma/content/download/855663/9217990/DEE-RPM-T4.pdf,2027,m3_croiss,6.5,%,p.63 Tab 7.2,Agrégat M3
+BAM,RPM T4 2026,2026-12,https://www.bkam.ma/content/download/855663/9217990/DEE-RPM-T4.pdf,2028,m3_croiss,6.3,%,p.63 Tab 7.2,Agrégat M3
+BAM,RPM T4 2026,2026-12,https://www.bkam.ma/content/download/855663/9217990/DEE-RPM-T4.pdf,2026,besoin_liquidite_mmdh,NA,MMDH,p.31,Réalisé oct-nov 2026: 136.2 MMDH; prévision fin 2026-2028 non publiée dans RPM T4 2026
+BAM,RPM T4 2026,2026-12,https://www.bkam.ma/content/download/855663/9217990/DEE-RPM-T4.pdf,2027,besoin_liquidite_mmdh,NA,MMDH,NA,Non publié dans RPM T4 2026
+BAM,RPM T4 2026,2026-12,https://www.bkam.ma/content/download/855663/9217990/DEE-RPM-T4.pdf,2028,besoin_liquidite_mmdh,NA,MMDH,NA,Non publié dans RPM T4 2026
+HCP,Budget Économique Exploratoire 2027,2026-07,https://www.hcp.ma/file/248542/,2026,pib_reel_croiss,4.8,%,p.45,Réalisation 2025: 4.9%
+HCP,Budget Économique Exploratoire 2027,2026-07,https://www.hcp.ma/file/248542/,2027,pib_reel_croiss,3.0,%,p.45,Campagne céréalière moyenne
+HCP,Budget Économique Exploratoire 2027,2026-07,https://www.hcp.ma/file/248542/,2026,va_agricole_croiss,19.1,%,p.45,
+HCP,Budget Économique Exploratoire 2027,2026-07,https://www.hcp.ma/file/248542/,2027,va_agricole_croiss,-6.8,%,p.45,
+HCP,Budget Économique Exploratoire 2027,2026-07,https://www.hcp.ma/file/248542/,2026,pib_non_agricole_croiss,3.3,%,p.45,
+HCP,Budget Économique Exploratoire 2027,2026-07,https://www.hcp.ma/file/248542/,2027,pib_non_agricole_croiss,4.2,%,p.45,
+HCP,Budget Économique Exploratoire 2027,2026-07,https://www.hcp.ma/file/248542/,2026,inflation_deflateur_pib,1.9,%,p.45,Indice implicite du PIB (≠ IPC)
+HCP,Budget Économique Exploratoire 2027,2026-07,https://www.hcp.ma/file/248542/,2027,inflation_deflateur_pib,1.5,%,p.45,Indice implicite du PIB (≠ IPC)
+HCP,Budget Économique Exploratoire 2027,2026-07,https://www.hcp.ma/file/248542/,2026,solde_budgetaire_pct_pib,-3.4,% PIB,p.45,
+HCP,Budget Économique Exploratoire 2027,2026-07,https://www.hcp.ma/file/248542/,2027,solde_budgetaire_pct_pib,-3.2,% PIB,p.45,
+HCP,Budget Économique Exploratoire 2027,2026-07,https://www.hcp.ma/file/248542/,2026,dette_tresor_pct_pib,65.8,% PIB,p.45,
+HCP,Budget Économique Exploratoire 2027,2026-07,https://www.hcp.ma/file/248542/,2027,dette_tresor_pct_pib,65.2,% PIB,p.45,
+HCP,Budget Économique Exploratoire 2027,2026-07,https://www.hcp.ma/file/248542/,2026,taux_investissement_pct_pib,35.2,% PIB,p.45,Investissement brut / PIB
+HCP,Budget Économique Exploratoire 2027,2026-07,https://www.hcp.ma/file/248542/,2027,taux_investissement_pct_pib,35.3,% PIB,p.45,Investissement brut / PIB
+HCP,Budget Économique Exploratoire 2027,2026-07,https://www.hcp.ma/file/248542/,2026,epargne_nationale_pct_pib,31.3,% PIB,p.45,
+HCP,Budget Économique Exploratoire 2027,2026-07,https://www.hcp.ma/file/248542/,2027,epargne_nationale_pct_pib,31.6,% PIB,p.45,
+MEF,PLF 2027 - REBCMT,2026-10,https://www.finances.gov.ma/Publication/db/2025/REBCMT-PLF2027VF.pdf,2026,pib_reel_croiss,5.3,%,p.12 Tab 1,Prévision actualisée au 15/07/2026 (LF26 initiale: 4.6%)
+MEF,PLF 2027 - Note de présentation,2026-10,https://www.finances.gov.ma/Publication/db/2027/Note-presentation_Fr.pdf,2027,pib_reel_croiss,3.7,%,p.16,Hypothèse récolte 70 MQx
+MEF,PLF 2027 - Note de présentation,2026-10,https://www.finances.gov.ma/Publication/db/2027/Note-presentation_Fr.pdf,2027,va_agricole_croiss,0.5,%,p.16,Hypothèse récolte 70 MQx
+MEF,PLF 2027 - REBCMT,2026-10,https://www.finances.gov.ma/Publication/db/2025/REBCMT-PLF2027VF.pdf,2026,pib_non_agricole_croiss,4.2,%,p.12 Tab 1,Prévision actualisée au 15/07/2026 (LF26 initiale: 4.3%)
+MEF,PLF 2027 - Note de présentation,2026-10,https://www.finances.gov.ma/Publication/db/2027/Note-presentation_Fr.pdf,2027,pib_non_agricole_croiss,4.0,%,p.16,VA non agricole
+MEF,PLF 2027 - REBCMT,2026-10,https://www.finances.gov.ma/Publication/db/2025/REBCMT-PLF2027VF.pdf,2026,inflation_cn,1.5,%,p.12 Tab 1,Prix conso ménages CN (LF26 initiale: 2.2%)
+MEF,PLF 2027 - REBCMT,2026-10,https://www.finances.gov.ma/Publication/db/2025/REBCMT-PLF2027VF.pdf,2026,taux_investissement_pct_pib,35.3,% PIB,p.12 Tab 1,Prévision actualisée (LF26 initiale: 30.5%)
+MEF,PLF 2027 - Note de présentation,2026-10,https://www.finances.gov.ma/Publication/db/2027/Note-presentation_Fr.pdf,2027,solde_budgetaire_pct_pib,-3.0,% PIB,p.16,"Cible PBT 2027-2029: -3.0% en 2027, 2028, 2029"
+MEF,PLF 2027 - REBCMT,2026-10,https://www.finances.gov.ma/Publication/db/2025/REBCMT-PLF2027VF.pdf,2028,solde_budgetaire_pct_pib,-3.0,% PIB,p.57,Cible PBT 2027-2029
+MEF,PLF 2027 - Note de présentation,2026-10,https://www.finances.gov.ma/Publication/db/2027/Note-presentation_Fr.pdf,2027,dette_tresor_pct_pib,66.9,% PIB,p.16,Objectif gestion active

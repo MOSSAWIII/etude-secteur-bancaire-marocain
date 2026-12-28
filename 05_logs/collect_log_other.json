@@ -1,0 +1,672 @@
+[
+  {
+    "source_id": "HCP_I_I4270_DATA",
+    "url": "https://data.gov.ma/data/dataset/006b4bee-1baf-4815-a77c-f78beb43e649/resource/097ceda6-00a7-4e2c-a11f-27ae860b750e/download/i_i4270_data.xlsx",
+    "date_acces": "2026-12-28",
+    "status_code": 200,
+    "bytes": 6628,
+    "local_path": "01_raw/partie1_macro/hcp/hcp_i_i4270_data.xlsx",
+    "statut": "OK",
+    "notes": "CKAN: Importations à prix courants (Annuelle Base 2014)"
+  },
+  {
+    "source_id": "HCP_I_I4266_DATA",
+    "url": "https://data.gov.ma/data/dataset/3140e6db-b238-47c0-81a7-19cfe3a7a13b/resource/8608343a-21e0-4aec-9e92-f8c20a82b5eb/download/i_i4266_data.xlsx",
+    "date_acces": "2026-12-28",
+    "status_code": 200,
+    "bytes": 6580,
+    "local_path": "01_raw/partie1_macro/hcp/hcp_i_i4266_data.xlsx",
+    "statut": "OK",
+    "notes": "CKAN: Exportations à prix courants (Annuelle Base 2014)"
+  },
+  {
+    "source_id": "HCP_I_I4278_DATA",
+    "url": "https://data.gov.ma/data/dataset/e9d7e5c5-164e-42d1-b20f-c0f67b30bb66/resource/8642d066-3ac0-4223-bb8b-fe6a38ee9679/download/i_i4278_data.xlsx",
+    "date_acces": "2026-12-28",
+    "status_code": 200,
+    "bytes": 13832,
+    "local_path": "01_raw/partie1_macro/hcp/hcp_i_i4278_data.xlsx",
+    "statut": "OK",
+    "notes": "CKAN: Valeurs ajoutées (cvs) aux prix courants base 2014 par branche d'activité (Trimestrielle Base 2014)"
+  },
+  {
+    "source_id": "HCP_I_I4273_DATA",
+    "url": "https://data.gov.ma/data/dataset/89e501e7-8205-49ea-94e1-915be0105b29/resource/03c94f48-d698-4ee8-89cb-724c1b34b554/download/i_i4273_data.xlsx",
+    "date_acces": "2026-12-28",
+    "status_code": 200,
+    "bytes": 6698,
+    "local_path": "01_raw/partie1_macro/hcp/hcp_i_i4273_data.xlsx",
+    "statut": "OK",
+    "notes": "CKAN: Valeurs ajoutées à prix courants (Annuelle Base 2014)"
+  },
+  {
+    "source_id": "HCP_I_I4275_DATA",
+    "url": "https://data.gov.ma/data/dataset/204bdf15-5673-471d-afc9-0f16a080ec23/resource/a860a446-e6cb-4b8a-a402-4d421b74f34f/download/i_i4275_data.xlsx",
+    "date_acces": "2026-12-28",
+    "status_code": 200,
+    "bytes": 6909,
+    "local_path": "01_raw/partie1_macro/hcp/hcp_i_i4275_data.xlsx",
+    "statut": "OK",
+    "notes": "CKAN: Décomposition du PIB aux prix courants (Trimestrielle Base 2014)"
+  },
+  {
+    "source_id": "HCP_I_I4279_DATA",
+    "url": "https://data.gov.ma/data/dataset/6f875017-2373-419b-9a85-2eed7cbe0d2e/resource/7f660503-5515-4c92-b11b-53234f24d32d/download/i_i4279_data.xlsx",
+    "date_acces": "2026-12-28",
+    "status_code": 200,
+    "bytes": 13428,
+    "local_path": "01_raw/partie1_macro/hcp/hcp_i_i4279_data.xlsx",
+    "statut": "OK",
+    "notes": "CKAN: Valeurs ajoutées (cvs) aux prix de l'année précédente chainés (base 2014 ) par branche d'activité (Trimestrielle Base 2014)"
+  },
+  {
+    "source_id": "HCP_I_I4269_DATA",
+    "url": "https://data.gov.ma/data/dataset/3905cb42-56f0-4b06-99b1-f88430d2ec97/resource/5817376f-7638-49aa-addc-04bcca1ad23a/download/i_i4269_data.xlsx",
+    "date_acces": "2026-12-28",
+    "status_code": 200,
+    "bytes": 6625,
+    "local_path": "01_raw/partie1_macro/hcp/hcp_i_i4269_data.xlsx",
+    "statut": "OK",
+    "notes": "CKAN: Importations en volume aux prix de l’année précédente chaînés (Annuelle Base 2014)"
+  },
+  {
+    "source_id": "HCP_I_I4265_DATA",
+    "url": "https://data.gov.ma/data/dataset/cffa722b-1ea6-43ee-9ecb-bd9652a9a570/resource/8e7026a1-f4a7-4ab5-8711-491cee71c039/download/i_i4265_data.xlsx",
+    "date_acces": "2026-12-28",
+    "status_code": 200,
+    "bytes": 6566,
+    "local_path": "01_raw/partie1_macro/hcp/hcp_i_i4265_data.xlsx",
+    "statut": "OK",
+    "notes": "CKAN: Exportations en volume aux prix de l’année précédente chaînés (Annuelle Base 2014)"
+  },
+  {
+    "source_id": "HCP_I_I4277_DATA",
+    "url": "https://data.gov.ma/data/dataset/0914e5a5-2df1-4659-adb7-d64a5742a40a/resource/16517692-66e3-4813-95c9-d1e967b01693/download/i_i4277_data.xlsx",
+    "date_acces": "2026-12-28",
+    "status_code": 200,
+    "bytes": 7313,
+    "local_path": "01_raw/partie1_macro/hcp/hcp_i_i4277_data.xlsx",
+    "statut": "OK",
+    "notes": "CKAN: Revenu national brut disponible et épargne nationale brute (Trimestrielle Base 2014)"
+  },
+  {
+    "source_id": "HCP_I_I4274_DATA",
+    "url": "https://data.gov.ma/data/dataset/349da4fc-ea55-4822-878f-5c1b6a94f279/resource/3a1e3b34-e276-4498-b669-3f32e0b53d19/download/i_i4274_data.xlsx",
+    "date_acces": "2026-12-28",
+    "status_code": 200,
+    "bytes": 6661,
+    "local_path": "01_raw/partie1_macro/hcp/hcp_i_i4274_data.xlsx",
+    "statut": "OK",
+    "notes": "CKAN: Valeurs ajoutées en volume aux prix de l’année précédente chaînés (Annuelle Base 2014)"
+  },
+  {
+    "source_id": "HCP_I_I4272_DATA",
+    "url": "https://data.gov.ma/data/dataset/04e1b126-a349-46a3-9ab4-9598ec7d2255/resource/1742b15d-957f-43cb-8fbb-0909038025e9/download/i_i4272_data.xlsx",
+    "date_acces": "2026-12-28",
+    "status_code": 200,
+    "bytes": 5610,
+    "local_path": "01_raw/partie1_macro/hcp/hcp_i_i4272_data.xlsx",
+    "statut": "OK",
+    "notes": "CKAN: Produit intérieur brut par secteur d’activité à prix courants (Annuelle Base 2014)"
+  },
+  {
+    "source_id": "HCP_I_I4264_DATA",
+    "url": "https://data.gov.ma/data/dataset/e99ceec2-4f24-4a63-8329-2a45315f5fd5/resource/035ce173-f87c-4429-89f3-5ad2a4a77aad/download/i_i4264_data.xlsx",
+    "date_acces": "2026-12-28",
+    "status_code": 200,
+    "bytes": 6712,
+    "local_path": "01_raw/partie1_macro/hcp/hcp_i_i4264_data.xlsx",
+    "statut": "OK",
+    "notes": "CKAN: Dépenses de consommation finale des ménages à prix courants (Annuelle Base 2014)"
+  },
+  {
+    "source_id": "HCP_I_I4262_DATA",
+    "url": "https://data.gov.ma/data/dataset/80af0fdd-7d8b-4116-9f42-13e2aae264f5/resource/0af4f358-9900-493a-a0d1-c406b74709db/download/i_i4262_data.xlsx",
+    "date_acces": "2026-12-28",
+    "status_code": 200,
+    "bytes": 6714,
+    "local_path": "01_raw/partie1_macro/hcp/hcp_i_i4262_data.xlsx",
+    "statut": "OK",
+    "notes": "CKAN: Consommations intermédiaires par secteurs d'activité à prix courants (Annuelle Base 2014)"
+  },
+  {
+    "source_id": "HCP_I_I4276_DATA",
+    "url": "https://data.gov.ma/data/dataset/cf5370a6-e88a-4470-b820-452f743c6e27/resource/41b9b510-7224-44d7-8759-631fb8e3f4e5/download/i_i4276_data.xlsx",
+    "date_acces": "2026-12-28",
+    "status_code": 200,
+    "bytes": 6308,
+    "local_path": "01_raw/partie1_macro/hcp/hcp_i_i4276_data.xlsx",
+    "statut": "OK",
+    "notes": "CKAN: Décomposition du PIB (CVS) aux prix de l'année precedente chainés (Trimestrielle Base 2014)"
+  },
+  {
+    "source_id": "HCP_I_I4268_DATA",
+    "url": "https://data.gov.ma/data/dataset/6e057d59-6503-4e4e-85e3-9cb8d594d504/resource/2c98508b-d650-4d9b-919a-4710780cdf8c/download/i_i4268_data.xlsx",
+    "date_acces": "2026-12-28",
+    "status_code": 200,
+    "bytes": 4115,
+    "local_path": "01_raw/partie1_macro/hcp/hcp_i_i4268_data.xlsx",
+    "statut": "OK",
+    "notes": "CKAN: Formation brute de capital fixe par produit à prix courants (Annuelle Base 2014)"
+  },
+  {
+    "source_id": "HCP_I_I4263_DATA",
+    "url": "https://data.gov.ma/data/dataset/b6f8e496-23f7-48f9-818a-8d2ee402e6d9/resource/bc2c47b2-bebf-436d-a4f8-26c4a9924cde/download/i_i4263_data.xlsx",
+    "date_acces": "2026-12-28",
+    "status_code": 200,
+    "bytes": 6697,
+    "local_path": "01_raw/partie1_macro/hcp/hcp_i_i4263_data.xlsx",
+    "statut": "OK",
+    "notes": "CKAN: Dépenses de consommation finale des ménages en volume aux prix de l’année précédente chaînés (Annuelle Base 2014)"
+  },
+  {
+    "source_id": "HCP_I_I4261_DATA",
+    "url": "https://data.gov.ma/data/dataset/567b009b-9968-44cd-93cc-38906803ef96/resource/b4404fa9-44ff-4a28-9ff6-e08cd55c410b/download/i_i4261_data.xlsx",
+    "date_acces": "2026-12-28",
+    "status_code": 200,
+    "bytes": 6674,
+    "local_path": "01_raw/partie1_macro/hcp/hcp_i_i4261_data.xlsx",
+    "statut": "OK",
+    "notes": "CKAN: Consommations intermédiaires par secteurs d'activité en volume aux prix de l’année précédente chaînés (Annuelle Base 2014)"
+  },
+  {
+    "source_id": "HCP_I_I4271_DATA",
+    "url": "https://data.gov.ma/data/dataset/57d86b82-38ed-4c93-9658-3b03f0113749/resource/085ad06c-326b-4907-be23-316ce8e9c6c2/download/i_i4271_data.xlsx",
+    "date_acces": "2026-12-28",
+    "status_code": 200,
+    "bytes": 5589,
+    "local_path": "01_raw/partie1_macro/hcp/hcp_i_i4271_data.xlsx",
+    "statut": "OK",
+    "notes": "CKAN: Produit intérieur brut par secteur d’activité en volume aux prix de l’année précédente chaînés (Annuelle Base 2014)"
+  },
+  {
+    "source_id": "HCP_I_I4267_DATA",
+    "url": "https://data.gov.ma/data/dataset/bbb96a7b-3b4e-420f-83f7-3c86964112f5/resource/fa58f054-3381-4568-b029-9e6863cd0b8d/download/i_i4267_data.xlsx",
+    "date_acces": "2026-12-28",
+    "status_code": 200,
+    "bytes": 4146,
+    "local_path": "01_raw/partie1_macro/hcp/hcp_i_i4267_data.xlsx",
+    "statut": "OK",
+    "notes": "CKAN: Formation brute de capital fixe par produit en volume aux prix de l’année précédente chaînés (Annuelle Base 2014)"
+  },
+  {
+    "source_id": "HCP_I_I3181_DATA",
+    "url": "https://data.gov.ma/data/dataset/e7695e22-80a0-408c-9600-f53343c20dd0/resource/7c6fa3f6-a9bc-45da-aece-c8ff693a855e/download/i_i3181_data.xlsx",
+    "date_acces": "2026-12-28",
+    "status_code": 200,
+    "bytes": 10776,
+    "local_path": "01_raw/partie1_macro/hcp/hcp_i_i3181_data.xlsx",
+    "statut": "OK",
+    "notes": "CKAN: Valeurs ajoutées (cvs) aux prix courants par branche d'activité (Trimestrielle Base 2007)"
+  },
+  {
+    "source_id": "HCP_I_I3182_DATA",
+    "url": "https://data.gov.ma/data/dataset/b9725a7e-13b8-4e5e-87fe-359bfd2d8e60/resource/8d63ecb9-6419-4838-ae82-ca5b8bf974f7/download/i_i3182_data.xlsx",
+    "date_acces": "2026-12-28",
+    "status_code": 200,
+    "bytes": 10692,
+    "local_path": "01_raw/partie1_macro/hcp/hcp_i_i3182_data.xlsx",
+    "statut": "OK",
+    "notes": "CKAN: Valeurs ajoutées (cvs) aux prix de l'année précédente chainés  par branche d'activité (Trimestrielle Base 2007)"
+  },
+  {
+    "source_id": "HCP_I_I1441_DATA",
+    "url": "https://data.gov.ma/data/dataset/56ef68c2-b5ec-4aa4-ad20-95aa000d035f/resource/3a767dd2-d6ef-4c52-9cc8-ae642300be29/download/i_i1441_data.xlsx",
+    "date_acces": "2026-12-28",
+    "status_code": 200,
+    "bytes": 3651,
+    "local_path": "01_raw/partie1_macro/hcp/hcp_i_i1441_data.xlsx",
+    "statut": "OK",
+    "notes": "CKAN: Importations aux prix constants (Annuelle Base 2007)"
+  },
+  {
+    "source_id": "HCP_I_I1434_DATA",
+    "url": "https://data.gov.ma/data/dataset/7bb61846-4eec-492a-a463-5d7b7919f81c/resource/d026d875-ddce-4783-a83c-cb500813470e/download/i_i1434_data.xlsx",
+    "date_acces": "2026-12-28",
+    "status_code": 200,
+    "bytes": 3654,
+    "local_path": "01_raw/partie1_macro/hcp/hcp_i_i1434_data.xlsx",
+    "statut": "OK",
+    "notes": "CKAN: Importations aux prix courants (Annuelle Base 2007)"
+  },
+  {
+    "source_id": "HCP_I_I3211_DATA",
+    "url": "https://data.gov.ma/data/dataset/90429e58-bfb9-4776-923f-1e12ad3a3106/resource/9fb2dea0-0ee6-4799-88e2-03bdb0b04abf/download/i_i3211_data.xlsx",
+    "date_acces": "2026-12-28",
+    "status_code": 200,
+    "bytes": 4203,
+    "local_path": "01_raw/partie1_macro/hcp/hcp_i_i3211_data.xlsx",
+    "statut": "OK",
+    "notes": "CKAN: Produit intérieur brut (approche par le revenu) (Annuelle Base 2007)"
+  },
+  {
+    "source_id": "HCP_I_I3162_DATA",
+    "url": "https://data.gov.ma/data/dataset/d310430d-c2df-44d0-a79b-31d8ef5e74b0/resource/8fe0a0b7-c852-4f29-ae57-ef7dca6841d1/download/i_i3162_data.xlsx",
+    "date_acces": "2026-12-28",
+    "status_code": 200,
+    "bytes": 6057,
+    "local_path": "01_raw/partie1_macro/hcp/hcp_i_i3162_data.xlsx",
+    "statut": "OK",
+    "notes": "CKAN: Valeur ajoutée aux prix constants (Annuelle Base 2007)"
+  },
+  {
+    "source_id": "HCP_I_I3161_DATA",
+    "url": "https://data.gov.ma/data/dataset/3af5d63a-9a30-448f-8d94-fb59e94b1bc8/resource/8e7ea30b-2ee0-4835-88c9-77e3f35f022e/download/i_i3161_data.xlsx",
+    "date_acces": "2026-12-28",
+    "status_code": 200,
+    "bytes": 3665,
+    "local_path": "01_raw/partie1_macro/hcp/hcp_i_i3161_data.xlsx",
+    "statut": "OK",
+    "notes": "CKAN: Produit intérieur brut aux prix constants (Annuelle Base 2007)"
+  },
+  {
+    "source_id": "HCP_I_I3142_DATA",
+    "url": "https://data.gov.ma/data/dataset/bc8e1d0e-8171-4f04-93f3-7d0fcfbd21be/resource/3a6e4c62-0510-4bca-90e7-030c928d607c/download/i_i3142_data.xlsx",
+    "date_acces": "2026-12-28",
+    "status_code": 200,
+    "bytes": 6080,
+    "local_path": "01_raw/partie1_macro/hcp/hcp_i_i3142_data.xlsx",
+    "statut": "OK",
+    "notes": "CKAN: Valeur Ajoutée aux prix courants (Annuelle Base 2007)"
+  },
+  {
+    "source_id": "HCP_I_I1443_DATA",
+    "url": "https://data.gov.ma/data/dataset/0b39454b-791c-4463-9bef-b8339f8e2c7c/resource/de57f331-0f51-47eb-b5ab-d4c827245d9b/download/i_i1443_data.xlsx",
+    "date_acces": "2026-12-28",
+    "status_code": 200,
+    "bytes": 3648,
+    "local_path": "01_raw/partie1_macro/hcp/hcp_i_i1443_data.xlsx",
+    "statut": "OK",
+    "notes": "CKAN: Variation de stocks aux prix consants (Annuelle Base 2007)"
+  },
+  {
+    "source_id": "HCP_I_I1436_DATA",
+    "url": "https://data.gov.ma/data/dataset/b038b1f5-815b-4bbe-a1be-0bd4498b3829/resource/afa4102f-a6a8-4da9-a2ab-9342e941ff96/download/i_i1436_data.xlsx",
+    "date_acces": "2026-12-28",
+    "status_code": 200,
+    "bytes": 3654,
+    "local_path": "01_raw/partie1_macro/hcp/hcp_i_i1436_data.xlsx",
+    "statut": "OK",
+    "notes": "CKAN: Variation de stocks aux prix courants (Annuelle Base 2007)"
+  },
+  {
+    "source_id": "HCP_I_I1430_DATA",
+    "url": "https://data.gov.ma/data/dataset/6b5c15bc-26a4-4946-a45d-4bf605f09f35/resource/dd6f5dd3-438a-4604-aae4-bbca019a3844/download/i_i1430_data.xlsx",
+    "date_acces": "2026-12-28",
+    "status_code": 200,
+    "bytes": 3658,
+    "local_path": "01_raw/partie1_macro/hcp/hcp_i_i1430_data.xlsx",
+    "statut": "OK",
+    "notes": "CKAN: Subventions sur les produits aux prix courants (Annuelle Base 2007)"
+  },
+  {
+    "source_id": "HCP_I_I1429_DATA",
+    "url": "https://data.gov.ma/data/dataset/2d366b9f-d3ad-453a-bb5f-51348075e9b7/resource/59a56232-6b32-45e7-a838-ebf525029016/download/i_i1429_data.xlsx",
+    "date_acces": "2026-12-28",
+    "status_code": 200,
+    "bytes": 3661,
+    "local_path": "01_raw/partie1_macro/hcp/hcp_i_i1429_data.xlsx",
+    "statut": "OK",
+    "notes": "CKAN: Impôts sur les produits aux prix courants (Annuelle Base 2007)"
+  },
+  {
+    "source_id": "HCP_I_I1428_DATA",
+    "url": "https://data.gov.ma/data/dataset/d5f1844d-9d36-4ede-ae2f-0d286018205e/resource/dc123313-39ef-4366-9d74-0f4ac1193e00/download/i_i1428_data.xlsx",
+    "date_acces": "2026-12-28",
+    "status_code": 200,
+    "bytes": 3666,
+    "local_path": "01_raw/partie1_macro/hcp/hcp_i_i1428_data.xlsx",
+    "statut": "OK",
+    "notes": "CKAN: Produit intérieur brut aux prix courants (Annuelle Base 2007)"
+  },
+  {
+    "source_id": "HCP_I_I1442_DATA",
+    "url": "https://data.gov.ma/data/dataset/ab38ea72-d0ec-40f3-aaba-44b68586b368/resource/a2129581-4f6f-4789-a338-18671559b365/download/i_i1442_data.xlsx",
+    "date_acces": "2026-12-28",
+    "status_code": 200,
+    "bytes": 3641,
+    "local_path": "01_raw/partie1_macro/hcp/hcp_i_i1442_data.xlsx",
+    "statut": "OK",
+    "notes": "CKAN: Consommation finale des ISBL aux prix constants (Annuelle Base 2007)"
+  },
+  {
+    "source_id": "HCP_I_I1435_DATA",
+    "url": "https://data.gov.ma/data/dataset/32ecfe6b-91dd-453b-86e5-94f97053d20c/resource/31d023fe-3ca2-4193-bd0f-3de411bbb29c/download/i_i1435_data.xlsx",
+    "date_acces": "2026-12-28",
+    "status_code": 200,
+    "bytes": 3651,
+    "local_path": "01_raw/partie1_macro/hcp/hcp_i_i1435_data.xlsx",
+    "statut": "OK",
+    "notes": "CKAN: Consommation finale des ISBL aux prix courants (Annuelle Base 2007)"
+  },
+  {
+    "source_id": "HCP_I_I1444_DATA",
+    "url": "https://data.gov.ma/data/dataset/72a45a25-897a-4b6a-b2e0-ddf7b54bbb9a/resource/fda07911-0b85-4565-89f3-2281d660a8e5/download/i_i1444_data.xlsx",
+    "date_acces": "2026-12-28",
+    "status_code": 200,
+    "bytes": 3658,
+    "local_path": "01_raw/partie1_macro/hcp/hcp_i_i1444_data.xlsx",
+    "statut": "OK",
+    "notes": "CKAN: Exportations de biens et services aux prix constants (Annuelle Base 2007)"
+  },
+  {
+    "source_id": "HCP_I_I1439_DATA",
+    "url": "https://data.gov.ma/data/dataset/1c87edef-8cb6-404c-b544-e69fab1c4623/resource/3fe57840-8933-4167-92d2-9c39d57e69d4/download/i_i1439_data.xlsx",
+    "date_acces": "2026-12-28",
+    "status_code": 200,
+    "bytes": 3674,
+    "local_path": "01_raw/partie1_macro/hcp/hcp_i_i1439_data.xlsx",
+    "statut": "OK",
+    "notes": "CKAN: Dépenses de consommation finale des ménages aux prix constants (Annuelle Base 2007)"
+  },
+  {
+    "source_id": "HCP_I_I1437_DATA",
+    "url": "https://data.gov.ma/data/dataset/287f30a1-9104-46dd-b2ce-4d31aaa70f05/resource/a5d69e3a-256e-408b-9b5d-5876a07f86a9/download/i_i1437_data.xlsx",
+    "date_acces": "2026-12-28",
+    "status_code": 200,
+    "bytes": 3672,
+    "local_path": "01_raw/partie1_macro/hcp/hcp_i_i1437_data.xlsx",
+    "statut": "OK",
+    "notes": "CKAN: Exportations de biens et services aux prix courants (Annuelle Base 2007)"
+  },
+  {
+    "source_id": "HCP_I_I1432_DATA",
+    "url": "https://data.gov.ma/data/dataset/07ea2aae-e0f4-4551-b28e-bdab03351f8a/resource/0af5da24-0847-4803-92f7-f910dca96e21/download/i_i1432_data.xlsx",
+    "date_acces": "2026-12-28",
+    "status_code": 200,
+    "bytes": 3682,
+    "local_path": "01_raw/partie1_macro/hcp/hcp_i_i1432_data.xlsx",
+    "statut": "OK",
+    "notes": "CKAN: Dépenses de consommation finale des ménages aux prix courants (Annuelle Base 2007)"
+  },
+  {
+    "source_id": "HCP_I_I1449_DATA",
+    "url": "https://data.gov.ma/data/dataset/1df65104-a5f8-458e-8c9c-8673277846b5/resource/fe7870d3-97a6-445a-ba95-9efaf85e76d5/download/i_i1449_data.xlsx",
+    "date_acces": "2026-12-28",
+    "status_code": 200,
+    "bytes": 4165,
+    "local_path": "01_raw/partie1_macro/hcp/hcp_i_i1449_data.xlsx",
+    "statut": "OK",
+    "notes": "CKAN: Formation brut du capital fixe aux prix constants (Annuelle Base 2007)"
+  },
+  {
+    "source_id": "HCP_I_I1448_DATA",
+    "url": "https://data.gov.ma/data/dataset/f6ebe9b3-6654-44ff-bbb2-a9bc2d85c503/resource/fb7b22b0-f39a-48fb-90d6-94795f240d04/download/i_i1448_data.xlsx",
+    "date_acces": "2026-12-28",
+    "status_code": 200,
+    "bytes": 4175,
+    "local_path": "01_raw/partie1_macro/hcp/hcp_i_i1448_data.xlsx",
+    "statut": "OK",
+    "notes": "CKAN: Formation brut du capital fixe aux prix courants (Annuelle Base 2007)"
+  },
+  {
+    "source_id": "HCP_I_I1440_DATA",
+    "url": "https://data.gov.ma/data/dataset/7ebb25ae-c4bf-4fbf-a86a-65b6623848dc/resource/58dfc694-743c-44ab-8439-adf0589b940f/download/i_i1440_data.xlsx",
+    "date_acces": "2026-12-28",
+    "status_code": 200,
+    "bytes": 3672,
+    "local_path": "01_raw/partie1_macro/hcp/hcp_i_i1440_data.xlsx",
+    "statut": "OK",
+    "notes": "CKAN: Dépenses de consommation finale des Administrations publiques aux prix constants (Annuelle Base 2007)"
+  },
+  {
+    "source_id": "HCP_I_I1438_DATA",
+    "url": "https://data.gov.ma/data/dataset/47d4289e-46d2-41c2-b877-b06b9bc8e136/resource/9293deb0-6cc0-4058-98ec-568453e832c7/download/i_i1438_data.xlsx",
+    "date_acces": "2026-12-28",
+    "status_code": 200,
+    "bytes": 3671,
+    "local_path": "01_raw/partie1_macro/hcp/hcp_i_i1438_data.xlsx",
+    "statut": "OK",
+    "notes": "CKAN: Impôts sur les produits nets des subventions aux prix constants (Annuelle Base 2007)"
+  },
+  {
+    "source_id": "HCP_I_I1433_DATA",
+    "url": "https://data.gov.ma/data/dataset/15ad9358-4646-45f5-a5d7-3afc0bbee7ea/resource/c3fb23be-1b96-49d3-9bba-5841494f0037/download/i_i1433_data.xlsx",
+    "date_acces": "2026-12-28",
+    "status_code": 200,
+    "bytes": 3689,
+    "local_path": "01_raw/partie1_macro/hcp/hcp_i_i1433_data.xlsx",
+    "statut": "OK",
+    "notes": "CKAN: Dépenses de consommation finale des Administrations publiques aux prix courants (Annuelle Base 2007)"
+  },
+  {
+    "source_id": "HCP_I_I1431_DATA",
+    "url": "https://data.gov.ma/data/dataset/c79d8922-5988-4401-826f-534fa777f018/resource/94d15eb2-a507-471e-b4d3-d6fc0b9f8633/download/i_i1431_data.xlsx",
+    "date_acces": "2026-12-28",
+    "status_code": 200,
+    "bytes": 3675,
+    "local_path": "01_raw/partie1_macro/hcp/hcp_i_i1431_data.xlsx",
+    "statut": "OK",
+    "notes": "CKAN: Impôts sur les produits nets des subventions aux prix courants (Annuelle Base 2007)"
+  },
+  {
+    "source_id": "HCP_I_I4166_DATA",
+    "url": "https://data.gov.ma/data/dataset/7582f4fb-f157-414b-814a-4c1b474b8d87/resource/bd692621-d8ba-4463-8d43-e66c3313ae59/download/i_i4166_data.xlsx",
+    "date_acces": "2026-12-28",
+    "status_code": 200,
+    "bytes": 1129742,
+    "local_path": "01_raw/partie1_macro/hcp/hcp_i_i4166_data.xlsx",
+    "statut": "OK",
+    "notes": "CKAN: Indice des prix à la consommation (Mensuel) (Base 100 2017)"
+  },
+  {
+    "source_id": "HCP_I_I3981_DATA",
+    "url": "https://data.gov.ma/data/dataset/130f6b55-586d-441d-b36e-7b598cf7d97d/resource/9bb854cc-f2c2-4839-8738-63eda65f08f0/download/i_i3981_data.xlsx",
+    "date_acces": "2026-12-28",
+    "status_code": 200,
+    "bytes": 128275,
+    "local_path": "01_raw/partie1_macro/hcp/hcp_i_i3981_data.xlsx",
+    "statut": "OK",
+    "notes": "CKAN: Indice des prix à la consommation (Base 100 2017)"
+  },
+  {
+    "source_id": "HCP_INDICATEURS-MACRO-ECONOMIQUES_COMPTES_NATIONNAUX_FR",
+    "url": "https://data.gov.ma/data/fr/dataset/81c75ef7-4d14-46ea-a373-b4477a41701a/resource/56724f52-9f49-4f89-8ed8-a80466523d9a/download/indicateurs-macro-economiques_comptes_nationnaux_fr.xlsx",
+    "date_acces": "2026-12-28",
+    "status_code": 200,
+    "bytes": 96102,
+    "local_path": "01_raw/partie1_macro/hcp/hcp_indicateurs-macro-economiques_comptes_nationnaux_fr.xlsx",
+    "statut": "OK",
+    "notes": "CKAN: Indicateurs macro-économiques"
+  },
+  {
+    "source_id": "HCP_INDICATEURS-MACRO-ECONOMIQUES_COMPTES_NATIONNAUX_AR",
+    "url": "https://data.gov.ma/data/fr/dataset/81c75ef7-4d14-46ea-a373-b4477a41701a/resource/05fabddc-f6f6-4df6-b3a2-5bc3365046d1/download/indicateurs-macro-economiques_comptes_nationnaux_ar.xlsx",
+    "date_acces": "2026-12-28",
+    "status_code": 200,
+    "bytes": 95841,
+    "local_path": "01_raw/partie1_macro/hcp/hcp_indicateurs-macro-economiques_comptes_nationnaux_ar.xlsx",
+    "statut": "OK",
+    "notes": "CKAN: Indicateurs macro-économiques"
+  },
+  {
+    "source_id": "HCP_INDICATEURS-MACRO-ECONOMIQUES_COMPTES_NATIONNAUX_AR_2025",
+    "url": "https://data.gov.ma/data/fr/dataset/81c75ef7-4d14-46ea-a373-b4477a41701a/resource/22ac79e6-494f-4455-afcd-aa0a24955602/download/indicateurs-macro-economiques_comptes_nationnaux_ar_2025.xlsx",
+    "date_acces": "2026-12-28",
+    "status_code": 200,
+    "bytes": 70671,
+    "local_path": "01_raw/partie1_macro/hcp/hcp_indicateurs-macro-economiques_comptes_nationnaux_ar_2025.xlsx",
+    "statut": "OK",
+    "notes": "CKAN: Indicateurs macro-économiques"
+  },
+  {
+    "source_id": "HCP_INDICATEURS-MACRO-ECONOMIQUES_COMPTES_NATIONNAUX_FR_2025",
+    "url": "https://data.gov.ma/data/fr/dataset/81c75ef7-4d14-46ea-a373-b4477a41701a/resource/58fb8ab9-6fd6-4070-ba17-47af56a88f21/download/indicateurs-macro-economiques_comptes_nationnaux_fr_2025.xlsx",
+    "date_acces": "2026-12-28",
+    "status_code": 200,
+    "bytes": 64771,
+    "local_path": "01_raw/partie1_macro/hcp/hcp_indicateurs-macro-economiques_comptes_nationnaux_fr_2025.xlsx",
+    "statut": "OK",
+    "notes": "CKAN: Indicateurs macro-économiques"
+  },
+  {
+    "source_id": "MEF_COMPTES_NATIONAUX",
+    "url": "https://www.finances.gov.ma/Chiffres_stats/FR/comptes-nationaux.xls",
+    "date_acces": "2026-12-28",
+    "status_code": 200,
+    "bytes": 685568,
+    "local_path": "01_raw/partie1_macro/dtfe_mef/mef_comptes-nationaux.xls",
+    "statut": "OK",
+    "notes": "Portail statistiques économiques et financières MEF"
+  },
+  {
+    "source_id": "MEF_FINANCES_PUBLIQUES",
+    "url": "https://www.finances.gov.ma/Chiffres_stats/FR/finances-publiques.xls",
+    "date_acces": "2026-12-28",
+    "status_code": 200,
+    "bytes": 165376,
+    "local_path": "01_raw/partie1_macro/dtfe_mef/mef_finances-publiques.xls",
+    "statut": "OK",
+    "notes": "Portail statistiques économiques et financières MEF"
+  },
+  {
+    "source_id": "MEF_DETTE_TRESOR_TRIMESTRIEL",
+    "url": "https://www.finances.gov.ma/Chiffres_stats/FR/dette-tresor-trimestriel.xls",
+    "date_acces": "2026-12-28",
+    "status_code": 200,
+    "bytes": 172544,
+    "local_path": "01_raw/partie1_macro/dtfe_mef/mef_dette-tresor-trimestriel.xls",
+    "statut": "OK",
+    "notes": "Portail statistiques économiques et financières MEF"
+  },
+  {
+    "source_id": "MEF_DETTE_BRUTE_TRIMESTRIEL",
+    "url": "https://www.finances.gov.ma/Chiffres_stats/FR/dette-brute-trimestriel.xls",
+    "date_acces": "2026-12-28",
+    "status_code": 200,
+    "bytes": 143360,
+    "local_path": "01_raw/partie1_macro/dtfe_mef/mef_dette-brute-trimestriel.xls",
+    "statut": "OK",
+    "notes": "Portail statistiques économiques et financières MEF"
+  },
+  {
+    "source_id": "MEF_DETTE_EXTERIEURE_PUBLIQUE_ANNUEL",
+    "url": "https://www.finances.gov.ma/Chiffres_stats/FR/dette-exterieure-publique-annuel.xls",
+    "date_acces": "2026-12-28",
+    "status_code": 200,
+    "bytes": 74240,
+    "local_path": "01_raw/partie1_macro/dtfe_mef/mef_dette-exterieure-publique-annuel.xls",
+    "statut": "OK",
+    "notes": "Portail statistiques économiques et financières MEF"
+  },
+  {
+    "source_id": "MEF_MONNAIE_CREDIT",
+    "url": "https://www.finances.gov.ma/Chiffres_stats/FR/monnaie-credit.xls",
+    "date_acces": "2026-12-28",
+    "status_code": 200,
+    "bytes": 165376,
+    "local_path": "01_raw/partie1_macro/dtfe_mef/mef_monnaie-credit.xls",
+    "statut": "OK",
+    "notes": "Portail statistiques économiques et financières MEF"
+  },
+  {
+    "source_id": "MEF_MARCHE_MONETAIRE_BOURSIER",
+    "url": "https://www.finances.gov.ma/Chiffres_stats/FR/marche_monetaire-boursier.xls",
+    "date_acces": "2026-12-28",
+    "status_code": 200,
+    "bytes": 165376,
+    "local_path": "01_raw/partie1_macro/dtfe_mef/mef_marche_monetaire-boursier.xls",
+    "statut": "OK",
+    "notes": "Portail statistiques économiques et financières MEF"
+  },
+  {
+    "source_id": "MEF_SCRT_NOV_2026",
+    "url": "https://www.finances.gov.ma/Publication/dtfe/2026/SCRT_Novembre-2026.pdf",
+    "date_acces": "2026-12-28",
+    "status_code": 200,
+    "bytes": 749189,
+    "local_path": "01_raw/partie1_macro/dtfe_mef/mef_scrt_novembre_2026.pdf",
+    "statut": "OK",
+    "notes": "Situation des Charges et Ressources du Trésor (DTFE)"
+  },
+  {
+    "source_id": "MEF_SCRT_DEC_2025",
+    "url": "https://www.finances.gov.ma/Publication/dtfe/2025/SCRT_Decembre-2025.pdf",
+    "date_acces": "2026-12-28",
+    "status_code": null,
+    "bytes": 0,
+    "local_path": "01_raw/partie1_macro/dtfe_mef/mef_scrt_decembre_2025.pdf",
+    "statut": "ERR",
+    "notes": "Situation des Charges et Ressources du Trésor (DTFE) | Failed https://www.finances.gov.ma/Publication/dtfe/2025/SCRT_Decembre-2025.pdf: HTTP 404"
+  },
+  {
+    "source_id": "MEF_SCRT_DEC_2025_V2",
+    "url": "https://www.finances.gov.ma/Publication/dtfe/2026/SCRT_Decembre-2025.pdf",
+    "date_acces": "2026-12-28",
+    "status_code": null,
+    "bytes": 0,
+    "local_path": "01_raw/partie1_macro/dtfe_mef/mef_scrt_decembre_2025_v2.pdf",
+    "statut": "ERR",
+    "notes": "Situation des Charges et Ressources du Trésor (DTFE) | Failed https://www.finances.gov.ma/Publication/dtfe/2026/SCRT_Decembre-2025.pdf: HTTP 404"
+  },
+  {
+    "source_id": "MEF_SCRT_DEC_2024",
+    "url": "https://www.finances.gov.ma/Publication/dtfe/2025/SCRT_Decembre-2024.pdf",
+    "date_acces": "2026-12-28",
+    "status_code": null,
+    "bytes": 0,
+    "local_path": "01_raw/partie1_macro/dtfe_mef/mef_scrt_decembre_2024.pdf",
+    "statut": "ERR",
+    "notes": "Situation des Charges et Ressources du Trésor (DTFE) | Failed https://www.finances.gov.ma/Publication/dtfe/2025/SCRT_Decembre-2024.pdf: HTTP 404"
+  },
+  {
+    "source_id": "MEF_SCRT_DEC_2024_V2",
+    "url": "https://www.finances.gov.ma/Publication/dtfe/2024/SCRT_Decembre-2024.pdf",
+    "date_acces": "2026-12-28",
+    "status_code": null,
+    "bytes": 0,
+    "local_path": "01_raw/partie1_macro/dtfe_mef/mef_scrt_decembre_2024_v2.pdf",
+    "statut": "ERR",
+    "notes": "Situation des Charges et Ressources du Trésor (DTFE) | Failed https://www.finances.gov.ma/Publication/dtfe/2024/SCRT_Decembre-2024.pdf: HTTP 404"
+  },
+  {
+    "source_id": "MEF_PLF2027_NP",
+    "url": "https://www.finances.gov.ma/Publication/db/2027/Note-presentation_Fr.pdf",
+    "date_acces": "2026-12-28",
+    "status_code": 200,
+    "bytes": 5852709,
+    "local_path": "01_raw/partie1_macro/dtfe_mef/mef_plf2027_note_presentation.pdf",
+    "statut": "OK",
+    "notes": "PLF 2027 Note de présentation"
+  },
+  {
+    "source_id": "MEF_PLF2027_REF",
+    "url": "https://www.finances.gov.ma/Publication/db/2027/Rapport-economique-financier_Fr.pdf",
+    "date_acces": "2026-12-28",
+    "status_code": 200,
+    "bytes": 3081994,
+    "local_path": "01_raw/partie1_macro/dtfe_mef/mef_plf2027_ref.pdf",
+    "statut": "OK",
+    "notes": "PLF 2027 Rapport économique et financier"
+  },
+  {
+    "source_id": "MEF_PLF2027_REBCMT",
+    "url": "https://www.finances.gov.ma/Publication/db/2025/REBCMT-PLF2027VF.pdf",
+    "date_acces": "2026-12-28",
+    "status_code": 200,
+    "bytes": 3418806,
+    "local_path": "01_raw/partie1_macro/dtfe_mef/mef_plf2027_rebcmt.pdf",
+    "statut": "OK",
+    "notes": "PLF 2027 Rapport exécution budgétaire & cadrage MT"
+  },
+  {
+    "source_id": "MEF_PLF2026_NP",
+    "url": "https://www.finances.gov.ma/Publication/db/2026/note-presentation_Fr.pdf",
+    "date_acces": "2026-12-28",
+    "status_code": 200,
+    "bytes": 4024105,
+    "local_path": "01_raw/partie1_macro/dtfe_mef/mef_plf2026_note_presentation.pdf",
+    "statut": "OK",
+    "notes": "PLF 2026 Note de présentation"
+  },
+  {
+    "source_id": "MEF_PLF2026_REF",
+    "url": "https://www.finances.gov.ma/Publication/db/2026/Rapport-economique-financier_Fr.pdf",
+    "date_acces": "2026-12-28",
+    "status_code": 200,
+    "bytes": 4540419,
+    "local_path": "01_raw/partie1_macro/dtfe_mef/mef_plf2026_ref.pdf",
+    "statut": "OK",
+    "notes": "PLF 2026 Rapport économique et financier"
+  }
+]

@@ -1,0 +1,46 @@
+[
+  {
+    "source_id": "HCP_NOTE_CONJ_49_1",
+    "url": "https://www.hcp.ma/file/249247/",
+    "page_url": "https://www.hcp.ma/Note-de-conjoncture-N-49-Octobre-2026_a4354.html",
+    "date_acces": "2026-12-28",
+    "status_code": 200,
+    "bytes": 1453337,
+    "local_path": "01_raw/partie1_macro/hcp/hcp_note_conjoncture_49_oct2026_1.pdf",
+    "statut": "OK",
+    "notes": "Content-Type=application/pdf"
+  },
+  {
+    "source_id": "HCP_CN_SI_2025_1",
+    "url": "https://www.hcp.ma/file/249860/",
+    "page_url": "https://www.hcp.ma/Note-d-information-relative-aux-comptes-nationaux-des-secteurs-institutionnels-de-l-annee-2025_a4377.html",
+    "date_acces": "2026-12-28",
+    "status_code": 200,
+    "bytes": 903540,
+    "local_path": "01_raw/partie1_macro/hcp/hcp_note_comptes_si_2025_1.pdf",
+    "statut": "OK",
+    "notes": "Content-Type=application/pdf"
+  },
+  {
+    "source_id": "HCP_BEE_2027_1",
+    "url": "https://www.hcp.ma/file/248542/",
+    "page_url": "https://www.hcp.ma/Budget-economique-exploratoire-2027-Perspectives-economiques-pour-les-annees-2026-et-2027-Juillet-2026_a4338.html",
+    "date_acces": "2026-12-28",
+    "status_code": 200,
+    "bytes": 1579085,
+    "local_path": "01_raw/partie1_macro/hcp/hcp_budget_economique_exploratoire_2027_1.pdf",
+    "statut": "OK",
+    "notes": "Content-Type=application/pdf"
+  },
+  {
+    "source_id": "HCP_BEE_2027_2",
+    "url": "https://www.hcp.ma/file/248541/",
+    "page_url": "https://www.hcp.ma/Budget-economique-exploratoire-2027-Perspectives-economiques-pour-les-annees-2026-et-2027-Juillet-2026_a4338.html",
+    "date_acces": "2026-12-28",
+    "status_code": 200,
+    "bytes": 1751680,
+    "local_path": "01_raw/partie1_macro/hcp/hcp_budget_economique_exploratoire_2027_2.pdf",
+    "statut": "OK",
+    "notes": "Content-Type=application/pdf"
+  }
+]

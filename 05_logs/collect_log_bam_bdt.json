@@ -1,0 +1,32 @@
+[
+  {
+    "source_id": "BAM_BDT_REF_TV",
+    "url": "https://www.bkam.ma/export/blockcsv/643787/b37ec0be313cee98b3d26d79078b556f/2063502009d1003e0e82bbc125bbedd1?block=2063502009d1003e0e82bbc125bbedd1",
+    "date_acces": "2026-12-28",
+    "status_code": 200,
+    "bytes": 810,
+    "local_path": "01_raw/partie1_macro/bam/bam_bdt_ref_taux_variables.csv",
+    "statut": "OK",
+    "notes": "2 blocs trouvés"
+  },
+  {
+    "source_id": "BAM_BDT_SECONDAIRE",
+    "url": "https://www.bkam.ma/export/blockcsv/2340/c3367fcefc5f524397748201aee5dab8/e1d6b9bbf87f86f8ba53e8518e882982?block=e1d6b9bbf87f86f8ba53e8518e882982",
+    "date_acces": "2026-12-28",
+    "status_code": 200,
+    "bytes": 258263,
+    "local_path": "01_raw/partie1_macro/bam/bam_bdt_courbe_secondaire_eom_raw.csv",
+    "statut": "OK",
+    "notes": "start_year=2003, months_ok=284, new_rows=4637"
+  },
+  {
+    "source_id": "BAM_BDT_ADJUDICATIONS",
+    "url": "https://www.bkam.ma/export/blockcsv/1776/c84c024076969f9a943da18ad33b34d5/f8d362b3c0ed59471cdd44431682a04a?block=f8d362b3c0ed59471cdd44431682a04a",
+    "date_acces": "2026-12-28",
+    "status_code": 200,
+    "bytes": 52104,
+    "local_path": "01_raw/partie1_macro/bam/bam_bdt_adjudications_raw.csv",
+    "statut": "OK",
+    "notes": "Lignes collectées sur lundis 2024-2026: 673"
+  }
+]

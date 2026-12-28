@@ -1,0 +1,184 @@
+# Audit Qualité & Couverture — Sprint 1A (Partie 1 : Macroéconomie, Politique Monétaire & Marchés)
+
+**Date d'audit** : 2026-12-28
+**Périmètre** : 5 tables CSV nettoyées dans `02_clean/partie1_macro/` (`UTF-8`, séparateur `,`, valeurs manquantes `NA`).
+**Sources** : Bank Al-Maghrib (`bkam.ma`), HCP (`data.gov.ma` & `hcp.ma`), MEF/DTFE (`finances.gov.ma`).
+
+## 1. Contrôles de cohérence et d'intégrité
+
+- `macro_annuel.csv` : 27 lignes, 31 colonnes, doublons sur `annee` = **0**
+- `macro_trimestriel.csv` : 79 lignes, 35 colonnes, doublons sur `trimestre` = **0**
+- `monetaire_mensuel.csv` : 324 lignes, 32 colonnes, doublons sur `date` = **0**
+- `taux_marches.csv` : 324 lignes, 31 colonnes, doublons sur `date` = **0**
+- `projections_officielles.csv` : 53 lignes, 10 colonnes (format long multi-institutions)
+- **Crédit par objet vs Total (2026-10-31)** : les 5 objets majeurs + CES couvrent **85.5%** du total (1,323,611 MDH ; écart = créances diverses à caractère financier/affacturage).
+- **Crédit par secteur vs Total (2026-10-31)** : SNF pub + SNF priv + Ménages + ASF couvrent **94.1%** du total (écart = administrations locales + ISBLSM).
+- **PIB réel Base 2014 (2023)** : calculé depuis `i_i4271` = **3.79%** vs officiel HCP BEE 2027 / BAM RPM T4 2026 = **3.8%**.
+- **PIB réel Base 2014 (2024)** : calculé depuis `i_i4271` = **4.36%** vs officiel HCP BEE 2027 / BAM RPM T4 2026 = **4.4%**.
+- **PIB réel Base 2014 (2025)** : calculé depuis `i_i4271` = **4.86%** vs officiel HCP BEE 2027 / BAM RPM T4 2026 = **4.9%**.
+- **PIB nominal 2025 (Base 2014)** : `i_i4272` = **1,720,201 MDH** vs Note HCP Comptes SI 2025 = **1 720 201 MDH**.
+- **Plage taux courbe secondaire BDT** : min = **1.347%**, max = **5.944%** (attendu 0%–15%).
+- **Taux débiteur global post-2018 (2026-Q3)** : extrait PDF = **4.57%** (vs RPM T4 2026 p.31 : **4,57%** pour T3-2026).
+
+## 2. Tableau exhaustif de couverture par variable
+
+| table | colonne | date_debut | date_fin | nb_obs | nb_na | source |
+|---|---|---|---|---:|---:|---|
+| `macro_annuel.csv` | `pib_nominal_b2014_mdh` | 2014 | 2025 | 12 | 15 | HCP Base 2014 (data.gov.ma i_i4268/4271/4272/4275/4276/4277) |
+| `macro_annuel.csv` | `pib_reel_croiss_b2014_pct` | 2015 | 2025 | 11 | 16 | HCP Base 2014 (data.gov.ma i_i4268/4271/4272/4275/4276/4277) |
+| `macro_annuel.csv` | `va_agricole_croiss_b2014_pct` | 2015 | 2025 | 11 | 16 | HCP Base 2014 (data.gov.ma i_i4268/4271/4272/4275/4276/4277) |
+| `macro_annuel.csv` | `va_non_agricole_croiss_b2014_pct` | 2015 | 2025 | 11 | 16 | HCP Base 2014 (data.gov.ma i_i4268/4271/4272/4275/4276/4277) |
+| `macro_annuel.csv` | `fbcf_nominal_b2014_mdh` | 2014 | 2025 | 12 | 15 | HCP Base 2014 (data.gov.ma i_i4268/4271/4272/4275/4276/4277) |
+| `macro_annuel.csv` | `taux_investissement_fbcf_b2014_pct` | 2014 | 2025 | 12 | 15 | HCP Base 2014 (data.gov.ma i_i4268/4271/4272/4275/4276/4277) |
+| `macro_annuel.csv` | `epargne_nationale_b2014_mdh` | 2014 | 2025 | 12 | 15 | HCP Base 2014 (data.gov.ma i_i4268/4271/4272/4275/4276/4277) |
+| `macro_annuel.csv` | `taux_epargne_b2014_pct` | 2014 | 2025 | 12 | 15 | HCP Base 2014 (data.gov.ma i_i4268/4271/4272/4275/4276/4277) |
+| `macro_annuel.csv` | `taux_investissement_fbc_b2014_pct` | 2014 | 2025 | 12 | 15 | HCP Base 2014 (data.gov.ma i_i4268/4271/4272/4275/4276/4277) |
+| `macro_annuel.csv` | `capacite_besoin_fin_b2014_pct_pib` | 2014 | 2025 | 12 | 15 | HCP Base 2014 (data.gov.ma i_i4268/4271/4272/4275/4276/4277) |
+| `macro_annuel.csv` | `demande_interieure_b2014_mdh` | 2014 | 2025 | 12 | 15 | HCP Base 2014 (data.gov.ma i_i4268/4271/4272/4275/4276/4277) |
+| `macro_annuel.csv` | `demande_interieure_croiss_b2014_pct` | 2015 | 2025 | 11 | 16 | HCP Base 2014 (data.gov.ma i_i4268/4271/4272/4275/4276/4277) |
+| `macro_annuel.csv` | `pib_nominal_b2007_mdh` | 2007 | 2019 | 13 | 14 | HCP Base 2007 (data.gov.ma i_i1448/3161/3162/3211) |
+| `macro_annuel.csv` | `pib_reel_croiss_b2007_pct` | 2008 | 2020 | 13 | 14 | HCP Base 2007 (data.gov.ma i_i1448/3161/3162/3211) |
+| `macro_annuel.csv` | `va_agricole_croiss_b2007_pct` | 2008 | 2020 | 13 | 14 | HCP Base 2007 (data.gov.ma i_i1448/3161/3162/3211) |
+| `macro_annuel.csv` | `va_non_agricole_croiss_b2007_pct` | 2008 | 2020 | 13 | 14 | HCP Base 2007 (data.gov.ma i_i1448/3161/3162/3211) |
+| `macro_annuel.csv` | `fbcf_nominal_b2007_mdh` | 2007 | 2020 | 14 | 13 | HCP Base 2007 (data.gov.ma i_i1448/3161/3162/3211) |
+| `macro_annuel.csv` | `taux_investissement_b2007_pct` | 2007 | 2019 | 13 | 14 | HCP Base 2007 (data.gov.ma i_i1448/3161/3162/3211) |
+| `macro_annuel.csv` | `ipc_ga_moy_annuelle_pct` | 2018 | 2024 | 7 | 20 | BAM (inflation et inflation sous-jacente, moy. 12 mois) |
+| `macro_annuel.csv` | `inflation_sous_jacente_moy_annuelle_pct` | 2018 | 2025 | 8 | 19 | BAM (inflation et inflation sous-jacente, moy. 12 mois) |
+| `macro_annuel.csv` | `dette_tresor_totale_mdh` | 2007 | 2025 | 19 | 8 | MEF/DTFE (2007-2022 xls) + BAM RPM T4 2026 Tab 4.4 (2023-2025) |
+| `macro_annuel.csv` | `dette_tresor_interieure_mdh` | 2007 | 2025 | 19 | 8 | MEF/DTFE (2007-2022 xls) + BAM RPM T4 2026 Tab 4.4 (2023-2025) |
+| `macro_annuel.csv` | `dette_tresor_exterieure_mdh` | 2007 | 2025 | 19 | 8 | MEF/DTFE (2007-2022 xls) + BAM RPM T4 2026 Tab 4.4 (2023-2025) |
+| `macro_annuel.csv` | `dette_tresor_pct_pib_b2014` | 2014 | 2025 | 12 | 15 | MEF/DTFE (2007-2022 xls) + BAM RPM T4 2026 Tab 4.4 (2023-2025) |
+| `macro_annuel.csv` | `solde_budgetaire_mdh` | 2009 | 2024 | 16 | 11 | MEF (finances-publiques.xls 2009-2024) + RPM T4 2026/HCP BEE 2027 (2025) |
+| `macro_annuel.csv` | `solde_budgetaire_pct_pib` | 2009 | 2025 | 17 | 10 | MEF (finances-publiques.xls 2009-2024) + RPM T4 2026/HCP BEE 2027 (2025) |
+| `macro_annuel.csv` | `bdt_adj_propose_annuel_mdh` | 2024 | 2026 | 3 | 24 | BAM (blockcsv adjudications BDT 2024-2026) |
+| `macro_annuel.csv` | `bdt_adj_levees_brutes_annuel_mdh` | 2024 | 2026 | 3 | 24 | BAM (blockcsv adjudications BDT 2024-2026) |
+| `macro_annuel.csv` | `bdt_adj_taux_couverture_annuel_x` | 2024 | 2026 | 3 | 24 | BAM (blockcsv adjudications BDT 2024-2026) |
+| `macro_trimestriel.csv` | `pib_nominal_b2014_mdh` | 2014-Q1 | 2026-Q2 | 50 | 29 | HCP Base 2014 trimestriel (i_i4275/4276/4277/4279) |
+| `macro_trimestriel.csv` | `fbcf_nominal_b2014_mdh` | 2014-Q1 | 2026-Q2 | 50 | 29 | HCP Base 2014 trimestriel (i_i4275/4276/4277/4279) |
+| `macro_trimestriel.csv` | `pib_vol_chaine_cvs_b2014_mdh` | 2014-Q1 | 2026-Q2 | 50 | 29 | HCP Base 2014 trimestriel (i_i4275/4276/4277/4279) |
+| `macro_trimestriel.csv` | `pib_reel_ga_b2014_pct` | 2015-Q1 | 2026-Q2 | 46 | 33 | HCP Base 2014 trimestriel (i_i4275/4276/4277/4279) |
+| `macro_trimestriel.csv` | `demande_interieure_vol_cvs_b2014_mdh` | 2014-Q1 | 2026-Q2 | 50 | 29 | HCP Base 2014 trimestriel (i_i4275/4276/4277/4279) |
+| `macro_trimestriel.csv` | `demande_interieure_ga_b2014_pct` | 2015-Q1 | 2026-Q2 | 46 | 33 | HCP Base 2014 trimestriel (i_i4275/4276/4277/4279) |
+| `macro_trimestriel.csv` | `fbc_vol_cvs_b2014_mdh` | 2014-Q1 | 2026-Q2 | 50 | 29 | HCP Base 2014 trimestriel (i_i4275/4276/4277/4279) |
+| `macro_trimestriel.csv` | `fbc_ga_b2014_pct` | 2015-Q1 | 2026-Q2 | 46 | 33 | HCP Base 2014 trimestriel (i_i4275/4276/4277/4279) |
+| `macro_trimestriel.csv` | `va_agricole_vol_cvs_b2014_mdh` | 2014-Q1 | 2026-Q2 | 50 | 29 | HCP Base 2014 trimestriel (i_i4275/4276/4277/4279) |
+| `macro_trimestriel.csv` | `va_agricole_ga_b2014_pct` | 2015-Q1 | 2026-Q2 | 46 | 33 | HCP Base 2014 trimestriel (i_i4275/4276/4277/4279) |
+| `macro_trimestriel.csv` | `va_non_agricole_vol_cvs_b2014_mdh` | 2014-Q1 | 2026-Q2 | 50 | 29 | HCP Base 2014 trimestriel (i_i4275/4276/4277/4279) |
+| `macro_trimestriel.csv` | `va_non_agricole_ga_b2014_pct` | 2015-Q1 | 2026-Q2 | 46 | 33 | HCP Base 2014 trimestriel (i_i4275/4276/4277/4279) |
+| `macro_trimestriel.csv` | `rnbd_b2014_mdh` | 2014-Q1 | 2026-Q2 | 50 | 29 | HCP Base 2014 trimestriel (i_i4275/4276/4277/4279) |
+| `macro_trimestriel.csv` | `epargne_nationale_b2014_mdh` | 2014-Q1 | 2026-Q2 | 50 | 29 | HCP Base 2014 trimestriel (i_i4275/4276/4277/4279) |
+| `macro_trimestriel.csv` | `taux_epargne_b2014_pct` | 2014-Q1 | 2026-Q2 | 50 | 29 | HCP Base 2014 trimestriel (i_i4275/4276/4277/4279) |
+| `macro_trimestriel.csv` | `capacite_besoin_fin_b2014_pct_pib` | 2014-Q1 | 2026-Q2 | 50 | 29 | HCP Base 2014 trimestriel (i_i4275/4276/4277/4279) |
+| `macro_trimestriel.csv` | `dette_tresor_totale_mdh` | 2007-Q1 | 2022-Q4 | 64 | 15 | MEF/DTFE (dette-tresor-trimestriel.xls) |
+| `macro_trimestriel.csv` | `dette_tresor_interieure_mdh` | 2007-Q1 | 2022-Q4 | 64 | 15 | MEF/DTFE (dette-tresor-trimestriel.xls) |
+| `macro_trimestriel.csv` | `dette_tresor_exterieure_mdh` | 2007-Q1 | 2022-Q4 | 64 | 15 | MEF/DTFE (dette-tresor-trimestriel.xls) |
+| `macro_trimestriel.csv` | `taux_deb_global_pre2018_pct` | 2010-Q1 | 2017-Q4 | 32 | 47 | BAM (série taux débiteurs pré-réforme 2010-2017) |
+| `macro_trimestriel.csv` | `taux_deb_tresorerie_pre2018_pct` | 2010-Q1 | 2017-Q4 | 32 | 47 | BAM (série taux débiteurs pré-réforme 2010-2017) |
+| `macro_trimestriel.csv` | `taux_deb_equipement_pre2018_pct` | 2010-Q1 | 2017-Q4 | 32 | 47 | BAM (série taux débiteurs pré-réforme 2010-2017) |
+| `macro_trimestriel.csv` | `taux_deb_immobilier_pre2018_pct` | 2010-Q1 | 2017-Q4 | 32 | 47 | BAM (série taux débiteurs pré-réforme 2010-2017) |
+| `macro_trimestriel.csv` | `taux_deb_conso_pre2018_pct` | 2010-Q1 | 2017-Q4 | 32 | 47 | BAM (série taux débiteurs pré-réforme 2010-2017) |
+| `macro_trimestriel.csv` | `taux_deb_global_m2018_pct` | 2018-Q2 | 2026-Q3 | 34 | 45 | BAM (9 PDF enquête taux débiteurs T4-2018..T3-2026) |
+| `macro_trimestriel.csv` | `taux_deb_tresorerie_m2018_pct` | 2018-Q2 | 2026-Q3 | 34 | 45 | BAM (9 PDF enquête taux débiteurs T4-2018..T3-2026) |
+| `macro_trimestriel.csv` | `taux_deb_equipement_m2018_pct` | 2018-Q2 | 2026-Q3 | 34 | 45 | BAM (9 PDF enquête taux débiteurs T4-2018..T3-2026) |
+| `macro_trimestriel.csv` | `taux_deb_immobilier_m2018_pct` | 2018-Q2 | 2026-Q3 | 34 | 45 | BAM (9 PDF enquête taux débiteurs T4-2018..T3-2026) |
+| `macro_trimestriel.csv` | `taux_deb_conso_m2018_pct` | 2018-Q2 | 2026-Q3 | 34 | 45 | BAM (9 PDF enquête taux débiteurs T4-2018..T3-2026) |
+| `macro_trimestriel.csv` | `taux_deb_particuliers_m2018_pct` | 2018-Q2 | 2026-Q3 | 34 | 45 | BAM (9 PDF enquête taux débiteurs T4-2018..T3-2026) |
+| `macro_trimestriel.csv` | `taux_deb_tpme_m2018_pct` | 2018-Q2 | 2026-Q3 | 34 | 45 | BAM (9 PDF enquête taux débiteurs T4-2018..T3-2026) |
+| `macro_trimestriel.csv` | `taux_deb_enf_m2018_pct` | 2021-Q4 | 2026-Q3 | 20 | 59 | BAM (9 PDF enquête taux débiteurs T4-2018..T3-2026) |
+| `macro_trimestriel.csv` | `taux_deb_ge_m2018_pct` | 2021-Q4 | 2026-Q3 | 20 | 59 | BAM (9 PDF enquête taux débiteurs T4-2018..T3-2026) |
+| `monetaire_mensuel.csv` | `m3_mdh` | 2001-12-31 | 2026-10-31 | 299 | 25 | BAM T06 (Agrégats de monnaie) |
+| `monetaire_mensuel.csv` | `circulation_fiduciaire_mdh` | 2001-12-31 | 2026-10-31 | 299 | 25 | BAM T06 (Agrégats de monnaie) |
+| `monetaire_mensuel.csv` | `aor_mdh` | 2001-12-31 | 2026-10-31 | 299 | 25 | BAM T08 (Contreparties de M3) |
+| `monetaire_mensuel.csv` | `aen_mdh` | 2001-12-31 | 2026-10-31 | 299 | 25 | BAM T08 (Contreparties de M3) |
+| `monetaire_mensuel.csv` | `cnac_mdh` | 2001-12-31 | 2026-10-31 | 299 | 25 | BAM T08 (Contreparties de M3) |
+| `monetaire_mensuel.csv` | `creances_economie_mdh` | 2001-12-31 | 2026-10-31 | 299 | 25 | BAM T08 (Contreparties de M3) |
+| `monetaire_mensuel.csv` | `banques_total_actif_mdh` | 2001-12-31 | 2026-10-31 | 299 | 25 | BAM T03 (Compte de patrimoine des banques) |
+| `monetaire_mensuel.csv` | `banques_titres_ac_bdt_mdh` | 2001-12-31 | 2026-10-31 | 299 | 25 | BAM T10 (Créances nettes sur l'AC — BDT banques) |
+| `monetaire_mensuel.csv` | `banques_depots_bam_mdh` | 2001-12-31 | 2026-10-31 | 299 | 25 | BAM T03 (Compte de patrimoine des banques) |
+| `monetaire_mensuel.csv` | `bam_creances_banques_mdh` | 2001-12-31 | 2026-10-31 | 299 | 25 | BAM T01 (Compte de patrimoine de BAM) |
+| `monetaire_mensuel.csv` | `credit_total_mdh` | 2001-12-31 | 2026-10-31 | 299 | 25 | BAM T12 (Crédit bancaire par objet économique) |
+| `monetaire_mensuel.csv` | `credit_tresorerie_mdh` | 2001-12-31 | 2026-10-31 | 299 | 25 | BAM T12 (Crédit bancaire par objet économique) |
+| `monetaire_mensuel.csv` | `credit_equipement_mdh` | 2001-12-31 | 2026-10-31 | 299 | 25 | BAM T12 (Crédit bancaire par objet économique) |
+| `monetaire_mensuel.csv` | `credit_immobilier_mdh` | 2001-12-31 | 2026-10-31 | 299 | 25 | BAM T12 (Crédit bancaire par objet économique) |
+| `monetaire_mensuel.csv` | `credit_conso_mdh` | 2001-12-31 | 2026-10-31 | 299 | 25 | BAM T12 (Crédit bancaire par objet économique) |
+| `monetaire_mensuel.csv` | `credit_ces_mdh` | 2001-12-31 | 2026-10-31 | 299 | 25 | BAM T12 (Crédit bancaire par objet économique) |
+| `monetaire_mensuel.csv` | `taux_ces_pct` | 2001-12-31 | 2026-10-31 | 299 | 25 | BAM T12 (Crédit bancaire par objet économique) |
+| `monetaire_mensuel.csv` | `credit_snf_publiques_mdh` | 2001-12-31 | 2026-10-31 | 299 | 25 | BAM T13 (Crédit bancaire par secteur institutionnel) |
+| `monetaire_mensuel.csv` | `credit_snf_privees_mdh` | 2001-12-31 | 2026-10-31 | 299 | 25 | BAM T13 (Crédit bancaire par secteur institutionnel) |
+| `monetaire_mensuel.csv` | `credit_menages_mdh` | 2001-12-31 | 2026-10-31 | 299 | 25 | BAM T13 (Crédit bancaire par secteur institutionnel) |
+| `monetaire_mensuel.csv` | `credit_asf_mdh` | 2001-12-31 | 2026-10-31 | 299 | 25 | BAM T13 (Crédit bancaire par secteur institutionnel) |
+| `monetaire_mensuel.csv` | `depots_dav_mdh` | 2001-12-31 | 2026-10-31 | 299 | 25 | BAM T06 (Agrégats de monnaie) |
+| `monetaire_mensuel.csv` | `depots_carnet_mdh` | 2001-12-31 | 2026-10-31 | 299 | 25 | BAM T06 (Agrégats de monnaie) |
+| `monetaire_mensuel.csv` | `depots_dat_mdh` | 2001-12-31 | 2026-10-31 | 299 | 25 | BAM T06 (Agrégats de monnaie) |
+| `monetaire_mensuel.csv` | `depots_bancaires_total_mdh` | 2001-12-31 | 2026-10-31 | 299 | 25 | BAM T06 (Agrégats de monnaie) |
+| `monetaire_mensuel.csv` | `opcvm_monetaires_encours_mdh` | 2005-01-31 | 2026-10-31 | 262 | 62 | BAM T05 (OPCVM monétaires — actif total) |
+| `monetaire_mensuel.csv` | `opcvm_obligations_encours_mdh` | 2011-12-31 | 2026-10-31 | 177 | 147 | BAM T26 (OPCVM obligations — actif total) |
+| `monetaire_mensuel.csv` | `ipc_indice_b2017` | 2017-01-31 | 2026-08-31 | 116 | 208 | HCP IPC Base 100 2017 (data.gov.ma i_i4166) |
+| `monetaire_mensuel.csv` | `ipc_ga_hcp_calc_pct` | 2018-01-31 | 2026-08-31 | 104 | 220 | HCP IPC Base 100 2017 (glissement annuel calculé depuis i_i4166) |
+| `monetaire_mensuel.csv` | `ipc_ga_pct` | 2018-01-31 | 2026-11-30 | 105 | 219 | BAM (inflation et inflation sous-jacente) |
+| `monetaire_mensuel.csv` | `inflation_sous_jacente_ga_pct` | 2018-01-31 | 2026-11-30 | 107 | 217 | BAM (inflation et inflation sous-jacente) |
+| `taux_marches.csv` | `taux_directeur_pct` | 2006-12-31 | 2026-12-31 | 241 | 83 | BAM (Historique décisions politique monétaire) |
+| `taux_marches.csv` | `reserve_obligatoire_pct` | 2006-12-31 | 2026-12-31 | 241 | 83 | BAM (Historique décisions politique monétaire) |
+| `taux_marches.csv` | `tmp_interbancaire_moy_pct` | 2001-01-31 | 2026-12-31 | 312 | 12 | BAM (Marché monétaire interbancaire quotidien) |
+| `taux_marches.csv` | `tmp_interbancaire_eom_pct` | 2001-01-31 | 2026-12-31 | 312 | 12 | BAM (Marché monétaire interbancaire quotidien) |
+| `taux_marches.csv` | `monia_moy_pct` | 2020-01-31 | 2026-12-31 | 84 | 240 | BAM (Indice MONIA quotidien) |
+| `taux_marches.csv` | `monia_eom_pct` | 2020-01-31 | 2026-12-31 | 84 | 240 | BAM (Indice MONIA quotidien) |
+| `taux_marches.csv` | `interventions_avances_7j_moy_mdh` | 2005-02-28 | 2026-12-31 | 232 | 92 | BAM (Encours des interventions quotidien, moy. mensuelle) |
+| `taux_marches.csv` | `interventions_reprises_7j_moy_mdh` | 2005-02-28 | 2026-12-31 | 232 | 92 | BAM (Encours des interventions quotidien, moy. mensuelle) |
+| `taux_marches.csv` | `interventions_avances_24h_moy_mdh` | 2005-02-28 | 2026-12-31 | 232 | 92 | BAM (Encours des interventions quotidien, moy. mensuelle) |
+| `taux_marches.csv` | `interventions_facilites_depots_24h_moy_mdh` | 2005-02-28 | 2026-12-31 | 232 | 92 | BAM (Encours des interventions quotidien, moy. mensuelle) |
+| `taux_marches.csv` | `interventions_pensions_lt_moy_mdh` | 2005-02-28 | 2026-12-31 | 232 | 92 | BAM (Encours des interventions quotidien, moy. mensuelle) |
+| `taux_marches.csv` | `interventions_prets_garantis_lt_moy_mdh` | 2005-02-28 | 2026-12-31 | 232 | 92 | BAM (Encours des interventions quotidien, moy. mensuelle) |
+| `taux_marches.csv` | `interventions_swap_change_moy_mdh` | 2005-02-28 | 2026-12-31 | 232 | 92 | BAM (Encours des interventions quotidien, moy. mensuelle) |
+| `taux_marches.csv` | `interventions_bam_total_moy_mdh` | 2005-02-28 | 2026-12-31 | 232 | 92 | BAM (Encours des interventions quotidien, moy. mensuelle) |
+| `taux_marches.csv` | `bam_refinancement_bilan_eom_mdh` | 2001-12-31 | 2026-10-31 | 299 | 25 | BAM T01 (Créances BAM sur les banques, fin de mois) |
+| `taux_marches.csv` | `taux_dat_6m_pct` | 2013-09-30 | 2026-11-30 | 159 | 165 | BAM (Taux moyens pondérés DAT 6M/12M) |
+| `taux_marches.csv` | `taux_dat_12m_pct` | 2013-09-30 | 2026-11-30 | 159 | 165 | BAM (Taux moyens pondérés DAT 6M/12M) |
+| `taux_marches.csv` | `taux_carnet_pct` | 2000-01-31 | 2026-12-31 | 324 | 0 | BAM (Taux des comptes sur carnet) |
+| `taux_marches.csv` | `bdt_curve_obs_date` | 2004-02-29 | 2026-12-31 | 275 | 49 | BAM (Courbe secondaire BDT fin de mois, interp. linéaire sans extrapol.) |
+| `taux_marches.csv` | `bdt_13s_pct` | 2004-02-29 | 2026-12-31 | 275 | 49 | BAM (Courbe secondaire BDT fin de mois, interp. linéaire sans extrapol.) |
+| `taux_marches.csv` | `bdt_26s_pct` | 2004-02-29 | 2026-12-31 | 275 | 49 | BAM (Courbe secondaire BDT fin de mois, interp. linéaire sans extrapol.) |
+| `taux_marches.csv` | `bdt_52s_pct` | 2004-02-29 | 2026-12-31 | 275 | 49 | BAM (Courbe secondaire BDT fin de mois, interp. linéaire sans extrapol.) |
+| `taux_marches.csv` | `bdt_2a_pct` | 2004-02-29 | 2026-12-31 | 275 | 49 | BAM (Courbe secondaire BDT fin de mois, interp. linéaire sans extrapol.) |
+| `taux_marches.csv` | `bdt_5a_pct` | 2004-02-29 | 2026-12-31 | 275 | 49 | BAM (Courbe secondaire BDT fin de mois, interp. linéaire sans extrapol.) |
+| `taux_marches.csv` | `bdt_10a_pct` | 2004-02-29 | 2026-12-31 | 275 | 49 | BAM (Courbe secondaire BDT fin de mois, interp. linéaire sans extrapol.) |
+| `taux_marches.csv` | `bdt_15a_pct` | 2004-03-31 | 2026-12-31 | 274 | 50 | BAM (Courbe secondaire BDT fin de mois, interp. linéaire sans extrapol.) |
+| `taux_marches.csv` | `bdt_30a_pct` | 2006-11-30 | 2025-03-31 | 20 | 304 | BAM (Courbe secondaire BDT fin de mois, interp. linéaire sans extrapol.) |
+| `taux_marches.csv` | `bdt_adj_propose_mdh` | 2024-01-31 | 2026-12-31 | 36 | 288 | BAM (Adjudications BDT hebdo, lundis 2024-2026) |
+| `taux_marches.csv` | `bdt_adj_adjuge_mdh` | 2024-01-31 | 2026-12-31 | 36 | 288 | BAM (Adjudications BDT hebdo, lundis 2024-2026) |
+| `taux_marches.csv` | `bdt_adj_taux_couverture_x` | 2024-01-31 | 2026-12-31 | 36 | 288 | BAM (Adjudications BDT hebdo, lundis 2024-2026) |
+| `projections_officielles.csv` | `valeur (par institution/année)` | 2026 | 2028 | 50 | 3 | BAM RPM T4 2026 / HCP BEE 2027 / MEF PLF 2027 |
+
+## 3. Ruptures méthodologiques et changements de base documentés
+
+1. **Comptes nationaux HCP : Base 2007 vs Base 2014** — Aucune concaténation entre bases. Les séries Base 2014 (`_b2014`, 2014–2025 annuel / T1-2014–T2-2026 trimestriel) et Base 2007 (`_b2007`, 2007–2020 annuel) sont conservées dans des colonnes strictement séparées. Note : dans le fichier brut HCP `i_i3161` (Base 2007 volume), la valeur 2014 marque un ressaut par rapport à 2013 ; vérifier avant tout calcul de croissance sur l'année 2014 en Base 2007.
+2. **Statistiques monétaires BAM harmonisées (décembre 2001)** — Toutes les séries BAM (Tableaux 1 à 26) démarrent en décembre 2001 (`NA` avant). L'archive `1985–nov. 2001` (`AgregatsDeMonnaie.xls`) est conservée en brut uniquement et non collée à la base actuelle.
+3. **Dates de référence mensuelles BAM** — Les fichiers Excel BAM utilisent parfois des jours hétérogènes dans le même mois (`YYYY-MM-01`, `YYYY-MM-22`, `YYYY-MM-23`, `YYYY-MM-25`). Toutes les clés mensuelles sont normalisées en **fin de mois** (`YYYY-MM-DD`).
+4. **Avoirs officiels de réserve (AOR) — réforme du 30 novembre 2015** — Note de bas de page officielle BAM T09 signalant une modification méthodologique du calcul des avoirs extérieurs à compter du 30 novembre 2015.
+5. **OPCVM monétaires & obligations (BAM Tableaux 5 et 26)** — Séries disponibles respectivement depuis **janvier 2005** (T05) et **décembre 2011** (T26) ; `NA` avant.
+6. **Enquête trimestrielle sur les taux débiteurs BAM (réforme 2018)** — Rupture méthodologique majeure documentée dans `bam_methodologie_taux_debiteurs_2018.pdf`. Les deux séries sont strictement séparées : `_pre2018` (`2010-Q1` à `2017-Q4`, fichier Excel historique) et `_m2018` (`2018-Q2` à `2026-Q3`, 34 trimestres consécutifs extraits des 9 PDF officiels annuels).
+7. **Indice MONIA** — Créé officiellement en **janvier 2020** (`NA` avant).
+8. **IPC Base 2017 & inflation BAM** — Série mensuelle HCP `i_i4166` (base 100 = 2017) couvrant **janvier 2017 à août 2026** (avec glissement annuel complet calculé dans `ipc_ga_hcp_calc_pct` de janv. 2018 à août 2026). L'inflation et l'inflation sous-jacente mensuelles BAM (`bam_inflation_sous_jacente.xlsx`) démarrent en **janvier 2018** (`NA` avant) ; noter que **2 cellules** (`2025-05` et `2025-06`) sont vides dans le fichier Excel brut `ipc_ga_pct` de BAM (laissées en `NA` sans imputation ; `ipc_ga_moy_annuelle_pct` affiche donc `NA` pour 2025 faute de 12 mois complets).
+9. **Courbe secondaire des BDT (BAM)** — Convention retenue : **fin de mois** (dernier jour ouvré publié du mois, avec repli maximal de 4 jours ouvrés en cas de jour férié). Les maturités constantes (`13s`, `26s`, `52s`, `2A`, `5A`, `10A`, `15A`, `30A`) sont obtenues par **interpolation linéaire** entre maturités résiduelles encadrantes `(date_echeance - date_valeur).days`, **sans aucune extrapolation hors bornes** (`NA` lorsque la maturité dépasse le bon le plus long ou précède le bon le plus court coté ce jour-là).
+10. **Définition du taux d'investissement Base 2014** — Deux colonnes distinctes sont fournies dans `macro_annuel.csv` : `taux_investissement_fbcf_b2014_pct` (`FBCF / PIB`, strictement hors stocks) et `taux_investissement_fbc_b2014_pct` (`(FBCF + variation de stocks + objets de valeur) / PIB`, convention HCP BEE 2027).
+11. **Projections d'inflation non comparables entre institutions** — BAM publie l'IPC et l'inflation sous-jacente ; HCP (BEE 2027) publie l'indice implicite du PIB (déflateur) ; MEF (REBCMT) publie le prix de consommation des ménages en comptabilité nationale. Chaque indicateur est libellé distinctement dans `projections_officielles.csv`.
+
+## 4. Séries manquantes, partielles ou bloquées (et pistes de complétion)
+
+| Série / Source | Statut | Cause exacte | Piste de complétion |
+|---|---|---|---|
+| **Facteurs Autonomes de Liquidité Bancaire (FALB) mensuels** (`bkam.ma`) | `ABSENT_CSV` | La page HTML officielle FALB de BAM ne propose aucun fichier CSV/XLSX téléchargeable (0 lien détecté). | Extraction annuelle/trimestrielle depuis les Rapports annuels BAM (2005–2025) si nécessaire en Sprint 1B. |
+| **Prévision chiffrée du besoin de liquidité 2026–2028** (BAM) | `NA` | Non publiée dans le texte/tableaux du RPM T4 2026 (seul le réalisé oct.–nov. 2026 de 136,2 MMDH figure p. 31). | À suivre dans les prochaines éditions du RPM / conférence de presse BAM. |
+| **AMMC OPCVM hebdomadaire & indicateurs mensuels** (`ammc.ma`) | `BLOQUE_TEMP` | Timeout TCP récurrent (`ConnectTimeoutError` sur port 443) lors des 2 tentatives de téléchargement. | Non bloquant : les séries mensuelles officielles OPCVM monétaires (T05) et obligations (T26) sont complètes via BAM. Retenter le contrôle croisé AMMC ultérieurement. |
+| **Dette du Trésor trimestrielle DTFE post-2022T4** | `PARTIEL` | Le fichier Excel `dette-tresor-trimestriel.xls` publié par le MEF arrête l'encours à `2022T4` (colonne `2023T4` vide sur les lignes d'encours). | Annuels 2023–2025 complétés dans `macro_annuel.csv` via BAM RPM T4 2026 Tab. 4.4 (source MEF/DTFE). Bulletins trimestriels PDF DTFE à parser si fréquence trimestrielle post-2022 requise. |
+| **Solde budgétaire 2025 en MDH** (MEF) | `PARTIEL` | `finances-publiques.xls` s'arrête à 2024 et les URL devinées `SCRT_Decembre-2025.pdf` ont renvoyé HTTP 404. | Le ratio 2025 (`-3,5%` du PIB) est intégré depuis BAM RPM T4 2026 p. 63 & HCP BEE 2027 p. 45. SCRT nov. 2026 téléchargée pour suivi infra-annuel 2026. |
+| **Adjudications BDT pré-2024** (`bkam.ma`) | `PARTIEL` | L'endpoint `blockcsv/1776` requiert une date exacte de règlement (`date=DD/MM/YYYY`) et n'offre pas d'export de plage ; collecte ciblée sur les lundis 2024–2026. | Étendre la boucle aux lundis 2005–2023 si l'historique long des taux de couverture adjudications est requis en Sprint 1B. |
+| **Taux directeur & réserve obligatoire pré-déc. 2006** | `PARTIEL` | Le tableau HTML `Historique-des-decisions` sur `bkam.ma` débute le `19/12/2006`. | Compléter ponctuellement 2000–2006 depuis les anciens Rapports annuels BAM si requis. |
+| **Taux moyens pondérés DAT pré-sept. 2013** | `PARTIEL` | Le flux `blockcsv/643786` de BAM remonte jusqu'à septembre 2013 uniquement. | Consulter les archives BAM (revues/rapports annuels) si historique 2000–2013 requis. |
+| **IPC mensuel Base 2006 (pré-2017)** | `ABSENT_CKAN` | Seul l'IPC Base 100 = 2017 (`i_i4166`) est disponible sur `data.gov.ma` (depuis janv. 2017). | Rechercher d'éventuelles archives Base 2006 sur `hcp.ma` en cas de besoin de rétropolation séparée. |
+| **Courbe secondaire BDT 2000–2002** | `NA` | Aucune publication retournée avant 2003 sur l'endpoint `blockcsv/2340` de BAM. | `NA` conservé conformément aux règles strictes. |
+| **Comptes nationaux annuels Base 2007 (2000–2006)** | `ABSENT_CKAN` | Les fichiers Base 2007 disponibles sur `data.gov.ma` débutent en 2007. | `NA` conservé (aucun mélange avec Base 1998). |
+
+## 5. Verdict Sprint 1A
+
+La base de données propre de la Partie 1 est constituée, traçable, vérifiée et prête pour la validation avant lancement des calculs économétriques, indicateurs dérivés et graphiques du **Sprint 1B**.

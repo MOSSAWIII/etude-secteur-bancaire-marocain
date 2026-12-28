@@ -1,0 +1,75 @@
+bloc,scenario,annee,variable,derniere_date,valeur,moy_hist_2014_2025,med_hist_2014_2025,ecart_vs_moy_hist,unite,ref_bam,ref_hcp,ref_mef,hypotheses_detail
+positionnement_fin_2026,Observe,2025,pib_reel_croiss_pct,2025-12-31,4.859,2.88,3.79,1.979,%,NA,NA,NA,HCP Base 2014 (hist. 2015-2025)
+positionnement_fin_2026,Observe,2025,va_non_agricole_croiss_pct,2025-12-31,4.003,2.859,3.886,1.144,%,NA,NA,NA,HCP Base 2014 (hist. 2015-2025)
+positionnement_fin_2026,Observe,2026,inflation_ipc_ga_pct,2026-11-30,2.9,1.896,1.194,1.004,%,NA,NA,NA,IPC composite fin nov. 2026 vs moy. 2014-2025
+positionnement_fin_2026,Observe,2026,taux_directeur_pct,2026-12-31,2.25,2.286,2.271,-0.036,%,NA,NA,NA,BAM officiel
+positionnement_fin_2026,Observe,2026,taux_directeur_reel_pct,2026-11-30,-0.65,0.391,1.032,-1.041,%,NA,NA,NA,Ex-post (TD − IPC composite)
+positionnement_fin_2026,Observe,2026,bdt_10a_pct,2026-12-31,3.807,3.239,3.238,0.568,%,NA,NA,NA,Courbe secondaire BAM fin de mois
+positionnement_fin_2026,Observe,2026,pente_bdt_10a_52s_pb,2026-12-31,137.73,80.227,78.031,57.503,pb,NA,NA,NA,BDT 10A − 52s
+positionnement_fin_2026,Observe,2026,taux_dat_12m_pct,2026-11-30,2.72,3.053,3.02,-0.333,%,NA,NA,NA,Coût dépôts à terme 12M (BAM)
+positionnement_fin_2026,Observe,2026,taux_deb_global_m2018_pct,2026-Q3,4.57,4.84,4.91,-0.27,%,NA,NA,NA,Enquête BAM m2018 (hist. 2018-Q2..2025-Q4)
+positionnement_fin_2026,Observe,2025,credit_pib_pct,2025-12-31,73.138,75.353,74.369,-2.215,% PIB,NA,NA,NA,Crédit total déc. / PIB WDI B2014
+positionnement_fin_2026,Observe,2025,credit_pib_gap_hp_pt,2025-12-31,-1.53,-0.829,-1.66,-0.702,pt PIB,NA,NA,NA,Filtre HP annuel lambda=100
+positionnement_fin_2026,Observe,2026,ga_credit_total_pct,2026-10-31,11.394,4.455,4.313,6.939,%,NA,NA,NA,Glissement annuel fin oct. 2026
+positionnement_fin_2026,Observe,2026,taux_ces_pct,2026-10-31,8.022,7.889,7.85,0.133,%,NA,NA,NA,CES / Crédit total (BAM T12)
+positionnement_fin_2026,Observe,2026,ltd_pct,2026-10-31,93.059,95.62,95.805,-2.561,%,NA,NA,NA,Crédit total / Dépôts bancaires totaux
+positionnement_fin_2026,Observe,2026,opcvm_mon_oblig_pct_m3,2026-10-31,29.134,29.245,29.024,-0.111,% M3,NA,NA,NA,Concurrence épargne BAM T05+T26
+positionnement_fin_2026,Observe,2026,bdt_banques_pct_actif,2026-10-31,13.256,11.33,10.577,1.926,% actif,NA,NA,NA,Éviction souveraine bilan banques
+positionnement_fin_2026,Observe,2026,interventions_bam_moy_mmdh,2026-12-31,150.278,77.544,80.03,72.733,MMDH,NA,NA,NA,Moy. mensuelle déc. 2026 vs FALB 2014-2025
+positionnement_fin_2026,Observe,2025,besoin_liquidite_moy_mmdh,2025-12-31,-123.905,-70.923,-73.621,-52.983,MMDH,NA,NA,NA,FALB officiel (négatif = déficit)
+positionnement_fin_2026,Observe,2025,dette_tresor_pct_pib,2025-12-31,66.562,64.413,63.51,2.149,% PIB,NA,NA,NA,DTFE/BAM sur PIB Base 2014
+positionnement_fin_2026,Observe,2025,solde_budgetaire_pct_pib,2025-12-31,-3.5,-4.343,-3.98,0.843,% PIB,NA,NA,NA,BAM/HCP/MEF (négatif = déficit)
+scenarios_2026_2028,Central,2026,pib_non_agricole_croiss_pct,2026-12-31,2.7,NA,NA,NA,%,2.7,3.3,4.2,Central = BAM RPM T4 2026 ; Haussier = dynamique invest. MEF/CAN-CM2030 ; Baissier = ralentissement ext./budget
+scenarios_2026_2028,Central,2027,pib_non_agricole_croiss_pct,2027-12-31,4.4,NA,NA,NA,%,4.4,4.2,4.0,Central = BAM RPM T4 2026 ; Haussier = dynamique invest. MEF/CAN-CM2030 ; Baissier = ralentissement ext./budget
+scenarios_2026_2028,Central,2028,pib_non_agricole_croiss_pct,2028-12-31,4.5,NA,NA,NA,%,4.5,NA,NA,Central = BAM RPM T4 2026 ; Haussier = dynamique invest. MEF/CAN-CM2030 ; Baissier = ralentissement ext./budget
+scenarios_2026_2028,Central,2026,inflation_ipc_pct,2026-12-31,0.7,NA,NA,NA,%,0.7,NA,NA,Central = BAM RPM T4 2026 ; Haussier = désinflation maîtrisée ; Baissier = choc énergie/alimentaire importé
+scenarios_2026_2028,Central,2027,inflation_ipc_pct,2027-12-31,2.0,NA,NA,NA,%,2.0,NA,NA,Central = BAM RPM T4 2026 ; Haussier = désinflation maîtrisée ; Baissier = choc énergie/alimentaire importé
+scenarios_2026_2028,Central,2028,inflation_ipc_pct,2028-12-31,1.4,NA,NA,NA,%,1.4,NA,NA,Central = BAM RPM T4 2026 ; Haussier = désinflation maîtrisée ; Baissier = choc énergie/alimentaire importé
+scenarios_2026_2028,Central,2026,taux_directeur_eop_pct,2026-12-31,2.25,NA,NA,NA,%,NA,NA,NA,"Central = statu quo 2,25% (réel ~0,25-0,85%) ; Haussier = -25 pb accommodant ; Baissier = +50 pb anti-inflation"
+scenarios_2026_2028,Central,2027,taux_directeur_eop_pct,2027-12-31,2.25,NA,NA,NA,%,NA,NA,NA,"Central = statu quo 2,25% (réel ~0,25-0,85%) ; Haussier = -25 pb accommodant ; Baissier = +50 pb anti-inflation"
+scenarios_2026_2028,Central,2028,taux_directeur_eop_pct,2028-12-31,2.25,NA,NA,NA,%,NA,NA,NA,"Central = statu quo 2,25% (réel ~0,25-0,85%) ; Haussier = -25 pb accommodant ; Baissier = +50 pb anti-inflation"
+scenarios_2026_2028,Central,2026,besoin_liquidite_moy_bam_mmdh,2026-12-31,-136.2,NA,NA,NA,MMDH,NA,NA,NA,"2026 Central = réalisé oct-nov 2026 BAM RPM T4 p.31 (-136,2 MMDH) ; dérive CF vs AOR selon scénario"
+scenarios_2026_2028,Central,2027,besoin_liquidite_moy_bam_mmdh,2027-12-31,-145.0,NA,NA,NA,MMDH,NA,NA,NA,"2026 Central = réalisé oct-nov 2026 BAM RPM T4 p.31 (-136,2 MMDH) ; dérive CF vs AOR selon scénario"
+scenarios_2026_2028,Central,2028,besoin_liquidite_moy_bam_mmdh,2028-12-31,-155.0,NA,NA,NA,MMDH,NA,NA,NA,"2026 Central = réalisé oct-nov 2026 BAM RPM T4 p.31 (-136,2 MMDH) ; dérive CF vs AOR selon scénario"
+scenarios_2026_2028,Central,2026,credit_bancaire_croiss_pct,2026-12-31,10.0,NA,NA,NA,%,10.0,NA,NA,"Central = crédit SNF BAM RPM T4 2026 (10,0% / 6,7% / 6,7%) ; Baissier = rationnement/demande faible"
+scenarios_2026_2028,Central,2027,credit_bancaire_croiss_pct,2027-12-31,6.7,NA,NA,NA,%,6.7,NA,NA,"Central = crédit SNF BAM RPM T4 2026 (10,0% / 6,7% / 6,7%) ; Baissier = rationnement/demande faible"
+scenarios_2026_2028,Central,2028,credit_bancaire_croiss_pct,2028-12-31,6.7,NA,NA,NA,%,6.7,NA,NA,"Central = crédit SNF BAM RPM T4 2026 (10,0% / 6,7% / 6,7%) ; Baissier = rationnement/demande faible"
+scenarios_2026_2028,Central,2026,taux_ces_pct,2026-12-31,8.1,NA,NA,NA,%,NA,NA,NA,"Ancré sur oct. 2026 (~8,02% BAM T12) ; baisse cyclique Haussier (-100 pb sur 2 ans) vs stress Baissier (+130 pb)"
+scenarios_2026_2028,Central,2027,taux_ces_pct,2027-12-31,7.9,NA,NA,NA,%,NA,NA,NA,"Ancré sur oct. 2026 (~8,02% BAM T12) ; baisse cyclique Haussier (-100 pb sur 2 ans) vs stress Baissier (+130 pb)"
+scenarios_2026_2028,Central,2028,taux_ces_pct,2028-12-31,7.7,NA,NA,NA,%,NA,NA,NA,"Ancré sur oct. 2026 (~8,02% BAM T12) ; baisse cyclique Haussier (-100 pb sur 2 ans) vs stress Baissier (+130 pb)"
+scenarios_2026_2028,Haussier,2026,pib_non_agricole_croiss_pct,2026-12-31,4.2,NA,NA,NA,%,2.7,3.3,4.2,Central = BAM RPM T4 2026 ; Haussier = dynamique invest. MEF/CAN-CM2030 ; Baissier = ralentissement ext./budget
+scenarios_2026_2028,Haussier,2027,pib_non_agricole_croiss_pct,2027-12-31,5.0,NA,NA,NA,%,4.4,4.2,4.0,Central = BAM RPM T4 2026 ; Haussier = dynamique invest. MEF/CAN-CM2030 ; Baissier = ralentissement ext./budget
+scenarios_2026_2028,Haussier,2028,pib_non_agricole_croiss_pct,2028-12-31,5.2,NA,NA,NA,%,4.5,NA,NA,Central = BAM RPM T4 2026 ; Haussier = dynamique invest. MEF/CAN-CM2030 ; Baissier = ralentissement ext./budget
+scenarios_2026_2028,Haussier,2026,inflation_ipc_pct,2026-12-31,0.8,NA,NA,NA,%,0.7,NA,NA,Central = BAM RPM T4 2026 ; Haussier = désinflation maîtrisée ; Baissier = choc énergie/alimentaire importé
+scenarios_2026_2028,Haussier,2027,inflation_ipc_pct,2027-12-31,1.7,NA,NA,NA,%,2.0,NA,NA,Central = BAM RPM T4 2026 ; Haussier = désinflation maîtrisée ; Baissier = choc énergie/alimentaire importé
+scenarios_2026_2028,Haussier,2028,inflation_ipc_pct,2028-12-31,1.5,NA,NA,NA,%,1.4,NA,NA,Central = BAM RPM T4 2026 ; Haussier = désinflation maîtrisée ; Baissier = choc énergie/alimentaire importé
+scenarios_2026_2028,Haussier,2026,taux_directeur_eop_pct,2026-12-31,2.25,NA,NA,NA,%,NA,NA,NA,"Central = statu quo 2,25% (réel ~0,25-0,85%) ; Haussier = -25 pb accommodant ; Baissier = +50 pb anti-inflation"
+scenarios_2026_2028,Haussier,2027,taux_directeur_eop_pct,2027-12-31,2.0,NA,NA,NA,%,NA,NA,NA,"Central = statu quo 2,25% (réel ~0,25-0,85%) ; Haussier = -25 pb accommodant ; Baissier = +50 pb anti-inflation"
+scenarios_2026_2028,Haussier,2028,taux_directeur_eop_pct,2028-12-31,2.0,NA,NA,NA,%,NA,NA,NA,"Central = statu quo 2,25% (réel ~0,25-0,85%) ; Haussier = -25 pb accommodant ; Baissier = +50 pb anti-inflation"
+scenarios_2026_2028,Haussier,2026,besoin_liquidite_moy_bam_mmdh,2026-12-31,-130.0,NA,NA,NA,MMDH,NA,NA,NA,"2026 Central = réalisé oct-nov 2026 BAM RPM T4 p.31 (-136,2 MMDH) ; dérive CF vs AOR selon scénario"
+scenarios_2026_2028,Haussier,2027,besoin_liquidite_moy_bam_mmdh,2027-12-31,-125.0,NA,NA,NA,MMDH,NA,NA,NA,"2026 Central = réalisé oct-nov 2026 BAM RPM T4 p.31 (-136,2 MMDH) ; dérive CF vs AOR selon scénario"
+scenarios_2026_2028,Haussier,2028,besoin_liquidite_moy_bam_mmdh,2028-12-31,-120.0,NA,NA,NA,MMDH,NA,NA,NA,"2026 Central = réalisé oct-nov 2026 BAM RPM T4 p.31 (-136,2 MMDH) ; dérive CF vs AOR selon scénario"
+scenarios_2026_2028,Haussier,2026,credit_bancaire_croiss_pct,2026-12-31,11.0,NA,NA,NA,%,10.0,NA,NA,"Central = crédit SNF BAM RPM T4 2026 (10,0% / 6,7% / 6,7%) ; Baissier = rationnement/demande faible"
+scenarios_2026_2028,Haussier,2027,credit_bancaire_croiss_pct,2027-12-31,8.5,NA,NA,NA,%,6.7,NA,NA,"Central = crédit SNF BAM RPM T4 2026 (10,0% / 6,7% / 6,7%) ; Baissier = rationnement/demande faible"
+scenarios_2026_2028,Haussier,2028,credit_bancaire_croiss_pct,2028-12-31,8.2,NA,NA,NA,%,6.7,NA,NA,"Central = crédit SNF BAM RPM T4 2026 (10,0% / 6,7% / 6,7%) ; Baissier = rationnement/demande faible"
+scenarios_2026_2028,Haussier,2026,taux_ces_pct,2026-12-31,7.9,NA,NA,NA,%,NA,NA,NA,"Ancré sur oct. 2026 (~8,02% BAM T12) ; baisse cyclique Haussier (-100 pb sur 2 ans) vs stress Baissier (+130 pb)"
+scenarios_2026_2028,Haussier,2027,taux_ces_pct,2027-12-31,7.4,NA,NA,NA,%,NA,NA,NA,"Ancré sur oct. 2026 (~8,02% BAM T12) ; baisse cyclique Haussier (-100 pb sur 2 ans) vs stress Baissier (+130 pb)"
+scenarios_2026_2028,Haussier,2028,taux_ces_pct,2028-12-31,7.0,NA,NA,NA,%,NA,NA,NA,"Ancré sur oct. 2026 (~8,02% BAM T12) ; baisse cyclique Haussier (-100 pb sur 2 ans) vs stress Baissier (+130 pb)"
+scenarios_2026_2028,Baissier,2026,pib_non_agricole_croiss_pct,2026-12-31,2.3,NA,NA,NA,%,2.7,3.3,4.2,Central = BAM RPM T4 2026 ; Haussier = dynamique invest. MEF/CAN-CM2030 ; Baissier = ralentissement ext./budget
+scenarios_2026_2028,Baissier,2027,pib_non_agricole_croiss_pct,2027-12-31,2.8,NA,NA,NA,%,4.4,4.2,4.0,Central = BAM RPM T4 2026 ; Haussier = dynamique invest. MEF/CAN-CM2030 ; Baissier = ralentissement ext./budget
+scenarios_2026_2028,Baissier,2028,pib_non_agricole_croiss_pct,2028-12-31,3.1,NA,NA,NA,%,4.5,NA,NA,Central = BAM RPM T4 2026 ; Haussier = dynamique invest. MEF/CAN-CM2030 ; Baissier = ralentissement ext./budget
+scenarios_2026_2028,Baissier,2026,inflation_ipc_pct,2026-12-31,1.2,NA,NA,NA,%,0.7,NA,NA,Central = BAM RPM T4 2026 ; Haussier = désinflation maîtrisée ; Baissier = choc énergie/alimentaire importé
+scenarios_2026_2028,Baissier,2027,inflation_ipc_pct,2027-12-31,3.2,NA,NA,NA,%,2.0,NA,NA,Central = BAM RPM T4 2026 ; Haussier = désinflation maîtrisée ; Baissier = choc énergie/alimentaire importé
+scenarios_2026_2028,Baissier,2028,inflation_ipc_pct,2028-12-31,2.6,NA,NA,NA,%,1.4,NA,NA,Central = BAM RPM T4 2026 ; Haussier = désinflation maîtrisée ; Baissier = choc énergie/alimentaire importé
+scenarios_2026_2028,Baissier,2026,taux_directeur_eop_pct,2026-12-31,2.25,NA,NA,NA,%,NA,NA,NA,"Central = statu quo 2,25% (réel ~0,25-0,85%) ; Haussier = -25 pb accommodant ; Baissier = +50 pb anti-inflation"
+scenarios_2026_2028,Baissier,2027,taux_directeur_eop_pct,2027-12-31,2.75,NA,NA,NA,%,NA,NA,NA,"Central = statu quo 2,25% (réel ~0,25-0,85%) ; Haussier = -25 pb accommodant ; Baissier = +50 pb anti-inflation"
+scenarios_2026_2028,Baissier,2028,taux_directeur_eop_pct,2028-12-31,2.75,NA,NA,NA,%,NA,NA,NA,"Central = statu quo 2,25% (réel ~0,25-0,85%) ; Haussier = -25 pb accommodant ; Baissier = +50 pb anti-inflation"
+scenarios_2026_2028,Baissier,2026,besoin_liquidite_moy_bam_mmdh,2026-12-31,-142.0,NA,NA,NA,MMDH,NA,NA,NA,"2026 Central = réalisé oct-nov 2026 BAM RPM T4 p.31 (-136,2 MMDH) ; dérive CF vs AOR selon scénario"
+scenarios_2026_2028,Baissier,2027,besoin_liquidite_moy_bam_mmdh,2027-12-31,-170.0,NA,NA,NA,MMDH,NA,NA,NA,"2026 Central = réalisé oct-nov 2026 BAM RPM T4 p.31 (-136,2 MMDH) ; dérive CF vs AOR selon scénario"
+scenarios_2026_2028,Baissier,2028,besoin_liquidite_moy_bam_mmdh,2028-12-31,-190.0,NA,NA,NA,MMDH,NA,NA,NA,"2026 Central = réalisé oct-nov 2026 BAM RPM T4 p.31 (-136,2 MMDH) ; dérive CF vs AOR selon scénario"
+scenarios_2026_2028,Baissier,2026,credit_bancaire_croiss_pct,2026-12-31,8.5,NA,NA,NA,%,10.0,NA,NA,"Central = crédit SNF BAM RPM T4 2026 (10,0% / 6,7% / 6,7%) ; Baissier = rationnement/demande faible"
+scenarios_2026_2028,Baissier,2027,credit_bancaire_croiss_pct,2027-12-31,4.2,NA,NA,NA,%,6.7,NA,NA,"Central = crédit SNF BAM RPM T4 2026 (10,0% / 6,7% / 6,7%) ; Baissier = rationnement/demande faible"
+scenarios_2026_2028,Baissier,2028,credit_bancaire_croiss_pct,2028-12-31,4.5,NA,NA,NA,%,6.7,NA,NA,"Central = crédit SNF BAM RPM T4 2026 (10,0% / 6,7% / 6,7%) ; Baissier = rationnement/demande faible"
+scenarios_2026_2028,Baissier,2026,taux_ces_pct,2026-12-31,8.4,NA,NA,NA,%,NA,NA,NA,"Ancré sur oct. 2026 (~8,02% BAM T12) ; baisse cyclique Haussier (-100 pb sur 2 ans) vs stress Baissier (+130 pb)"
+scenarios_2026_2028,Baissier,2027,taux_ces_pct,2027-12-31,9.0,NA,NA,NA,%,NA,NA,NA,"Ancré sur oct. 2026 (~8,02% BAM T12) ; baisse cyclique Haussier (-100 pb sur 2 ans) vs stress Baissier (+130 pb)"
+scenarios_2026_2028,Baissier,2028,taux_ces_pct,2028-12-31,9.3,NA,NA,NA,%,NA,NA,NA,"Ancré sur oct. 2026 (~8,02% BAM T12) ; baisse cyclique Haussier (-100 pb sur 2 ans) vs stress Baissier (+130 pb)"

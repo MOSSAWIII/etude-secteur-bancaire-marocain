@@ -1,0 +1,19 @@
+bloc,date,label,encours_mdh,encours_ref_2019_mdh,part_total_pct,part_branches_productives_pct,croiss_ga_pct,cagr_2019_2026_pct,mourabaha_immo_mdh,part_immo_dans_participatif_pct,part_mourabaha_immo_pct,depots_total_participatifs_mdh,ratio_financements_depots_pct,notes
+branches_2026Q3,2026-09-30,Agriculture & Pêche,43190.76,38331.29,3.24,8.17,3.05,1.78,,,,,,Branche productive hors Services/Autres (ménages & ASF exclus).
+branches_2026Q3,2026-09-30,BTP / Construction,117384.26,96144.2,8.8,22.21,16.55,3.0,,,,,,Branche productive hors Services/Autres (ménages & ASF exclus).
+branches_2026Q3,2026-09-30,Commerce,89947.02,59920.98,6.75,17.02,15.25,6.2,,,,,,Branche productive hors Services/Autres (ménages & ASF exclus).
+branches_2026Q3,2026-09-30,Hôtels & Restaurants (Tourisme),17594.85,14017.44,1.32,3.33,15.31,3.43,,,,,,Branche productive hors Services/Autres (ménages & ASF exclus).
+branches_2026Q3,2026-09-30,Industrie manufacturière,115064.3,85621.34,8.63,21.77,7.06,4.48,,,,,,Branche productive hors Services/Autres (ménages & ASF exclus).
+branches_2026Q3,2026-09-30,Services/Autres,804757.51,519404.96,60.36,,13.81,6.7,,,,,,"Englobe ménages (Particuliers & MRE), ASF (activités financières), administrations locales et autres sections."
+branches_2026Q3,2026-09-30,Total,1333309.77,917152.46,100.0,,12.24,5.7,,,,,,Crédit bancaire total BAM T15 (inclut Services/Autres).
+branches_2026Q3,2026-09-30,Transports & Communications,31983.52,39842.51,2.4,6.05,-9.41,-3.2,,,,,,Branche productive hors Services/Autres (ménages & ASF exclus).
+branches_2026Q3,2026-09-30,Énergie/Mines/Eau,113387.56,63869.75,8.5,21.45,11.15,8.88,,,,,,Branche productive hors Services/Autres (ménages & ASF exclus).
+finance_participative,2018-12-31,Banques & fenêtres participatives,4587.8,,,,,,4130.75,90.04,1.54,1753.94,261.6,BAM T04 ; part_mourabaha_immo_pct = mourabaha immo / credit_immobilier_mdh (T12 r08 inclut déjà participatif habitat).
+finance_participative,2019-12-31,Banques & fenêtres participatives,9128.43,,,,98.97,,7952.55,87.12,2.87,3256.84,280.3,BAM T04 ; part_mourabaha_immo_pct = mourabaha immo / credit_immobilier_mdh (T12 r08 inclut déjà participatif habitat).
+finance_participative,2020-12-31,Banques & fenêtres participatives,13518.32,,,,48.09,,11567.76,85.57,4.05,4937.1,273.8,BAM T04 ; part_mourabaha_immo_pct = mourabaha immo / credit_immobilier_mdh (T12 r08 inclut déjà participatif habitat).
+finance_participative,2021-12-31,Banques & fenêtres participatives,19330.16,,,,42.99,,16307.92,84.37,5.57,7072.53,273.3,BAM T04 ; part_mourabaha_immo_pct = mourabaha immo / credit_immobilier_mdh (T12 r08 inclut déjà participatif habitat).
+finance_participative,2022-12-31,Banques & fenêtres participatives,23602.4,,,,22.1,,20307.13,86.04,6.74,9208.95,256.3,BAM T04 ; part_mourabaha_immo_pct = mourabaha immo / credit_immobilier_mdh (T12 r08 inclut déjà participatif habitat).
+finance_participative,2023-12-31,Banques & fenêtres participatives,28413.99,,,,20.39,,23673.16,83.32,7.79,11981.15,237.2,BAM T04 ; part_mourabaha_immo_pct = mourabaha immo / credit_immobilier_mdh (T12 r08 inclut déjà participatif habitat).
+finance_participative,2024-12-31,Banques & fenêtres participatives,34201.67,,,,20.37,,28022.95,81.93,9.01,15688.37,218.0,BAM T04 ; part_mourabaha_immo_pct = mourabaha immo / credit_immobilier_mdh (T12 r08 inclut déjà participatif habitat).
+finance_participative,2025-12-31,Banques & fenêtres participatives,43656.64,,,,27.64,,33961.81,77.79,10.57,18168.18,240.3,BAM T04 ; part_mourabaha_immo_pct = mourabaha immo / credit_immobilier_mdh (T12 r08 inclut déjà participatif habitat).
+finance_participative,2026-10-31,Banques & fenêtres participatives,50308.91,,,,20.39,,38394.25,76.32,11.5,22002.13,228.7,BAM T04 ; part_mourabaha_immo_pct = mourabaha immo / credit_immobilier_mdh (T12 r08 inclut déjà participatif habitat).

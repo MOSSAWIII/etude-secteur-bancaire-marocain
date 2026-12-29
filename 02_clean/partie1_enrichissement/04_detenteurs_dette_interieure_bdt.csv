@@ -1,0 +1,86 @@
+annee,perimetre,detenteur,encours_mmdh,part_pct,source_id,notes
+2021,DTFE_BDT_adjudication,Banques,193.99,30.0,MEF_DTFE_PLF2024,Source officielle DTFE (parts publiées).
+2021,DTFE_BDT_adjudication,OPCVM,252.187,39.0,MEF_DTFE_PLF2024,Source officielle DTFE (parts publiées).
+2021,DTFE_BDT_adjudication,Assurances_et_Retraites,109.928,17.0,MEF_DTFE_PLF2024,Source officielle DTFE (parts publiées).
+2021,DTFE_BDT_adjudication,Autres_et_Non_residents,90.529,14.0,MEF_DTFE_PLF2024,Source officielle DTFE (parts publiées).
+2021,DTFE_BDT_adjudication,Total,646.633,100.0,MEF_DTFE_PLF2024,Graphique 11 p.33 PLF 2024 (arrondis entiers publiés ; BAM/Non-résidents inclus dans Autres).
+2022,DTFE_BDT_adjudication,Banques,233.017,35.0,MEF_DTFE_PLF2024,Source officielle DTFE (parts publiées).
+2022,DTFE_BDT_adjudication,OPCVM,226.36,34.0,MEF_DTFE_PLF2024,Source officielle DTFE (parts publiées).
+2022,DTFE_BDT_adjudication,Assurances_et_Retraites,106.522,16.0,MEF_DTFE_PLF2024,Source officielle DTFE (parts publiées).
+2022,DTFE_BDT_adjudication,Autres_et_Non_residents,99.865,15.0,MEF_DTFE_PLF2024,Source officielle DTFE (parts publiées).
+2022,DTFE_BDT_adjudication,Total,665.764,100.0,MEF_DTFE_PLF2024,"Graphique 11 p.33 PLF 2024 (arrondis entiers publiés ; PLF 2025 mentionne OPCVM 33,9%, Ass/Ret 15,8%)."
+2023,DTFE_BDT_adjudication,Banques,248.98,35.6,MEF_DTFE_PLF2026,Source officielle DTFE (parts publiées).
+2023,DTFE_BDT_adjudication,OPCVM,251.078,35.9,MEF_DTFE_PLF2026,Source officielle DTFE (parts publiées).
+2023,DTFE_BDT_adjudication,Assurances_et_Retraites,96.515,13.8,MEF_DTFE_PLF2026,Source officielle DTFE (parts publiées).
+2023,DTFE_BDT_adjudication,Autres_et_Non_residents,102.809,14.7,MEF_DTFE_PLF2026,Source officielle DTFE (parts publiées).
+2023,DTFE_BDT_adjudication,Total,699.382,100.0,MEF_DTFE_PLF2026,Graphique 8 p.31 PLF 2026 (BDT par adjudication ; BAM/Non-résidents inclus dans Autres).
+2024,DTFE_BDT_adjudication,Banques,288.63,38.3,MEF_DTFE_PLF2027,Source officielle DTFE (parts publiées).
+2024,DTFE_BDT_adjudication,OPCVM,250.95,33.3,MEF_DTFE_PLF2027,Source officielle DTFE (parts publiées).
+2024,DTFE_BDT_adjudication,Assurances_et_Retraites,103.244,13.7,MEF_DTFE_PLF2027,Source officielle DTFE (parts publiées).
+2024,DTFE_BDT_adjudication,Autres_et_Non_residents,110.78,14.7,MEF_DTFE_PLF2027,Source officielle DTFE (parts publiées).
+2024,DTFE_BDT_adjudication,Total,753.604,100.0,MEF_DTFE_PLF2027,Graphique 8 p.32 PLF 2027 (BDT par adjudication ; BAM/Non-résidents inclus dans Autres).
+2025,DTFE_BDT_adjudication,Banques,315.723,40.1,MEF_DTFE_PLF2027,Source officielle DTFE (parts publiées).
+2025,DTFE_BDT_adjudication,OPCVM,256.673,32.6,MEF_DTFE_PLF2027,Source officielle DTFE (parts publiées).
+2025,DTFE_BDT_adjudication,Assurances_et_Retraites,98.418,12.5,MEF_DTFE_PLF2027,Source officielle DTFE (parts publiées).
+2025,DTFE_BDT_adjudication,Autres_et_Non_residents,116.526,14.8,MEF_DTFE_PLF2027,Source officielle DTFE (parts publiées).
+2025,DTFE_BDT_adjudication,Total,787.34,100.0,MEF_DTFE_PLF2027,Graphique 8 p.32 PLF 2027 (BDT par adjudication ; BAM/Non-résidents inclus dans Autres).
+2014,BAM_comptes_patrimoine,Banques,115.532,25.93,BAM_T03_T05_T25_T29_T30_T33,BAM T03 : titres autres qu'actions émis par AC (MDH→MMDH).
+2014,BAM_comptes_patrimoine,OPCVM,123.333,27.69,BAM_T03_T05_T25_T29_T30_T33,BAM T05+T25 : titres AC détenus par OPCVM monétaires et autres (valeur de marché).
+2014,BAM_comptes_patrimoine,Assurances_et_Retraites_CDG,59.637,13.39,BAM_T03_T05_T25_T29_T30_T33,"BAM T29+T30+T33 : titres AC (assurances, caisses retraite hors CNSS, CDG)."
+2014,BAM_comptes_patrimoine,Autres_et_Non_residents,146.976,32.99,BAM_T03_T05_T25_T29_T30_T33,"Résidu = dette intérieure Trésor (DTFE/macro_annuel) − (Banques+OPCVM+Ass/Ret/CDG) ; inclut dette non négociable, BAM, non-résidents, ménages/entreprises."
+2014,BAM_comptes_patrimoine,Total,445.479,100.0,MEF_MACRO_DETTE_INT,Dette intérieure totale du Trésor (02_clean/partie1_macro/macro_annuel.csv).
+2015,BAM_comptes_patrimoine,Banques,116.348,23.82,BAM_T03_T05_T25_T29_T30_T33,BAM T03 : titres autres qu'actions émis par AC (MDH→MMDH).
+2015,BAM_comptes_patrimoine,OPCVM,158.775,32.51,BAM_T03_T05_T25_T29_T30_T33,BAM T05+T25 : titres AC détenus par OPCVM monétaires et autres (valeur de marché).
+2015,BAM_comptes_patrimoine,Assurances_et_Retraites_CDG,61.744,12.64,BAM_T03_T05_T25_T29_T30_T33,"BAM T29+T30+T33 : titres AC (assurances, caisses retraite hors CNSS, CDG)."
+2015,BAM_comptes_patrimoine,Autres_et_Non_residents,151.528,31.03,BAM_T03_T05_T25_T29_T30_T33,"Résidu = dette intérieure Trésor (DTFE/macro_annuel) − (Banques+OPCVM+Ass/Ret/CDG) ; inclut dette non négociable, BAM, non-résidents, ménages/entreprises."
+2015,BAM_comptes_patrimoine,Total,488.395,100.0,MEF_MACRO_DETTE_INT,Dette intérieure totale du Trésor (02_clean/partie1_macro/macro_annuel.csv).
+2016,BAM_comptes_patrimoine,Banques,107.454,20.88,BAM_T03_T05_T25_T29_T30_T33,BAM T03 : titres autres qu'actions émis par AC (MDH→MMDH).
+2016,BAM_comptes_patrimoine,OPCVM,194.919,37.87,BAM_T03_T05_T25_T29_T30_T33,BAM T05+T25 : titres AC détenus par OPCVM monétaires et autres (valeur de marché).
+2016,BAM_comptes_patrimoine,Assurances_et_Retraites_CDG,62.127,12.07,BAM_T03_T05_T25_T29_T30_T33,"BAM T29+T30+T33 : titres AC (assurances, caisses retraite hors CNSS, CDG)."
+2016,BAM_comptes_patrimoine,Autres_et_Non_residents,150.179,29.18,BAM_T03_T05_T25_T29_T30_T33,"Résidu = dette intérieure Trésor (DTFE/macro_annuel) − (Banques+OPCVM+Ass/Ret/CDG) ; inclut dette non négociable, BAM, non-résidents, ménages/entreprises."
+2016,BAM_comptes_patrimoine,Total,514.678,100.0,MEF_MACRO_DETTE_INT,Dette intérieure totale du Trésor (02_clean/partie1_macro/macro_annuel.csv).
+2017,BAM_comptes_patrimoine,Banques,127.151,23.58,BAM_T03_T05_T25_T29_T30_T33,BAM T03 : titres autres qu'actions émis par AC (MDH→MMDH).
+2017,BAM_comptes_patrimoine,OPCVM,206.564,38.31,BAM_T03_T05_T25_T29_T30_T33,BAM T05+T25 : titres AC détenus par OPCVM monétaires et autres (valeur de marché).
+2017,BAM_comptes_patrimoine,Assurances_et_Retraites_CDG,66.351,12.31,BAM_T03_T05_T25_T29_T30_T33,"BAM T29+T30+T33 : titres AC (assurances, caisses retraite hors CNSS, CDG)."
+2017,BAM_comptes_patrimoine,Autres_et_Non_residents,139.069,25.79,BAM_T03_T05_T25_T29_T30_T33,"Résidu = dette intérieure Trésor (DTFE/macro_annuel) − (Banques+OPCVM+Ass/Ret/CDG) ; inclut dette non négociable, BAM, non-résidents, ménages/entreprises."
+2017,BAM_comptes_patrimoine,Total,539.135,100.0,MEF_MACRO_DETTE_INT,Dette intérieure totale du Trésor (02_clean/partie1_macro/macro_annuel.csv).
+2018,BAM_comptes_patrimoine,Banques,136.593,23.77,BAM_T03_T05_T25_T29_T30_T33,BAM T03 : titres autres qu'actions émis par AC (MDH→MMDH).
+2018,BAM_comptes_patrimoine,OPCVM,223.857,38.96,BAM_T03_T05_T25_T29_T30_T33,BAM T05+T25 : titres AC détenus par OPCVM monétaires et autres (valeur de marché).
+2018,BAM_comptes_patrimoine,Assurances_et_Retraites_CDG,69.428,12.08,BAM_T03_T05_T25_T29_T30_T33,"BAM T29+T30+T33 : titres AC (assurances, caisses retraite hors CNSS, CDG)."
+2018,BAM_comptes_patrimoine,Autres_et_Non_residents,144.759,25.19,BAM_T03_T05_T25_T29_T30_T33,"Résidu = dette intérieure Trésor (DTFE/macro_annuel) − (Banques+OPCVM+Ass/Ret/CDG) ; inclut dette non négociable, BAM, non-résidents, ménages/entreprises."
+2018,BAM_comptes_patrimoine,Total,574.637,100.0,MEF_MACRO_DETTE_INT,Dette intérieure totale du Trésor (02_clean/partie1_macro/macro_annuel.csv).
+2019,BAM_comptes_patrimoine,Banques,145.717,24.88,BAM_T03_T05_T25_T29_T30_T33,BAM T03 : titres autres qu'actions émis par AC (MDH→MMDH).
+2019,BAM_comptes_patrimoine,OPCVM,224.11,38.26,BAM_T03_T05_T25_T29_T30_T33,BAM T05+T25 : titres AC détenus par OPCVM monétaires et autres (valeur de marché).
+2019,BAM_comptes_patrimoine,Assurances_et_Retraites_CDG,86.629,14.79,BAM_T03_T05_T25_T29_T30_T33,"BAM T29+T30+T33 : titres AC (assurances, caisses retraite hors CNSS, CDG)."
+2019,BAM_comptes_patrimoine,Autres_et_Non_residents,129.231,22.06,BAM_T03_T05_T25_T29_T30_T33,"Résidu = dette intérieure Trésor (DTFE/macro_annuel) − (Banques+OPCVM+Ass/Ret/CDG) ; inclut dette non négociable, BAM, non-résidents, ménages/entreprises."
+2019,BAM_comptes_patrimoine,Total,585.687,100.0,MEF_MACRO_DETTE_INT,Dette intérieure totale du Trésor (02_clean/partie1_macro/macro_annuel.csv).
+2020,BAM_comptes_patrimoine,Banques,168.731,26.66,BAM_T03_T05_T25_T29_T30_T33,BAM T03 : titres autres qu'actions émis par AC (MDH→MMDH).
+2020,BAM_comptes_patrimoine,OPCVM,264.161,41.74,BAM_T03_T05_T25_T29_T30_T33,BAM T05+T25 : titres AC détenus par OPCVM monétaires et autres (valeur de marché).
+2020,BAM_comptes_patrimoine,Assurances_et_Retraites_CDG,87.005,13.75,BAM_T03_T05_T25_T29_T30_T33,"BAM T29+T30+T33 : titres AC (assurances, caisses retraite hors CNSS, CDG)."
+2020,BAM_comptes_patrimoine,Autres_et_Non_residents,113.002,17.85,BAM_T03_T05_T25_T29_T30_T33,"Résidu = dette intérieure Trésor (DTFE/macro_annuel) − (Banques+OPCVM+Ass/Ret/CDG) ; inclut dette non négociable, BAM, non-résidents, ménages/entreprises."
+2020,BAM_comptes_patrimoine,Total,632.899,100.0,MEF_MACRO_DETTE_INT,Dette intérieure totale du Trésor (02_clean/partie1_macro/macro_annuel.csv).
+2021,BAM_comptes_patrimoine,Banques,193.17,28.34,BAM_T03_T05_T25_T29_T30_T33,BAM T03 : titres autres qu'actions émis par AC (MDH→MMDH).
+2021,BAM_comptes_patrimoine,OPCVM,293.865,43.12,BAM_T03_T05_T25_T29_T30_T33,BAM T05+T25 : titres AC détenus par OPCVM monétaires et autres (valeur de marché).
+2021,BAM_comptes_patrimoine,Assurances_et_Retraites_CDG,91.401,13.41,BAM_T03_T05_T25_T29_T30_T33,"BAM T29+T30+T33 : titres AC (assurances, caisses retraite hors CNSS, CDG)."
+2021,BAM_comptes_patrimoine,Autres_et_Non_residents,103.091,15.13,BAM_T03_T05_T25_T29_T30_T33,"Résidu = dette intérieure Trésor (DTFE/macro_annuel) − (Banques+OPCVM+Ass/Ret/CDG) ; inclut dette non négociable, BAM, non-résidents, ménages/entreprises."
+2021,BAM_comptes_patrimoine,Total,681.527,100.0,MEF_MACRO_DETTE_INT,Dette intérieure totale du Trésor (02_clean/partie1_macro/macro_annuel.csv).
+2022,BAM_comptes_patrimoine,Banques,232.614,32.18,BAM_T03_T05_T25_T29_T30_T33,BAM T03 : titres autres qu'actions émis par AC (MDH→MMDH).
+2022,BAM_comptes_patrimoine,OPCVM,255.472,35.34,BAM_T03_T05_T25_T29_T30_T33,BAM T05+T25 : titres AC détenus par OPCVM monétaires et autres (valeur de marché).
+2022,BAM_comptes_patrimoine,Assurances_et_Retraites_CDG,97.708,13.52,BAM_T03_T05_T25_T29_T30_T33,"BAM T29+T30+T33 : titres AC (assurances, caisses retraite hors CNSS, CDG)."
+2022,BAM_comptes_patrimoine,Autres_et_Non_residents,137.122,18.97,BAM_T03_T05_T25_T29_T30_T33,"Résidu = dette intérieure Trésor (DTFE/macro_annuel) − (Banques+OPCVM+Ass/Ret/CDG) ; inclut dette non négociable, BAM, non-résidents, ménages/entreprises."
+2022,BAM_comptes_patrimoine,Total,722.916,100.0,MEF_MACRO_DETTE_INT,Dette intérieure totale du Trésor (02_clean/partie1_macro/macro_annuel.csv).
+2023,BAM_comptes_patrimoine,Banques,241.685,31.68,BAM_T03_T05_T25_T29_T30_T33,BAM T03 : titres autres qu'actions émis par AC (MDH→MMDH).
+2023,BAM_comptes_patrimoine,OPCVM,267.72,35.09,BAM_T03_T05_T25_T29_T30_T33,BAM T05+T25 : titres AC détenus par OPCVM monétaires et autres (valeur de marché).
+2023,BAM_comptes_patrimoine,Assurances_et_Retraites_CDG,99.597,13.05,BAM_T03_T05_T25_T29_T30_T33,"BAM T29+T30+T33 : titres AC (assurances, caisses retraite hors CNSS, CDG)."
+2023,BAM_comptes_patrimoine,Autres_et_Non_residents,153.999,20.18,BAM_T03_T05_T25_T29_T30_T33,"Résidu = dette intérieure Trésor (DTFE/macro_annuel) − (Banques+OPCVM+Ass/Ret/CDG) ; inclut dette non négociable, BAM, non-résidents, ménages/entreprises."
+2023,BAM_comptes_patrimoine,Total,763.0,100.0,MEF_MACRO_DETTE_INT,Dette intérieure totale du Trésor (02_clean/partie1_macro/macro_annuel.csv).
+2024,BAM_comptes_patrimoine,Banques,273.885,33.74,BAM_T03_T05_T25_T29_T30_T33,BAM T03 : titres autres qu'actions émis par AC (MDH→MMDH).
+2024,BAM_comptes_patrimoine,OPCVM,304.299,37.48,BAM_T03_T05_T25_T29_T30_T33,BAM T05+T25 : titres AC détenus par OPCVM monétaires et autres (valeur de marché).
+2024,BAM_comptes_patrimoine,Assurances_et_Retraites_CDG,110.705,13.64,BAM_T03_T05_T25_T29_T30_T33,"BAM T29+T30+T33 : titres AC (assurances, caisses retraite hors CNSS, CDG)."
+2024,BAM_comptes_patrimoine,Autres_et_Non_residents,122.911,15.14,BAM_T03_T05_T25_T29_T30_T33,"Résidu = dette intérieure Trésor (DTFE/macro_annuel) − (Banques+OPCVM+Ass/Ret/CDG) ; inclut dette non négociable, BAM, non-résidents, ménages/entreprises."
+2024,BAM_comptes_patrimoine,Total,811.8,100.0,MEF_MACRO_DETTE_INT,Dette intérieure totale du Trésor (02_clean/partie1_macro/macro_annuel.csv).
+2025,BAM_comptes_patrimoine,Banques,287.217,33.98,BAM_T03_T05_T25_T29_T30_T33,BAM T03 : titres autres qu'actions émis par AC (MDH→MMDH).
+2025,BAM_comptes_patrimoine,OPCVM,350.186,41.43,BAM_T03_T05_T25_T29_T30_T33,BAM T05+T25 : titres AC détenus par OPCVM monétaires et autres (valeur de marché).
+2025,BAM_comptes_patrimoine,Assurances_et_Retraites_CDG,121.804,14.41,BAM_T03_T05_T25_T29_T30_T33,"BAM T29+T30+T33 : titres AC (assurances, caisses retraite hors CNSS, CDG)."
+2025,BAM_comptes_patrimoine,Autres_et_Non_residents,85.993,10.17,BAM_T03_T05_T25_T29_T30_T33,"Résidu = dette intérieure Trésor (DTFE/macro_annuel) − (Banques+OPCVM+Ass/Ret/CDG) ; inclut dette non négociable, BAM, non-résidents, ménages/entreprises."
+2025,BAM_comptes_patrimoine,Total,845.2,100.0,MEF_MACRO_DETTE_INT,Dette intérieure totale du Trésor (02_clean/partie1_macro/macro_annuel.csv).

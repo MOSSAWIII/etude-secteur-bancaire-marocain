@@ -1,0 +1,170 @@
+pays_code,pays_nom,indicateur,valeur,unite,annee_ref,source_id,notes,is_latest
+MAR,Maroc,cash_pct_m3,20.243,pct,2020,BAM_MONETAIRE_T06,Circulation fiduciaire / M3 (fin décembre). Pairs non disponibles (IMF MFS_DC HTTP 403 ; WDI FM.LBL.MONY.CN vide).,False
+MAR,Maroc,cash_pct_m3,20.51,pct,2021,BAM_MONETAIRE_T06,Circulation fiduciaire / M3 (fin décembre). Pairs non disponibles (IMF MFS_DC HTTP 403 ; WDI FM.LBL.MONY.CN vide).,False
+MAR,Maroc,cash_pct_m3,21.07,pct,2022,BAM_MONETAIRE_T06,Circulation fiduciaire / M3 (fin décembre). Pairs non disponibles (IMF MFS_DC HTTP 403 ; WDI FM.LBL.MONY.CN vide).,False
+MAR,Maroc,cash_pct_m3,22.483,pct,2023,BAM_MONETAIRE_T06,Circulation fiduciaire / M3 (fin décembre). Pairs non disponibles (IMF MFS_DC HTTP 403 ; WDI FM.LBL.MONY.CN vide).,False
+MAR,Maroc,cash_pct_m3,21.901,pct,2024,BAM_MONETAIRE_T06,Circulation fiduciaire / M3 (fin décembre). Pairs non disponibles (IMF MFS_DC HTTP 403 ; WDI FM.LBL.MONY.CN vide).,False
+MAR,Maroc,cash_pct_m3,23.739,pct,2025,BAM_MONETAIRE_T06,Circulation fiduciaire / M3 (fin décembre). Pairs non disponibles (IMF MFS_DC HTTP 403 ; WDI FM.LBL.MONY.CN vide).,True
+DEU,Allemagne (proxy Zone euro),couverture_provisions_npl_pct,33.741,pct,2022,IMF_FSIC_2026,IMF Core FSI : Provisions to nonperforming loans (%).,False
+DEU,Allemagne (proxy Zone euro),couverture_provisions_npl_pct,33.109,pct,2023,IMF_FSIC_2026,IMF Core FSI : Provisions to nonperforming loans (%).,False
+DEU,Allemagne (proxy Zone euro),couverture_provisions_npl_pct,33.631,pct,2024,IMF_FSIC_2026,IMF Core FSI : Provisions to nonperforming loans (%).,False
+DEU,Allemagne (proxy Zone euro),couverture_provisions_npl_pct,33.524,pct,2025,IMF_FSIC_2026,IMF Core FSI : Provisions to nonperforming loans (%).,True
+ESP,Espagne (proxy Zone euro),couverture_provisions_npl_pct,72.936,pct,2020,IMF_FSIC_2026,IMF Core FSI : Provisions to nonperforming loans (%).,False
+ESP,Espagne (proxy Zone euro),couverture_provisions_npl_pct,63.618,pct,2021,IMF_FSIC_2026,IMF Core FSI : Provisions to nonperforming loans (%).,False
+ESP,Espagne (proxy Zone euro),couverture_provisions_npl_pct,43.192,pct,2022,IMF_FSIC_2026,IMF Core FSI : Provisions to nonperforming loans (%).,False
+ESP,Espagne (proxy Zone euro),couverture_provisions_npl_pct,43.335,pct,2023,IMF_FSIC_2026,IMF Core FSI : Provisions to nonperforming loans (%).,False
+ESP,Espagne (proxy Zone euro),couverture_provisions_npl_pct,44.408,pct,2024,IMF_FSIC_2026,IMF Core FSI : Provisions to nonperforming loans (%).,False
+ESP,Espagne (proxy Zone euro),couverture_provisions_npl_pct,46.811,pct,2025,IMF_FSIC_2026,IMF Core FSI : Provisions to nonperforming loans (%).,True
+FRA,France (proxy Zone euro),couverture_provisions_npl_pct,48.73,pct,2020,IMF_FSIC_2026,IMF Core FSI : Provisions to nonperforming loans (%).,False
+FRA,France (proxy Zone euro),couverture_provisions_npl_pct,49.177,pct,2021,IMF_FSIC_2026,IMF Core FSI : Provisions to nonperforming loans (%).,False
+FRA,France (proxy Zone euro),couverture_provisions_npl_pct,46.492,pct,2022,IMF_FSIC_2026,IMF Core FSI : Provisions to nonperforming loans (%).,False
+FRA,France (proxy Zone euro),couverture_provisions_npl_pct,45.02,pct,2023,IMF_FSIC_2026,IMF Core FSI : Provisions to nonperforming loans (%).,False
+FRA,France (proxy Zone euro),couverture_provisions_npl_pct,44.614,pct,2024,IMF_FSIC_2026,IMF Core FSI : Provisions to nonperforming loans (%).,False
+FRA,France (proxy Zone euro),couverture_provisions_npl_pct,44.087,pct,2025,IMF_FSIC_2026,IMF Core FSI : Provisions to nonperforming loans (%).,True
+ITA,Italie (proxy Zone euro),couverture_provisions_npl_pct,51.131,pct,2020,IMF_FSIC_2026,IMF Core FSI : Provisions to nonperforming loans (%).,False
+ITA,Italie (proxy Zone euro),couverture_provisions_npl_pct,52.143,pct,2021,IMF_FSIC_2026,IMF Core FSI : Provisions to nonperforming loans (%).,False
+ITA,Italie (proxy Zone euro),couverture_provisions_npl_pct,49.297,pct,2022,IMF_FSIC_2026,IMF Core FSI : Provisions to nonperforming loans (%).,False
+ITA,Italie (proxy Zone euro),couverture_provisions_npl_pct,48.875,pct,2023,IMF_FSIC_2026,IMF Core FSI : Provisions to nonperforming loans (%).,False
+ITA,Italie (proxy Zone euro),couverture_provisions_npl_pct,45.63,pct,2024,IMF_FSIC_2026,IMF Core FSI : Provisions to nonperforming loans (%).,False
+ITA,Italie (proxy Zone euro),couverture_provisions_npl_pct,43.837,pct,2025,IMF_FSIC_2026,IMF Core FSI : Provisions to nonperforming loans (%).,True
+MAR,Maroc,couverture_provisions_npl_pct,65.686,pct,2020,IMF_FSIC_2026,IMF Core FSI : Provisions to nonperforming loans (%).,False
+MAR,Maroc,couverture_provisions_npl_pct,65.934,pct,2021,IMF_FSIC_2026,IMF Core FSI : Provisions to nonperforming loans (%).,False
+MAR,Maroc,couverture_provisions_npl_pct,66.785,pct,2022,IMF_FSIC_2026,IMF Core FSI : Provisions to nonperforming loans (%).,False
+MAR,Maroc,couverture_provisions_npl_pct,67.15,pct,2023,IMF_FSIC_2026,IMF Core FSI : Provisions to nonperforming loans (%).,False
+MAR,Maroc,couverture_provisions_npl_pct,69.021,pct,2024,IMF_FSIC_2026,IMF Core FSI : Provisions to nonperforming loans (%).,False
+MAR,Maroc,couverture_provisions_npl_pct,68.655,pct,2025,IMF_FSIC_2026,IMF Core FSI : Provisions to nonperforming loans (%).,True
+TUR,Turquie,couverture_provisions_npl_pct,74.937,pct,2020,IMF_FSIC_2026,IMF Core FSI : Provisions to nonperforming loans (%).,False
+TUR,Turquie,couverture_provisions_npl_pct,79.52,pct,2021,IMF_FSIC_2026,IMF Core FSI : Provisions to nonperforming loans (%).,False
+TUR,Turquie,couverture_provisions_npl_pct,86.701,pct,2022,IMF_FSIC_2026,IMF Core FSI : Provisions to nonperforming loans (%).,False
+TUR,Turquie,couverture_provisions_npl_pct,82.004,pct,2023,IMF_FSIC_2026,IMF Core FSI : Provisions to nonperforming loans (%).,False
+TUR,Turquie,couverture_provisions_npl_pct,76.631,pct,2024,IMF_FSIC_2026,IMF Core FSI : Provisions to nonperforming loans (%).,False
+TUR,Turquie,couverture_provisions_npl_pct,74.769,pct,2025,IMF_FSIC_2026,IMF Core FSI : Provisions to nonperforming loans (%).,True
+ZAF,Afrique du Sud,couverture_provisions_npl_pct,43.391,pct,2020,IMF_FSIC_2026,IMF Core FSI : Provisions to nonperforming loans (%).,False
+ZAF,Afrique du Sud,couverture_provisions_npl_pct,49.072,pct,2021,IMF_FSIC_2026,IMF Core FSI : Provisions to nonperforming loans (%).,False
+ZAF,Afrique du Sud,couverture_provisions_npl_pct,47.07,pct,2022,IMF_FSIC_2026,IMF Core FSI : Provisions to nonperforming loans (%).,False
+ZAF,Afrique du Sud,couverture_provisions_npl_pct,45.29,pct,2023,IMF_FSIC_2026,IMF Core FSI : Provisions to nonperforming loans (%).,False
+ZAF,Afrique du Sud,couverture_provisions_npl_pct,47.678,pct,2024,IMF_FSIC_2026,IMF Core FSI : Provisions to nonperforming loans (%).,True
+EGY,Égypte,credit_prive_pct_pib,25.789,pct,2020,WDI_FS_AST_PRVT,Domestic credit to private sector (% GDP).,False
+EGY,Égypte,credit_prive_pct_pib,28.231,pct,2021,WDI_FS_AST_PRVT,Domestic credit to private sector (% GDP).,False
+EGY,Égypte,credit_prive_pct_pib,30.847,pct,2022,WDI_FS_AST_PRVT,Domestic credit to private sector (% GDP).,False
+EGY,Égypte,credit_prive_pct_pib,29.258,pct,2023,WDI_FS_AST_PRVT,Domestic credit to private sector (% GDP).,False
+EGY,Égypte,credit_prive_pct_pib,27.569,pct,2024,WDI_FS_AST_PRVT,Domestic credit to private sector (% GDP).,False
+EGY,Égypte,credit_prive_pct_pib,25.841,pct,2025,WDI_FS_AST_PRVT,Domestic credit to private sector (% GDP).,True
+EMU,Zone euro (agrégat),credit_prive_pct_pib,93.375,pct,2020,WDI_FS_AST_PRVT,Domestic credit to private sector (% GDP).,False
+EMU,Zone euro (agrégat),credit_prive_pct_pib,88.704,pct,2021,WDI_FS_AST_PRVT,Domestic credit to private sector (% GDP).,False
+EMU,Zone euro (agrégat),credit_prive_pct_pib,84.711,pct,2022,WDI_FS_AST_PRVT,Domestic credit to private sector (% GDP).,False
+EMU,Zone euro (agrégat),credit_prive_pct_pib,79.367,pct,2023,WDI_FS_AST_PRVT,Domestic credit to private sector (% GDP).,False
+EMU,Zone euro (agrégat),credit_prive_pct_pib,76.906,pct,2024,WDI_FS_AST_PRVT,Domestic credit to private sector (% GDP).,True
+MAR,Maroc,credit_prive_pct_pib,90.931,pct,2020,WDI_FS_AST_PRVT,Domestic credit to private sector (% GDP).,False
+MAR,Maroc,credit_prive_pct_pib,86.059,pct,2021,WDI_FS_AST_PRVT,Domestic credit to private sector (% GDP).,False
+MAR,Maroc,credit_prive_pct_pib,87.536,pct,2022,WDI_FS_AST_PRVT,Domestic credit to private sector (% GDP).,False
+MAR,Maroc,credit_prive_pct_pib,80.187,pct,2023,WDI_FS_AST_PRVT,Domestic credit to private sector (% GDP).,False
+MAR,Maroc,credit_prive_pct_pib,76.908,pct,2024,WDI_FS_AST_PRVT,Domestic credit to private sector (% GDP).,False
+MAR,Maroc,credit_prive_pct_pib,78.561,pct,2025,WDI_FS_AST_PRVT,Domestic credit to private sector (% GDP).,True
+MEA,MENA (tous revenus),credit_prive_pct_pib,52.576,pct,2020,WDI_FS_AST_PRVT,Domestic credit to private sector (% GDP).,True
+MNA,MENA (en développement),credit_prive_pct_pib,30.828,pct,2020,WDI_FS_AST_PRVT,Domestic credit to private sector (% GDP).,False
+MNA,MENA (en développement),credit_prive_pct_pib,30.522,pct,2021,WDI_FS_AST_PRVT,Domestic credit to private sector (% GDP).,False
+MNA,MENA (en développement),credit_prive_pct_pib,28.875,pct,2022,WDI_FS_AST_PRVT,Domestic credit to private sector (% GDP).,False
+MNA,MENA (en développement),credit_prive_pct_pib,28.664,pct,2023,WDI_FS_AST_PRVT,Domestic credit to private sector (% GDP).,False
+MNA,MENA (en développement),credit_prive_pct_pib,27.984,pct,2024,WDI_FS_AST_PRVT,Domestic credit to private sector (% GDP).,False
+MNA,MENA (en développement),credit_prive_pct_pib,28.471,pct,2025,WDI_FS_AST_PRVT,Domestic credit to private sector (% GDP).,True
+TUN,Tunisie,credit_prive_pct_pib,67.657,pct,2020,WDI_FS_AST_PRVT,Domestic credit to private sector (% GDP).,False
+TUN,Tunisie,credit_prive_pct_pib,64.668,pct,2021,WDI_FS_AST_PRVT,Domestic credit to private sector (% GDP).,False
+TUN,Tunisie,credit_prive_pct_pib,66.007,pct,2022,WDI_FS_AST_PRVT,Domestic credit to private sector (% GDP).,False
+TUN,Tunisie,credit_prive_pct_pib,62.706,pct,2023,WDI_FS_AST_PRVT,Domestic credit to private sector (% GDP).,False
+TUN,Tunisie,credit_prive_pct_pib,60.577,pct,2024,WDI_FS_AST_PRVT,Domestic credit to private sector (% GDP).,False
+TUN,Tunisie,credit_prive_pct_pib,57.911,pct,2025,WDI_FS_AST_PRVT,Domestic credit to private sector (% GDP).,True
+TUR,Turquie,credit_prive_pct_pib,75.268,pct,2020,WDI_FS_AST_PRVT,Domestic credit to private sector (% GDP).,False
+TUR,Turquie,credit_prive_pct_pib,70.998,pct,2021,WDI_FS_AST_PRVT,Domestic credit to private sector (% GDP).,False
+TUR,Turquie,credit_prive_pct_pib,53.426,pct,2022,WDI_FS_AST_PRVT,Domestic credit to private sector (% GDP).,False
+TUR,Turquie,credit_prive_pct_pib,48.795,pct,2023,WDI_FS_AST_PRVT,Domestic credit to private sector (% GDP).,False
+TUR,Turquie,credit_prive_pct_pib,42.882,pct,2024,WDI_FS_AST_PRVT,Domestic credit to private sector (% GDP).,False
+TUR,Turquie,credit_prive_pct_pib,45.631,pct,2025,WDI_FS_AST_PRVT,Domestic credit to private sector (% GDP).,True
+ZAF,Afrique du Sud,credit_prive_pct_pib,104.583,pct,2020,WDI_FS_AST_PRVT,Domestic credit to private sector (% GDP).,False
+ZAF,Afrique du Sud,credit_prive_pct_pib,89.348,pct,2021,WDI_FS_AST_PRVT,Domestic credit to private sector (% GDP).,False
+ZAF,Afrique du Sud,credit_prive_pct_pib,87.327,pct,2022,WDI_FS_AST_PRVT,Domestic credit to private sector (% GDP).,False
+ZAF,Afrique du Sud,credit_prive_pct_pib,85.768,pct,2023,WDI_FS_AST_PRVT,Domestic credit to private sector (% GDP).,False
+ZAF,Afrique du Sud,credit_prive_pct_pib,85.363,pct,2024,WDI_FS_AST_PRVT,Domestic credit to private sector (% GDP).,True
+DEU,Allemagne (proxy Zone euro),ratio_ltd_pct,121.622,pct,2020,IMF_FSIC_2026,Calculé = 100 / (IMF Additional FSI Customer deposits / noninterbank loans).,False
+DEU,Allemagne (proxy Zone euro),ratio_ltd_pct,123.255,pct,2021,IMF_FSIC_2026,Calculé = 100 / (IMF Additional FSI Customer deposits / noninterbank loans).,False
+DEU,Allemagne (proxy Zone euro),ratio_ltd_pct,124.763,pct,2022,IMF_FSIC_2026,Calculé = 100 / (IMF Additional FSI Customer deposits / noninterbank loans).,False
+DEU,Allemagne (proxy Zone euro),ratio_ltd_pct,125.149,pct,2023,IMF_FSIC_2026,Calculé = 100 / (IMF Additional FSI Customer deposits / noninterbank loans).,False
+DEU,Allemagne (proxy Zone euro),ratio_ltd_pct,123.93,pct,2024,IMF_FSIC_2026,Calculé = 100 / (IMF Additional FSI Customer deposits / noninterbank loans).,False
+DEU,Allemagne (proxy Zone euro),ratio_ltd_pct,125.221,pct,2025,IMF_FSIC_2026,Calculé = 100 / (IMF Additional FSI Customer deposits / noninterbank loans).,True
+EGY,Égypte,ratio_ltd_pct,36.821,pct,2020,WB_GFDD_SI04,GFDD Bank credit to bank deposits (%) — année exacte 2020/2021 (pas d'extension).,False
+EGY,Égypte,ratio_ltd_pct,36.734,pct,2021,WB_GFDD_SI04,GFDD Bank credit to bank deposits (%) — année exacte 2020/2021 (pas d'extension).,True
+ESP,Espagne (proxy Zone euro),ratio_ltd_pct,119.374,pct,2020,IMF_FSIC_2026,Calculé = 100 / (IMF Additional FSI Customer deposits / noninterbank loans).,False
+ESP,Espagne (proxy Zone euro),ratio_ltd_pct,121.133,pct,2021,IMF_FSIC_2026,Calculé = 100 / (IMF Additional FSI Customer deposits / noninterbank loans).,False
+ESP,Espagne (proxy Zone euro),ratio_ltd_pct,114.962,pct,2022,IMF_FSIC_2026,Calculé = 100 / (IMF Additional FSI Customer deposits / noninterbank loans).,False
+ESP,Espagne (proxy Zone euro),ratio_ltd_pct,114.252,pct,2023,IMF_FSIC_2026,Calculé = 100 / (IMF Additional FSI Customer deposits / noninterbank loans).,False
+ESP,Espagne (proxy Zone euro),ratio_ltd_pct,112.285,pct,2024,IMF_FSIC_2026,Calculé = 100 / (IMF Additional FSI Customer deposits / noninterbank loans).,False
+ESP,Espagne (proxy Zone euro),ratio_ltd_pct,114.521,pct,2025,IMF_FSIC_2026,Calculé = 100 / (IMF Additional FSI Customer deposits / noninterbank loans).,True
+FRA,France (proxy Zone euro),ratio_ltd_pct,134.316,pct,2020,IMF_FSIC_2026,Calculé = 100 / (IMF Additional FSI Customer deposits / noninterbank loans).,False
+FRA,France (proxy Zone euro),ratio_ltd_pct,132.997,pct,2021,IMF_FSIC_2026,Calculé = 100 / (IMF Additional FSI Customer deposits / noninterbank loans).,False
+FRA,France (proxy Zone euro),ratio_ltd_pct,133.071,pct,2022,IMF_FSIC_2026,Calculé = 100 / (IMF Additional FSI Customer deposits / noninterbank loans).,False
+FRA,France (proxy Zone euro),ratio_ltd_pct,141.009,pct,2023,IMF_FSIC_2026,Calculé = 100 / (IMF Additional FSI Customer deposits / noninterbank loans).,False
+FRA,France (proxy Zone euro),ratio_ltd_pct,138.739,pct,2024,IMF_FSIC_2026,Calculé = 100 / (IMF Additional FSI Customer deposits / noninterbank loans).,False
+FRA,France (proxy Zone euro),ratio_ltd_pct,140.197,pct,2025,IMF_FSIC_2026,Calculé = 100 / (IMF Additional FSI Customer deposits / noninterbank loans).,True
+ITA,Italie (proxy Zone euro),ratio_ltd_pct,110.398,pct,2021,IMF_FSIC_2026,Calculé = 100 / (IMF Additional FSI Customer deposits / noninterbank loans).,False
+ITA,Italie (proxy Zone euro),ratio_ltd_pct,128.096,pct,2022,IMF_FSIC_2026,Calculé = 100 / (IMF Additional FSI Customer deposits / noninterbank loans).,False
+ITA,Italie (proxy Zone euro),ratio_ltd_pct,124.909,pct,2023,IMF_FSIC_2026,Calculé = 100 / (IMF Additional FSI Customer deposits / noninterbank loans).,False
+ITA,Italie (proxy Zone euro),ratio_ltd_pct,116.687,pct,2024,IMF_FSIC_2026,Calculé = 100 / (IMF Additional FSI Customer deposits / noninterbank loans).,False
+ITA,Italie (proxy Zone euro),ratio_ltd_pct,115.501,pct,2025,IMF_FSIC_2026,Calculé = 100 / (IMF Additional FSI Customer deposits / noninterbank loans).,True
+MAR,Maroc,ratio_ltd_pct,90.448,pct,2020,IMF_FSIC_2026,Calculé = 100 / (IMF Additional FSI Customer deposits / noninterbank loans).,False
+MAR,Maroc,ratio_ltd_pct,88.556,pct,2021,IMF_FSIC_2026,Calculé = 100 / (IMF Additional FSI Customer deposits / noninterbank loans).,False
+MAR,Maroc,ratio_ltd_pct,87.979,pct,2022,IMF_FSIC_2026,Calculé = 100 / (IMF Additional FSI Customer deposits / noninterbank loans).,False
+MAR,Maroc,ratio_ltd_pct,89.767,pct,2023,IMF_FSIC_2026,Calculé = 100 / (IMF Additional FSI Customer deposits / noninterbank loans).,False
+MAR,Maroc,ratio_ltd_pct,86.355,pct,2024,IMF_FSIC_2026,Calculé = 100 / (IMF Additional FSI Customer deposits / noninterbank loans).,False
+MAR,Maroc,ratio_ltd_pct,86.069,pct,2025,IMF_FSIC_2026,Calculé = 100 / (IMF Additional FSI Customer deposits / noninterbank loans).,True
+TUN,Tunisie,ratio_ltd_pct,130.581,pct,2020,WB_GFDD_SI04,GFDD Bank credit to bank deposits (%) — année exacte 2020/2021 (pas d'extension).,False
+TUN,Tunisie,ratio_ltd_pct,126.118,pct,2021,WB_GFDD_SI04,GFDD Bank credit to bank deposits (%) — année exacte 2020/2021 (pas d'extension).,True
+TUR,Turquie,ratio_ltd_pct,112.451,pct,2020,IMF_FSIC_2026,Calculé = 100 / (IMF Additional FSI Customer deposits / noninterbank loans).,False
+TUR,Turquie,ratio_ltd_pct,99.352,pct,2021,IMF_FSIC_2026,Calculé = 100 / (IMF Additional FSI Customer deposits / noninterbank loans).,False
+TUR,Turquie,ratio_ltd_pct,91.825,pct,2022,IMF_FSIC_2026,Calculé = 100 / (IMF Additional FSI Customer deposits / noninterbank loans).,False
+TUR,Turquie,ratio_ltd_pct,84.271,pct,2023,IMF_FSIC_2026,Calculé = 100 / (IMF Additional FSI Customer deposits / noninterbank loans).,False
+TUR,Turquie,ratio_ltd_pct,93.202,pct,2024,IMF_FSIC_2026,Calculé = 100 / (IMF Additional FSI Customer deposits / noninterbank loans).,False
+TUR,Turquie,ratio_ltd_pct,97.422,pct,2025,IMF_FSIC_2026,Calculé = 100 / (IMF Additional FSI Customer deposits / noninterbank loans).,True
+ZAF,Afrique du Sud,ratio_ltd_pct,142.765,pct,2020,IMF_FSIC_2026,Calculé = 100 / (IMF Additional FSI Customer deposits / noninterbank loans).,False
+ZAF,Afrique du Sud,ratio_ltd_pct,139.932,pct,2021,IMF_FSIC_2026,Calculé = 100 / (IMF Additional FSI Customer deposits / noninterbank loans).,False
+ZAF,Afrique du Sud,ratio_ltd_pct,136.507,pct,2022,IMF_FSIC_2026,Calculé = 100 / (IMF Additional FSI Customer deposits / noninterbank loans).,False
+ZAF,Afrique du Sud,ratio_ltd_pct,133.454,pct,2023,IMF_FSIC_2026,Calculé = 100 / (IMF Additional FSI Customer deposits / noninterbank loans).,False
+ZAF,Afrique du Sud,ratio_ltd_pct,130.714,pct,2024,IMF_FSIC_2026,Calculé = 100 / (IMF Additional FSI Customer deposits / noninterbank loans).,True
+DEU,Allemagne (proxy Zone euro),taux_ces_npl_pct,1.235,pct,2022,IMF_FSIC_2026,IMF Core FSI : Nonperforming loans to total gross loans (%).,False
+DEU,Allemagne (proxy Zone euro),taux_ces_npl_pct,1.535,pct,2023,IMF_FSIC_2026,IMF Core FSI : Nonperforming loans to total gross loans (%).,False
+DEU,Allemagne (proxy Zone euro),taux_ces_npl_pct,1.772,pct,2024,IMF_FSIC_2026,IMF Core FSI : Nonperforming loans to total gross loans (%).,False
+DEU,Allemagne (proxy Zone euro),taux_ces_npl_pct,1.891,pct,2025,IMF_FSIC_2026,IMF Core FSI : Nonperforming loans to total gross loans (%).,True
+ESP,Espagne (proxy Zone euro),taux_ces_npl_pct,2.851,pct,2020,IMF_FSIC_2026,IMF Core FSI : Nonperforming loans to total gross loans (%).,False
+ESP,Espagne (proxy Zone euro),taux_ces_npl_pct,2.916,pct,2021,IMF_FSIC_2026,IMF Core FSI : Nonperforming loans to total gross loans (%).,False
+ESP,Espagne (proxy Zone euro),taux_ces_npl_pct,3.061,pct,2022,IMF_FSIC_2026,IMF Core FSI : Nonperforming loans to total gross loans (%).,False
+ESP,Espagne (proxy Zone euro),taux_ces_npl_pct,3.061,pct,2023,IMF_FSIC_2026,IMF Core FSI : Nonperforming loans to total gross loans (%).,False
+ESP,Espagne (proxy Zone euro),taux_ces_npl_pct,2.87,pct,2024,IMF_FSIC_2026,IMF Core FSI : Nonperforming loans to total gross loans (%).,False
+ESP,Espagne (proxy Zone euro),taux_ces_npl_pct,2.584,pct,2025,IMF_FSIC_2026,IMF Core FSI : Nonperforming loans to total gross loans (%).,True
+FRA,France (proxy Zone euro),taux_ces_npl_pct,2.384,pct,2020,IMF_FSIC_2026,IMF Core FSI : Nonperforming loans to total gross loans (%).,False
+FRA,France (proxy Zone euro),taux_ces_npl_pct,2.169,pct,2021,IMF_FSIC_2026,IMF Core FSI : Nonperforming loans to total gross loans (%).,False
+FRA,France (proxy Zone euro),taux_ces_npl_pct,2.078,pct,2022,IMF_FSIC_2026,IMF Core FSI : Nonperforming loans to total gross loans (%).,False
+FRA,France (proxy Zone euro),taux_ces_npl_pct,2.061,pct,2023,IMF_FSIC_2026,IMF Core FSI : Nonperforming loans to total gross loans (%).,False
+FRA,France (proxy Zone euro),taux_ces_npl_pct,2.087,pct,2024,IMF_FSIC_2026,IMF Core FSI : Nonperforming loans to total gross loans (%).,False
+FRA,France (proxy Zone euro),taux_ces_npl_pct,2.162,pct,2025,IMF_FSIC_2026,IMF Core FSI : Nonperforming loans to total gross loans (%).,True
+ITA,Italie (proxy Zone euro),taux_ces_npl_pct,4.36,pct,2020,IMF_FSIC_2026,IMF Core FSI : Nonperforming loans to total gross loans (%).,False
+ITA,Italie (proxy Zone euro),taux_ces_npl_pct,3.348,pct,2021,IMF_FSIC_2026,IMF Core FSI : Nonperforming loans to total gross loans (%).,False
+ITA,Italie (proxy Zone euro),taux_ces_npl_pct,2.797,pct,2022,IMF_FSIC_2026,IMF Core FSI : Nonperforming loans to total gross loans (%).,False
+ITA,Italie (proxy Zone euro),taux_ces_npl_pct,2.714,pct,2023,IMF_FSIC_2026,IMF Core FSI : Nonperforming loans to total gross loans (%).,False
+ITA,Italie (proxy Zone euro),taux_ces_npl_pct,2.768,pct,2024,IMF_FSIC_2026,IMF Core FSI : Nonperforming loans to total gross loans (%).,False
+ITA,Italie (proxy Zone euro),taux_ces_npl_pct,2.461,pct,2025,IMF_FSIC_2026,IMF Core FSI : Nonperforming loans to total gross loans (%).,True
+MAR,Maroc,taux_ces_npl_pct,8.794,pct,2020,IMF_FSIC_2026,IMF Core FSI : Nonperforming loans to total gross loans (%).,False
+MAR,Maroc,taux_ces_npl_pct,9.059,pct,2021,IMF_FSIC_2026,IMF Core FSI : Nonperforming loans to total gross loans (%).,False
+MAR,Maroc,taux_ces_npl_pct,8.684,pct,2022,IMF_FSIC_2026,IMF Core FSI : Nonperforming loans to total gross loans (%).,False
+MAR,Maroc,taux_ces_npl_pct,8.483,pct,2023,IMF_FSIC_2026,IMF Core FSI : Nonperforming loans to total gross loans (%).,False
+MAR,Maroc,taux_ces_npl_pct,8.188,pct,2024,IMF_FSIC_2026,IMF Core FSI : Nonperforming loans to total gross loans (%).,False
+MAR,Maroc,taux_ces_npl_pct,8.055,pct,2025,IMF_FSIC_2026,IMF Core FSI : Nonperforming loans to total gross loans (%).,True
+TUR,Turquie,taux_ces_npl_pct,3.89,pct,2020,IMF_FSIC_2026,IMF Core FSI : Nonperforming loans to total gross loans (%).,False
+TUR,Turquie,taux_ces_npl_pct,2.976,pct,2021,IMF_FSIC_2026,IMF Core FSI : Nonperforming loans to total gross loans (%).,False
+TUR,Turquie,taux_ces_npl_pct,1.979,pct,2022,IMF_FSIC_2026,IMF Core FSI : Nonperforming loans to total gross loans (%).,False
+TUR,Turquie,taux_ces_npl_pct,1.48,pct,2023,IMF_FSIC_2026,IMF Core FSI : Nonperforming loans to total gross loans (%).,False
+TUR,Turquie,taux_ces_npl_pct,1.654,pct,2024,IMF_FSIC_2026,IMF Core FSI : Nonperforming loans to total gross loans (%).,False
+TUR,Turquie,taux_ces_npl_pct,2.305,pct,2025,IMF_FSIC_2026,IMF Core FSI : Nonperforming loans to total gross loans (%).,True
+ZAF,Afrique du Sud,taux_ces_npl_pct,5.18,pct,2020,IMF_FSIC_2026,IMF Core FSI : Nonperforming loans to total gross loans (%).,False
+ZAF,Afrique du Sud,taux_ces_npl_pct,4.454,pct,2021,IMF_FSIC_2026,IMF Core FSI : Nonperforming loans to total gross loans (%).,False
+ZAF,Afrique du Sud,taux_ces_npl_pct,4.142,pct,2022,IMF_FSIC_2026,IMF Core FSI : Nonperforming loans to total gross loans (%).,False
+ZAF,Afrique du Sud,taux_ces_npl_pct,4.722,pct,2023,IMF_FSIC_2026,IMF Core FSI : Nonperforming loans to total gross loans (%).,False
+ZAF,Afrique du Sud,taux_ces_npl_pct,4.536,pct,2024,IMF_FSIC_2026,IMF Core FSI : Nonperforming loans to total gross loans (%).,True

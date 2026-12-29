@@ -86,31 +86,56 @@ def fr(val: float, dec: int = 1, signed: bool = False) -> str:
     return s.replace("-", "\u2212")
 
 
-def add_header(fig: mpl.figure.Figure, title: str, subtitle: str) -> None:
-    fig.text(
-        0.015, 0.980, title,
-        fontsize=13.4, fontweight="bold", color=INK, ha="left", va="top",
-    )
-    fig.text(
-        0.015, 0.930, subtitle,
-        fontsize=9.6, color=SLATE, ha="left", va="top",
-    )
-    line = Line2D([0.015, 0.985], [0.892, 0.892], transform=fig.transFigure,
-                  color=PALE, linewidth=0.95)
-    fig.add_artist(line)
+CAPTIONS: list[dict[str, object]] = []
 
 
-def add_footer(fig: mpl.figure.Figure, text: str) -> None:
-    fig.text(
-        0.015, 0.014, text,
-        fontsize=8.0, style="italic", color="#64748B", ha="left", va="bottom",
-        linespacing=1.28,
-    )
+def register_caption(
+    code: str,
+    filename: str,
+    title: str,
+    subtitle: str,
+    reading_notes: list[str],
+    sources: str,
+) -> None:
+    CAPTIONS.append({
+        "code": code,
+        "filename": filename,
+        "title": title,
+        "subtitle": subtitle,
+        "reading_notes": reading_notes,
+        "sources": sources,
+    })
+
+
+def write_captions_md() -> None:
+    out_md = OUT_DIR / "captions_editorial_p1.md"
+    lines = [
+        "# Légendes éditoriales — Partie 1 (Graphiques `E1` à `E9`)",
+        "",
+        "Fichier généré automatiquement par `03_scripts/partie1_macro/17_charts_editorial_p1.py`.",
+        "Les PNG de ce dossier sont volontairement **épurés** (sans titre global, sous-titre, filet supérieur ni pied de sources) pour être insérés tels quels dans Google Docs ; les métadonnées ci-dessous sont prêtes à copier-coller en texte natif.",
+        "",
+    ]
+    for cap in CAPTIONS:
+        lines.append(f"## {cap['code']} — {cap['title']}")
+        lines.append("")
+        lines.append(f"- **Fichier** : `{cap['filename']}`")
+        lines.append(f"- **Titre** : {cap['title']}")
+        lines.append(f"- **Sous-titre** : {cap['subtitle']}")
+        notes = cap["reading_notes"]
+        if isinstance(notes, list) and notes:
+            lines.append("- **Notes de lecture** :")
+            for n in notes:
+                lines.append(f"  - {n}")
+        lines.append(f"- **Sources** : {cap['sources']}")
+        lines.append("")
+    out_md.write_text("\n".join(lines), encoding="utf-8")
+    print(f"[OK] captions_editorial_p1.md ({out_md.stat().st_size:,} B)")
 
 
 def save_editorial(fig: mpl.figure.Figure, filename: str) -> None:
     out_path = OUT_DIR / filename
-    fig.savefig(out_path, dpi=300, bbox_inches="tight", pad_inches=0.22, facecolor="white")
+    fig.savefig(out_path, dpi=300, bbox_inches="tight", pad_inches=0.18, facecolor="white")
     plt.close(fig)
     print(f"[OK] {filename} ({out_path.stat().st_size:,} B)")
 
@@ -154,7 +179,7 @@ def chart_e1() -> None:
     }
 
     fig, (ax1, ax2) = plt.subplots(
-        1, 2, figsize=(11.6, 6.05), gridspec_kw={"width_ratios": [1.0, 1.16], "wspace": 0.27}
+        1, 2, figsize=(11.6, 5.20), gridspec_kw={"width_ratios": [1.0, 1.16], "wspace": 0.27}
     )
 
     # Panneau A : Crédit privé / PIB
@@ -256,17 +281,19 @@ def chart_e1() -> None:
         bbox={"boxstyle": "round,pad=0.32", "fc": BG_BAND, "ec": "none"},
     )
 
-    add_header(
-        fig,
+    register_caption(
+        "E1",
+        "E1_benchmark_international.png",
         "Positionnement international du secteur bancaire marocain",
-        "Profondeur du crédit privé, sinistralité, provisionnement et ratio crédits/dépôts (dernière année disponible par pays)",
+        "Profondeur du crédit privé (% du PIB), sinistralité (NPL, %), couverture par provisions (%) et ratio crédits/dépôts (LTD, taille des bulles) — dernière année disponible par pays",
+        [
+            "Chaque pays et indicateur affiche sa propre année de référence (aucun millésime récent estampé sur une donnée plus ancienne).",
+            f"Le ratio cash/M3 n'est pas tracé en comparatif faute de données homogènes pour les pairs (Maroc : {fr(mar_cash_row['valeur'], 1)} % en {int(mar_cash_row['annee_ref'])}).",
+            "Les quatre économies de la zone euro (Allemagne, Espagne, France, Italie) servent de repère de marché bancaire mature.",
+        ],
+        "Banque mondiale (WDI), FMI (FSI) et Bank Al-Maghrib.",
     )
-    add_footer(
-        fig,
-        "Sources : Banque mondiale (WDI), FMI (FSI) et Bank Al-Maghrib. Année propre à chaque pays/indicateur.\n"
-        f"Hors comparaison cash/M3 (Maroc : {fr(mar_cash_row['valeur'], 1)} % en {int(mar_cash_row['annee_ref'])} ; données pairs non disponibles)."
-    )
-    fig.subplots_adjust(top=0.80, bottom=0.175)
+    fig.subplots_adjust(top=0.905, bottom=0.125)
     save_editorial(fig, "E1_benchmark_international.png")
 
 
@@ -286,7 +313,7 @@ def chart_e2() -> None:
     sa = t20[t20["label"] == "Services/Autres"].iloc[0]
 
     fig, (ax1, ax2) = plt.subplots(
-        1, 2, figsize=(11.8, 6.15), gridspec_kw={"width_ratios": [1.08, 1.12], "wspace": 0.36}
+        1, 2, figsize=(11.8, 5.30), gridspec_kw={"width_ratios": [1.08, 1.12], "wspace": 0.36}
     )
 
     # Panneau A : Crédit / PIB long terme
@@ -395,17 +422,19 @@ def chart_e2() -> None:
         bbox={"boxstyle": "round,pad=0.32", "fc": BG_BAND, "ec": LIGHT, "lw": 0.65},
     )
 
-    add_header(
-        fig,
+    register_caption(
+        "E2",
+        "E2_cycle_credit_et_secteurs_2026.png",
         "Cycle long du crédit bancaire et moteurs sectoriels en 2026",
-        "Ratio crédit/PIB (2001–T2 2026) et encours des sept branches productives (T3 2026, hors ménages et ASF)",
+        "Ratio crédit bancaire / PIB (2001–T2 2026, %) et encours des sept branches productives à fin sept. 2026 (MMDH, glissement annuel)",
+        [
+            f"Écart de périmètre avec E1 : le crédit bancaire / PIB BAM-HCP Base 2014 s'établit à {fr(r25['credit_pib_pct'], 1)} % en 2025, contre 78,6 % en définition WDI (crédit au secteur privé incluant les sociétés de financement).",
+            f"Le point terminal T2 2026 ({fr(y_q2, 1)} %) est calculé sur PIB nominal annualisé (4 trimestres glissants).",
+            f"Le poste « Services/Autres » est exclu du panneau B : il atteint {fr(sa['encours_mdh']/1000.0, 1)} MMDH ({fr(sa['part_total_pct'], 1)} % du total, {fr(sa['croiss_ga_pct'], 1, signed=True)} % GA) car il englobe les ménages, les ASF et les collectivités locales.",
+        ],
+        "Bank Al-Maghrib (Statistiques monétaires, T15), HCP (Base 2014) et Banque mondiale (WDI, PIB 2001–2013).",
     )
-    add_footer(
-        fig,
-        "Sources : Bank Al-Maghrib (Statistiques monétaires, T15), HCP (Base 2014) et Banque mondiale (WDI, PIB 2001–2013). Point T2 2026 sur PIB annualisé (4T glissants).\n"
-        "Écart de périmètre avec E1 : crédit bancaire / PIB BAM-HCP B2014 = 73,1 % en 2025, contre 78,6 % en définition WDI (crédit privé incluant les sociétés de financement)."
-    )
-    fig.subplots_adjust(top=0.80, bottom=0.175)
+    fig.subplots_adjust(top=0.905, bottom=0.125)
     save_editorial(fig, "E2_cycle_credit_et_secteurs_2026.png")
 
 
@@ -416,7 +445,7 @@ def chart_e3() -> None:
     t19 = pd.read_csv(TAB_DIR / "tab_19_ces_risque_net_1d.csv")
 
     fig, (ax1, ax2) = plt.subplots(
-        1, 2, figsize=(11.8, 6.15), gridspec_kw={"width_ratios": [1.08, 1.12], "wspace": 0.30}
+        1, 2, figsize=(11.8, 5.30), gridspec_kw={"width_ratios": [1.08, 1.12], "wspace": 0.30}
     )
 
     yrs = t19["annee"]
@@ -504,17 +533,18 @@ def chart_e3() -> None:
         bbox={"boxstyle": "round,pad=0.28", "fc": BG_BAND, "ec": "none"},
     )
 
-    add_header(
-        fig,
+    register_caption(
+        "E3",
+        "E3_qualite_actifs_risque_net.png",
         "Qualité d'actifs : sinistralité par segment et risque net non provisionné",
-        "Taux de créances en souffrance (2014–2025) et couverture par provisions des banques (2018–2025, base sociale)",
+        "Taux de créances en souffrance (2014–2025, %) et coussin de provisions des banques (2018–2025, MMDH et % de couverture, base sociale)",
+        [
+            f"Distinction de périmètre : ENF ({fr(r25['taux_ces_entreprises_pct'], 1)} %) et Ménages ({fr(r25['taux_ces_menages_pct'], 1)} %) portent sur l'ensemble des établissements de crédit (EC = banques + sociétés de financement). Le taux global Banques ({fr(r25['taux_ces_global_pct'], 1)} %) exclut les sociétés de financement et inclut les crédits aux ASF et au secteur public (sinistralité ≈ 0 %).",
+            f"En 2025, les provisions constituées atteignent {fr(r25['provisions_ces_mdh']/1000.0, 1)} MMDH (couverture globale de {fr(r25['taux_couverture_provisions_global_pct'], 0)} % ; ENF {fr(r25['taux_couverture_entreprises_pct'], 0)} %, ménages {fr(r25['taux_couverture_menages_pct'], 0)} %) et le risque net non provisionné ressort à {fr(r25['risque_net_non_provisionne_mdh']/1000.0, 1)} MMDH ({fr(r25['risque_net_pct_credit_total'], 2)} % du crédit total).",
+        ],
+        "Bank Al-Maghrib, Rapports annuels sur la supervision bancaire (DSB 2020–2025, base sociale).",
     )
-    add_footer(
-        fig,
-        f"Sources : Bank Al-Maghrib, Rapports annuels sur la supervision bancaire (DSB 2020–2025, base sociale). "
-        f"Risque net 2025 : {fr(r25['risque_net_non_provisionne_mdh']/1000.0, 1)} MMDH ({fr(r25['risque_net_pct_credit_total'], 2)} % du crédit total)."
-    )
-    fig.subplots_adjust(top=0.80, bottom=0.16)
+    fig.subplots_adjust(top=0.905, bottom=0.125)
     save_editorial(fig, "E3_qualite_actifs_risque_net.png")
 
 
@@ -534,7 +564,7 @@ def chart_e4() -> None:
     part_immo_in_fp = float(last["mour_mmdh"] / last["fin_mmdh"] * 100.0)
 
     fig, (ax1, ax2) = plt.subplots(
-        1, 2, figsize=(11.6, 5.95), gridspec_kw={"width_ratios": [1.16, 0.94], "wspace": 0.26}
+        1, 2, figsize=(11.6, 5.20), gridspec_kw={"width_ratios": [1.16, 0.94], "wspace": 0.26}
     )
 
     # Panneau A : Encours financements vs dépôts (zéro tick 2028)
@@ -595,16 +625,18 @@ def chart_e4() -> None:
     ax2.set_ylabel("Part du crédit immobilier total (%)")
     ax2.set_title("B. Poids de la Mourabaha dans l'immobilier total", loc="left", pad=10)
 
-    add_header(
-        fig,
+    register_caption(
+        "E4",
+        "E4_finance_participative.png",
         "Développement de la finance participative et déficit structurel de dépôts",
-        "Encours mensuels des banques et fenêtres participatives (oct. 2018 – oct. 2026) et part dans le crédit immobilier total",
+        "Encours mensuels des banques et fenêtres participatives (oct. 2018 – oct. 2026, MMDH) et part dans le crédit immobilier total (%)",
+        [
+            f"À oct. 2026, les financements participatifs ({fr(last['fin_mmdh'], 1)} MMDH) dépassent les dépôts participatifs ({fr(last['dep_mmdh'], 1)} MMDH, DAV + investissement) de {fr(gap, 1)} MMDH, soit un ratio financements/dépôts de {fr(ratio_fd, 1)} %.",
+            f"La Mourabaha immobilière ({fr(last['mour_mmdh'], 1)} MMDH) représente {fr(part_immo_in_fp, 1)} % des financements participatifs et {fr(last['part_mourabaha_immo_pct'], 1)} % du crédit immobilier total ; ces encours sont déjà consolidés dans la série immobilière totale publiée par BAM (T12).",
+        ],
+        "Bank Al-Maghrib (Statistiques monétaires, situation des banques et fenêtres participatives, oct. 2018 – oct. 2026).",
     )
-    add_footer(
-        fig,
-        "Sources : Bank Al-Maghrib (Statistiques monétaires, situation des banques et fenêtres participatives, oct. 2018 – oct. 2026)."
-    )
-    fig.subplots_adjust(top=0.80, bottom=0.16)
+    fig.subplots_adjust(top=0.905, bottom=0.125)
     save_editorial(fig, "E4_finance_participative.png")
 
 
@@ -631,7 +663,7 @@ def chart_e5() -> None:
     e25 = ext_a[ext_a["yr"] == 2025].iloc[0]
 
     fig, (ax1, ax2) = plt.subplots(
-        1, 2, figsize=(11.8, 6.05), gridspec_kw={"width_ratios": [1.08, 1.04], "wspace": 0.34}
+        1, 2, figsize=(11.8, 5.25), gridspec_kw={"width_ratios": [1.08, 1.04], "wspace": 0.34}
     )
 
     # Panneau A : Barres douces arrière-plan (interventions BAM) + courbe nette premier plan (Cash/M3)
@@ -722,17 +754,18 @@ def chart_e5() -> None:
     ax2.set_title("B. Réserves de change (AOR) et moteurs (2010–2025)", loc="left", pad=10)
     ax2.legend(loc="upper left", bbox_to_anchor=(0.01, 0.78), fontsize=7.8)
 
-    add_header(
-        fig,
+    register_caption(
+        "E5",
+        "E5_liquidite_bam_et_moteurs_aor.png",
         "Déficit structurel de liquidité bancaire et moteurs des réserves de change",
-        "Interventions de BAM et poids du cash dans M3 (2008–2026) ; AOR, recettes voyages et transferts MRE (2010–2025)",
+        "Interventions moyennes mensuelles de BAM (MMDH) et part du cash dans M3 (%) sur 2008–2026 ; AOR, recettes voyages et transferts MRE (MMDH, 2010–2025)",
+        [
+            f"Panneau A : derniers points observés — interventions BAM à {fr(last_tm['interventions_bam_total_moy_mdh']/1000.0, 1)} MMDH (déc. 2026, barre bleu marine) et circulation fiduciaire / M3 à {fr(last_cf['cf_m3'], 1)} % (oct. 2026). Besoin moyen annuel de liquidité FALB 2025 : {fr(f25['besoin_liquidite_moy_mdh']/1000.0, 1)} MMDH.",
+            f"Panneau B : en 2025, les AOR atteignent {fr(e25['aor_mmdh'], 1)} MMDH ({fr(e25['couverture_importations_mois'], 1)} mois d'importations) et les recettes voyages ({fr(e25['recettes_voyages_mmdh'], 1)} MMDH) dépassent les transferts MRE ({fr(e25['transferts_mre_mmdh'], 1)} MMDH) de {fr(diff_vm, 1)} MMDH.",
+        ],
+        "Bank Al-Maghrib (Statistiques monétaires, marché monétaire, FALB) et Office des Changes (2010–2025).",
     )
-    add_footer(
-        fig,
-        "Sources : Bank Al-Maghrib (Statistiques monétaires, marché monétaire, FALB) et Office des Changes (2010–2025).\n"
-        "Derniers points panneau A : interventions BAM à déc. 2026, circulation fiduciaire / M3 à oct. 2026."
-    )
-    fig.subplots_adjust(top=0.80, bottom=0.175)
+    fig.subplots_adjust(top=0.905, bottom=0.125)
     save_editorial(fig, "E5_liquidite_bam_et_moteurs_aor.png")
 
 
@@ -753,7 +786,7 @@ def chart_e6() -> None:
     d25 = t21[(t21["annee"] == 2025) & (t21["perimetre"] == "DTFE_BDT_adjudication")].iloc[0]
 
     fig, (ax1, ax2) = plt.subplots(
-        1, 2, figsize=(11.8, 6.05), gridspec_kw={"width_ratios": [1.10, 1.04], "wspace": 0.25}
+        1, 2, figsize=(11.8, 5.25), gridspec_kw={"width_ratios": [1.10, 1.04], "wspace": 0.25}
     )
 
     # Panneau A : Traits pleins (% dépôts) vs trait tireté (% M3)
@@ -825,17 +858,19 @@ def chart_e6() -> None:
     leg_handles = [Patch(facecolor=c, label=l) for l, _, c, _ in cats]
     ax2.legend(handles=leg_handles, loc="lower center", bbox_to_anchor=(0.5, -0.02), ncol=2, fontsize=8.0)
 
-    add_header(
-        fig,
+    register_caption(
+        "E6",
+        "E6_epargne_opcvm_et_detenteurs_bdt.png",
         "Redistribution de l'épargne financière et détenteurs de la dette intérieure",
-        "Composition des dépôts bancaires et OPCVM (2002–oct. 2026) ; structure de détention en 2025 sur les deux périmètres officiels",
+        "Composition des dépôts bancaires (% du total) et OPCVM mon./oblig. (% de M3) sur 2002–oct. 2026 ; détention de la dette intérieure en 2025 (%)",
+        [
+            "Dénominateurs distincts dans le panneau A : DAV, comptes sur carnet et DAT (traits pleins) sont rapportés au total des dépôts bancaires ; OPCVM monétaires et obligataires (tirets) sont rapportés à M3.",
+            "Les deux mois non publiés pour l'encours OPCVM obligataires (juil. et août 2026) sont laissés vierges sans aucune interpolation.",
+            f"Les deux périmètres de détention 2025 du panneau B ne sont pas comparables niveau à niveau : BAM comptes de patrimoine ({fr(b25['encours_total_mmdh'], 1)} MMDH, valorisation de marché pour les OPCVM : OPCVM {fr(b25['part_opcvm_pct'], 1)} % > Banques {fr(b25['part_banques_pct'], 1)} %) vs DTFE BDT par adjudication ({fr(d25['encours_total_mmdh'], 1)} MMDH, valeur nominale : Banques {fr(d25['part_banques_pct'], 1)} % > OPCVM {fr(d25['part_opcvm_pct'], 1)} %).",
+        ],
+        "Bank Al-Maghrib (Statistiques monétaires ; Rapport annuel 2025) et MEF/DTFE (Rapport sur la dette publique 2025).",
     )
-    add_footer(
-        fig,
-        "Sources : Bank Al-Maghrib (Statistiques monétaires ; Rapport annuel 2025) et MEF/DTFE (Rapport sur la dette publique 2025).\n"
-        "OPCVM / M3 : 2 mois non publiés en juil.–août 2026 laissés vierges (aucune interpolation)."
-    )
-    fig.subplots_adjust(top=0.80, bottom=0.175)
+    fig.subplots_adjust(top=0.905, bottom=0.125)
     save_editorial(fig, "E6_epargne_opcvm_et_detenteurs_bdt.png")
 
 
@@ -856,7 +891,7 @@ def chart_e7() -> None:
     pente_pb = (float(last_tm["bdt_10a_pct"]) - float(last_tm["bdt_52s_pct"])) * 100.0
 
     fig, (ax1, ax2) = plt.subplots(
-        1, 2, figsize=(11.8, 6.05), gridspec_kw={"width_ratios": [1.06, 1.06], "wspace": 0.27}
+        1, 2, figsize=(11.8, 5.25), gridspec_kw={"width_ratios": [1.06, 1.06], "wspace": 0.27}
     )
 
     ticks_e7 = [pd.Timestamp(f"{y}-01-01") for y in [2018, 2020, 2022, 2024, 2026]]
@@ -922,17 +957,19 @@ def chart_e7() -> None:
     ax2.set_ylabel("Rendement secondaire (%)")
     ax2.set_title("B. Rendements secondaires BDT (2018–déc. 2026)", loc="left", pad=10)
 
-    add_header(
-        fig,
+    register_caption(
+        "E7",
+        "E7_taux_directeur_reel_et_courbe_bdt.png",
         "Politique monétaire, taux directeur réel et pentification de la courbe BDT",
-        "Corridor monétaire et taux directeur réel ex-post (2018–2026) ; taux secondaires souverains et pente 10A – 52s",
+        "Corridor monétaire (TD, TMP, MONIA) et taux directeur réel ex-post (2018–2026, %) ; rendements secondaires souverains 52s, 5A et 10A (2018–déc. 2026, %)",
+        [
+            f"Le taux directeur réel ex-post est défini comme TD moins IPC en glissement annuel (dernier IPC disponible : nov. 2026, TD réel = {fr(last_real['td_reel_pct'], 2)} %).",
+            f"Sur l'échelle −8 % à +4 %, TD, TMP ({fr(last_tm['taux_directeur_long_pct'], 2)} %) et MONIA ({fr(last_tm['monia_moy_pct'], 2)} %) se confondent visuellement et sont regroupés dans une annotation unique.",
+            f"À fin déc. 2026, la courbe secondaire se pentifie à {fr(pente_pb, 0, signed=True)} pb sur le segment 10A − 52s ({fr(last_tm['bdt_10a_pct'], 2)} % vs {fr(last_tm['bdt_52s_pct'], 2)} %).",
+        ],
+        "Bank Al-Maghrib (marché monétaire, courbe secondaire BDT) et HCP (IPC).",
     )
-    add_footer(
-        fig,
-        "Sources : Bank Al-Maghrib (marché monétaire, courbe secondaire BDT) et HCP (IPC).\n"
-        "Taux directeur réel ex-post = TD − IPC en glissement annuel (dernier IPC disponible : nov. 2026)."
-    )
-    fig.subplots_adjust(top=0.80, bottom=0.175)
+    fig.subplots_adjust(top=0.905, bottom=0.125)
     save_editorial(fig, "E7_taux_directeur_reel_et_courbe_bdt.png")
 
 
@@ -981,7 +1018,7 @@ def chart_e8() -> None:
         rows.append((y_cursor, r, "passif"))
         y_cursor -= 1.0
 
-    fig, ax = plt.subplots(figsize=(10.6, 5.95))
+    fig, ax = plt.subplots(figsize=(10.6, 5.15))
     ax.axvline(100, color=MUTED, ls="--", lw=1.05, zorder=1)
     ax.text(100, rows[0][0] + 0.62, "Transmission intégrale (+100 pb)", ha="center", va="bottom",
             fontsize=8.0, color=SLATE, style="italic")
@@ -1040,17 +1077,19 @@ def chart_e8() -> None:
         bbox={"boxstyle": "round,pad=0.36", "fc": BG_BAND, "ec": LIGHT, "lw": 0.7},
     )
 
-    add_header(
-        fig,
+    register_caption(
+        "E8",
+        "E8_transmission_taux_actif_passif.png",
         "Différentiel de transmission d'une variation de +100 pb du taux directeur",
-        "Pass-through cumulé (points de base, IC à 90 % HAC Newey-West) : taux débiteurs à T+3 vs dépôts à terme à M+6",
+        "Pass-through cumulé (points de base, IC à 90 % HAC Newey-West) : taux débiteurs à T+3 vs dépôts à terme rémunérés à M+6",
+        [
+            "Échantillons d'estimation : taux débiteurs sur la base homogène m2018 (2018-T2 à 2026-T3, n = 33, indicatif car n < 35) ; DAT en fréquence mensuelle (2013 à 2026, n = 158).",
+            f"À oct. 2026, les dépôts à vue non rémunérés représentent {fr(dav_pct, 1)} % des dépôts bancaires (DAT : {fr(dat_pct, 1)} %), ce qui amortit fortement la transmission au coût moyen de la ressource.",
+            "Les segments blancs (à l'intérieur des barres) et gris ardoise (à l'extérieur) représentent la même barre d'erreur IC à 90 %.",
+        ],
+        "Estimations propres sur données Bank Al-Maghrib (modèles DL, écarts-types HAC Newey-West, tab_16).",
     )
-    add_footer(
-        fig,
-        "Sources : Estimations propres sur données Bank Al-Maghrib (modèles DL, écarts-types HAC Newey-West, tab_16).\n"
-        "Taux débiteurs : base m2018 (2018-T2–2026-T3, n = 33, indicatif) ; DAT : mensuel (2013–2026, n = 158)."
-    )
-    fig.subplots_adjust(top=0.80, bottom=0.165)
+    fig.subplots_adjust(top=0.915, bottom=0.125)
     save_editorial(fig, "E8_transmission_taux_actif_passif.png")
 
 
@@ -1069,9 +1108,9 @@ def chart_e9() -> None:
     sec_rows = ch_cost[~ch_cost["programme"].str.contains("EEP", case=False)].copy()
     sec_rows = sec_rows.sort_values("enveloppe_totale_mmdh", ascending=True).reset_index(drop=True)
 
-    fig = plt.figure(figsize=(12.2, 6.45))
+    fig = plt.figure(figsize=(12.2, 5.65))
     gs = GridSpec(1, 2, figure=fig, width_ratios=[1.05, 1.15], wspace=0.40,
-                  left=0.04, right=0.97, top=0.750, bottom=0.155)
+                  left=0.04, right=0.97, top=0.835, bottom=0.105)
 
     # Colonne A : 4 bandes empilées à échelles horizontales propres
     gs_a = gs[0].subgridspec(4, 1, hspace=1.08)
@@ -1136,7 +1175,7 @@ def chart_e9() -> None:
                 transform=ax.transAxes, ha="right", va="bottom", fontsize=7.6, color=SLATE)
 
     # Titre & légende 1 ligne au-dessus de la colonne A
-    fig.text(0.04, 0.862, "A. Fourchettes 2028 des trois scénarios (échelles propres, %)",
+    fig.text(0.04, 0.968, "A. Fourchettes 2028 des trois scénarios (échelles propres, %)",
              fontsize=10.5, fontweight="bold", color=INK, ha="left", va="top")
     leg_a = [
         Line2D([0], [0], marker="s", color="none", markerfacecolor="white", markeredgecolor=SLATE, markeredgewidth=1.4, markersize=6.2, label="2026 Central"),
@@ -1144,7 +1183,7 @@ def chart_e9() -> None:
         Line2D([0], [0], marker="D", color="none", markerfacecolor=NAVY, markersize=6.4, label="2028 Central"),
         Line2D([0], [0], marker="o", color="none", markerfacecolor=TEAL, markersize=6.8, label="2028 Haussier"),
     ]
-    fig.legend(handles=leg_a, loc="upper left", bbox_to_anchor=(0.033, 0.834), ncol=4, fontsize=7.7, columnspacing=0.95, handletextpad=0.35)
+    fig.legend(handles=leg_a, loc="upper left", bbox_to_anchor=(0.033, 0.930), ncol=4, fontsize=7.7, columnspacing=0.95, handletextpad=0.35)
 
     # Colonne B : Enveloppes de chantiers chiffrées (référence macro EEP isolée)
     ax2 = fig.add_subplot(gs[1])
@@ -1200,7 +1239,7 @@ def chart_e9() -> None:
     ax2.set_xlim(0, 650)
     ax2.set_ylim(-0.65, y_eep + 0.88)
     ax2.set_xlabel("Enveloppe publiée (MMDH)")
-    ax2.set_title("B. Grandes enveloppes de chantiers 2026–2030", loc="left", pad=22)
+    ax2.set_title("B. Grandes enveloppes de chantiers 2026–2030", loc="left", pad=24)
     style_barh_ax(ax2)
 
     leg_b = [
@@ -1209,21 +1248,24 @@ def chart_e9() -> None:
     ]
     ax2.legend(handles=leg_b, loc="lower right", bbox_to_anchor=(0.99, 0.02), fontsize=7.9)
 
-    add_header(
-        fig,
+    register_caption(
+        "E9",
+        "E9_scenarios_2026_2028_et_chantiers.png",
         "Scénarios macro-bancaires 2026–2028 et enveloppes de grands chantiers 2026–2030",
-        "Fourchettes à horizon 2028 par scénario (en %) et principaux programmes d'investissement chiffrés (en MMDH, non cumulés)",
-    )
-    add_footer(
-        fig,
-        "Sources : Scénarios propres ancrés sur BAM (RPM T4 2026), HCP (BEE 2027) et MEF (PLF 2027) ; chantiers MEF/PLF, ONCF, ONDA, ONEE.\n"
-        "Hors enveloppes non publiées : Grand Stade Hassan II, complexe Nador West Med (global), zones logistiques (750 ha)."
+        "Fourchettes à horizon 2028 par scénario sur échelles propres (%) et principaux programmes d'investissement publics/PPP chiffrés (MMDH, non cumulés)",
+        [
+            "Panneau A : les quatre variables disposent chacune d'une échelle horizontale dédiée ; la trajectoire complète 2026 → 2027 → 2028 du scénario Central figure au-dessus à droite de chaque bande. La variable de crédit porte sur le crédit au secteur non financier (SNF + ménages, hors ASF).",
+            f"Panneau B — non-additivité : la référence macroéconomique globale des investissements cumulés des EEP 2026–2028 ({fr(v_eep, 1)} MMDH, barre hachurée) ne doit jamais être additionnée aux programmes sectoriels individuels (risque de double comptage).",
+            "Programmes majeurs sans enveloppe globale publiée (non tracés) : Grand Stade Hassan II de Benslimane, complexe portuaire Nador West Med (périmètre global) et réseau de zones logistiques (750 ha).",
+        ],
+        "Scénarios propres ancrés sur BAM (RPM T4 2026), HCP (BEE 2027) et MEF (PLF 2027) ; chantiers MEF/PLF, ONCF, ONDA et ONEE.",
     )
     save_editorial(fig, "E9_scenarios_2026_2028_et_chantiers.png")
 
 
 def main() -> None:
-    print("=== Sprint 1E-POLISH — Génération des graphiques éditoriaux E1–E9 (A4, 300 DPI) ===")
+    print("=== Sprint 1E — Génération des graphiques éditoriaux épurés E1–E9 (300 DPI) ===")
+    CAPTIONS.clear()
     chart_e1()
     chart_e2()
     chart_e3()
@@ -1233,7 +1275,8 @@ def main() -> None:
     chart_e7()
     chart_e8()
     chart_e9()
-    print(f"=== Terminé : 9 figures enregistrées dans {OUT_DIR.relative_to(ROOT)} ===")
+    write_captions_md()
+    print(f"=== Terminé : 9 PNG épurés + captions_editorial_p1.md dans {OUT_DIR.relative_to(ROOT)} ===")
 
 
 if __name__ == "__main__":
